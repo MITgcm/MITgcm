@@ -101,7 +101,7 @@ C!!!!!!!!!!! conv check
           ENDIF
 
           ! NEED TO PREVENT LOOP FROM NONTERMINATION
-          IF (NL_ITER.gt.MAX_NL_ITER.and..not.CONVERGED) THEN
+          IF (NL_ITER.gt.MAXNLITER.and..not.CONVERGED) THEN
             CONVERGED = .TRUE.
           ENDIF
 
