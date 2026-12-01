@@ -718,7 +718,7 @@ Adjoint
 
 The STREAMICE package is adjointable using both TAF (Goldberg et al. 2013 :cite:`goldberg_heimbach:2013`), 
 OpenAD (Goldberg et al. 2016 :cite:`goldberg_openad_fixed:2016`), and Tapenade. In Tapenade, the fixed-point method of
-:cite:`christianson:94` is implemented, greatly reducing the memory requirements and also improving performance when PETSc is used.
+Christianson (1994) :cite:`christianson:94` is implemented, greatly reducing the memory requirements and also improving performance when PETSc is used.
 (**Note**: OpenAD differentiation is no longer supported by MITgcm.)
 
 Verification experiments with both TAF and Tapenade are located in the :filelink:`verification/halfpipe_streamice` (see below).
