@@ -1,6 +1,7 @@
     Notes on tags used in MITgcmUV
     ==============================
 
+checkpoint69t (2026/11/30)
 o pkg/generic_advdiff:
   - fix a bug in 4 tracer vertical advection routines (Adv-Scheme: 4, 30, 33
     and 7) when dry grid-cells are present at lower k-index end of the column,
