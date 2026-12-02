@@ -36,6 +36,12 @@ C ObsFit real parameters
      & sample_lon, sample_lat, sample_depth,
      & sample_weight, sample_modmask, obs_delT
 
+#ifndef ALLOW_ECCO
+      _RL m_UE(1-OLx:sNx+OLx,1-OLy:sNy+OLy,Nr,nSx,nSy)
+      _RL m_VN(1-OLx:sNx+OLx,1-OLy:sNy+OLy,Nr,nSx,nSy)
+      COMMON /OBSFIT_NO_ECCO_R/ m_UE, m_VN
+#endif /* ndef ALLOW_ECCO */
+
 C ObsFit integer parameters
       INTEGER sample_type(NFILESMAX_OBS,NSAMP_PER_TILE_MAX,nSx,nSy)
       INTEGER obs_ind_glob(NFILESMAX_OBS,NOBSMAX_OBS)
@@ -54,10 +60,6 @@ C ObsFit integer parameters
       INTEGER fidmisfit(NFILESMAX_OBS)
       INTEGER obs_sample1_ind(NFILESMAX_OBS,NOBSMAX_OBS)
       INTEGER obs_is_ssh(NFILESMAX_OBS)
-#ifndef ALLOW_ECCO
-      _RL m_UE(1-OLx:sNx+OLx,1-OLy:sNy+OLy,Nr,nSx,nSy)
-      _RL m_VN(1-OLx:sNx+OLx,1-OLy:sNy+OLy,Nr,nSx,nSy)
-#endif
 
       COMMON /OBSFIT_I/ sample_type,
      & obs_ind_glob, obs_np, obsfitOperation,
@@ -65,9 +67,6 @@ C ObsFit integer parameters
      & fidfwd_obs, fidadj_obs, fidtan_obs, fiddata_obs,
      & fidglobal, fidadglobal, fidtanglobal, fidmisfit,
      & obs_sample1_ind, obs_is_ssh
-#ifndef ALLOW_ECCO
-     & , m_UE, m_VN
-#endif
 
 C ObsFit character strings
       CHARACTER*(8)  obsfit_nameval
