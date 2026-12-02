@@ -38,7 +38,7 @@ CEOP
 c !LOCAL VARIABLES: ====================================================
        INTEGER bi, bj, i, j
        INTEGER intimeP, intime0, intime1
-       _RL aWght, bWght, myLocTime
+       _RL aWght, bWght
 #ifdef DIC_CALCITE_SAT
       INTEGER k
 #endif
@@ -284,7 +284,6 @@ C     if not dic_useEXF
 
 #ifdef ALLOW_EXF
       IF ( dic_useEXF ) THEN
-       myLocTime = startTime + deltaTClock*nIter0
        IF ( dic_SilicaFile .NE. ' ' ) THEN
 C     This would be the exf-way to initialise a forcing field: just use
 C     a constant value. But, because in pkg/dic
@@ -317,7 +316,7 @@ c     &     mythid )
      &     SilicaSurf_nlon, SilicaSurf_nlat, xC, yC,
      &     SilicaSurf_interpMethod,
 # endif
-     &     myLocTime, nIter0, mythid )
+     &     startTime, nIter0, mythid )
         _EXCH_XY_RL( SilicaSurf, myThid )
        ENDIF
 
@@ -338,7 +337,7 @@ c     &     mythid )
      &      SilicaDeep_interpMethod,
      &      SilicaDeep_nzin, SilicaDeep_dzin,
 # endif
-     &      myLocTime, nIter0, mythid )
+     &      startTime, nIter0, mythid )
         _EXCH_XYZ_RL( SilicaDeep, myThid )
        ENDIF
 #endif /* DIC_3D_SILICA */
@@ -358,7 +357,7 @@ C    the first timestep to initialize pH/pCO2
      &     SST_nlon, SST_nlat, xC, yC,
      &     SST_interpMethod,
 # endif
-     &     myLocTime, nIter0, mythid )
+     &     startTime, nIter0, mythid )
         _EXCH_XY_RL( dicSST, myThid )
        ENDIF
        
@@ -375,7 +374,7 @@ C    the first timestep to initialize pH/pCO2
      &     SSS_nlon, SSS_nlat, xC, yC,
      &     SSS_interpMethod,
 # endif
-     &     myLocTime, nIter0, mythid )
+     &     startTime, nIter0, mythid )
         _EXCH_XY_RL( dicSSS, myThid )
        ENDIF
 
@@ -392,7 +391,7 @@ C    the first timestep to initialize pH/pCO2
      &     atmospCO2_nlon, atmospCO2_nlat, xC, yC,
      &     atmospCO2_interpMethod,
 # endif
-     &     myLocTime, nIter0, mythid )
+     &     startTime, nIter0, mythid )
         _EXCH_XY_RL( atmospCO2, myThid )
        ENDIF
 
