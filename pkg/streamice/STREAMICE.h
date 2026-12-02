@@ -523,11 +523,6 @@ C                                        when NL error is lowered
 C                                        by factor of .5e2
 C     STREAMICE_diagnostic_only       :: do not update thickness
 C                                     :: or any other timedep flds
-C     STREAMICE_ppm_driving_stress    :: use partial parabolic method
-C                                        to reconstruct surf slope (REMOVED)
-C     STREAMICE_alt_driving_stress    :: use finite difference based
-C                                        driving stress
-C                                        (overrides above option) (REMOVED)
 C     STREAMICE_chkfixedptconvergence :: terminate velocity iteration
 C                                         based on fp_error
 C     STREAMICE_chkresidconvergence   :: terminate velocity iteration
