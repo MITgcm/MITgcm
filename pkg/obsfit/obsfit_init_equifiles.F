@@ -1,5 +1,10 @@
 #include "OBSFIT_OPTIONS.h"
+C--  File obsfit_init_equifiles.F:
+C--   Contents
+C--   o OBSFIT_INIT_EQUIFILES
+C--   o OBSFIT_INIT_GLOBFILE
 
+C---+----1----+----2----+----3----+----4----+----5----+----6----+----7-|--+----|
 CBOP
 C     !ROUTINE: OBSFIT_INIT_EQUIFILES
 
@@ -23,10 +28,8 @@ C     ==================================================================
 C !USES:
       IMPLICIT NONE
 C     == Global variables ===
-#include "EEPARAMS.h"
 #include "SIZE.h"
-#include "GRID.h"
-#include "DYNVARS.h"
+#include "EEPARAMS.h"
 #ifdef ALLOW_OBSFIT
 # include "OBSFIT_SIZE.h"
 # include "OBSFIT.h"
@@ -128,8 +131,9 @@ C Create a binary file
 
       ENDIF !IF (obsfitDoNcOutput)
 
-#endif
+#endif /* ALLOW_OBSFIT */
 
+      RETURN
       END
 
 C---+----1----+----2----+----3----+----4----+----5----+----6----+----7-|--+----|
@@ -155,8 +159,8 @@ C     ==================================================================
 C !USES:
       IMPLICIT NONE
 C     == Global variables ===
-#include "EEPARAMS.h"
 #include "SIZE.h"
+#include "EEPARAMS.h"
 #ifdef ALLOW_OBSFIT
 # include "OBSFIT_SIZE.h"
 # include "OBSFIT.h"
