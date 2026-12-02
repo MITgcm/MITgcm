@@ -3,7 +3,6 @@
 STREAMICE Package
 -----------------
 
-
 Author: Daniel Goldberg
 
 .. _ssub_phys_pkg_streamice_intro:
@@ -12,15 +11,14 @@ Introduction
 ~~~~~~~~~~~~
 
 Package :filelink:`STREAMICE <pkg/streamice>` provides a dynamic land ice model for MITgcm.
-It was created primarily to develop a TAF- and OpenAD-generated ice model adjoint
+It was created primarily to develop a TAF- and Tapenade-generated ice model adjoint
 and to provide synchronous ice-ocean coupling through the :filelink:`SHELFICE <pkg/shelfice>` package.
 It solves a set of dynamic equations appropriate for floating ice-shelf
 flow as well as ice-stream and slower ice-sheet flow. It has been tested
 at the scale of one or several ice streams, but has not been tested at the continental scale.
 
-
 .. _ssub_phys_pkg_streamice_config:
-  
+
 STREAMICE configuration
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -31,8 +29,7 @@ Compile-time options
 time in the ``packages.conf`` file by adding a line ``streamice``  (see :numref:`using_packages`).
 
 Parts of the :filelink:`pkg/streamice`  code can be enabled or disabled at compile time via
-CPP flags. These options are set in :filelink:`STREAMICE_OPTIONS.h <pkg/streamice/STREAMICE_OPTIONS.h>`. 
-
+CPP flags. These options are set in :filelink:`STREAMICE_OPTIONS.h <pkg/streamice/STREAMICE_OPTIONS.h>`.
 
 .. tabularcolumns:: |\Y{.475}|\Y{.1}|\Y{.45}|
 .. table:: CPP flags used by :filelink:`pkg/streamice`.
@@ -56,7 +53,6 @@ CPP flags. These options are set in :filelink:`STREAMICE_OPTIONS.h <pkg/streamic
 
 .. | :varlink:`STREAMICE_SMOOTH_FLOATATION`        | #undef  | subgrid parameterization of transition across the grounding line                                                     |
 .. +-----------------------------------------------+---------+----------------------------------------------------------------------------------------------------------------------+
-  
 
 .. _ssub_phys_pkg_streamice_runtime:
 
@@ -70,7 +66,6 @@ Runtime parmeters: general flags and parameters
 
 Run-time parameters are set in file ``data.streamice`` (read in :filelink:`streamice_readparms.F <pkg/streamice/streamice_readparms.F>`).
 General :filelink:`pkg/streamice` parameters are set under :varlink:`STREAMICE_PARM01` as described in :numref:`tab_phys_pkg_streamice_runtimeparms`.
-
 
 .. tabularcolumns:: |\Y{.3}|\Y{.125}|\Y{.6}|
 .. table:: Run-time parameters and default values (defined under :varlink:`STREAMICE_PARM01` namelist)
@@ -121,7 +116,7 @@ General :filelink:`pkg/streamice` parameters are set under :varlink:`STREAMICE_P
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
    | :varlink:`streamice_calve_to_mask`        |    FALSE                     | if :varlink:`streamice_move_front` TRUE do not allow to advance beyond :varlink:`streamice_calve_mask`             |
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
-   | :varlink:`STREAMICE_use_log_ctrl`         |    FALSE                     | specify :math:`C` and :math:`B` via their logarithm rather than square root                                        | 
+   | :varlink:`STREAMICE_use_log_ctrl`         |    FALSE                     | specify :math:`C` and :math:`B` via their logarithm rather than square root                                        |
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
    | :varlink:`streamicecalveMaskFile`         |    :kbd:`' '`                | file to initialize :varlink:`streamice_calve_mask`                                                                 |
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
@@ -195,9 +190,9 @@ General :filelink:`pkg/streamice` parameters are set under :varlink:`STREAMICE_P
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
    | :varlink:`STREAMICE_uvel_ext_file`        |   FALSE                      | file to initialise `x`-velocity component (m/a)                                                                    |
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
-   | :varlink:`STREAMICE_vvel_ext_file`        |   FALSE                      | file to initialise `y`-velocity component (m/a)                                                                    | 
+   | :varlink:`STREAMICE_vvel_ext_file`        |   FALSE                      | file to initialise `y`-velocity component (m/a)                                                                    |
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
- 
+
 .. _ssub_phys_pkg_streamice_domain_setup:
 
 Configuring domain through files
@@ -215,7 +210,7 @@ is set to zero where ice thickness is zero, and boundaries between in-domain and
 
 When using this option, it is important that for all internal boundaries,
 :varlink:`streamice_ufacemask_bdry` and :varlink:`streamice_vfacemask_bdry` are -1
-(this will not be the case if :varlink:`streamiceuFaceBdryFile` and :varlink:`streamicevFaceBdryFile` are undefined). 
+(this will not be the case if :varlink:`streamiceuFaceBdryFile` and :varlink:`streamicevFaceBdryFile` are undefined).
 
 In fact, if :varlink:`streamice_hmask` is configured correctly, :varlink:`streamice_ufacemask_bdry`
 and :varlink:`streamice_vfacemask_bdry` can be set uniformly to -1, UNLESS there are no-stress or
@@ -244,12 +239,12 @@ There are different boundary condition types (denoted within the parameter names
 
 -  ``fluxbdry``: a mass volume flux is specified along this boundary, which becomes a boundary condition
    for the thickness advection equation (see :ref:`ssub_phys_pkg_streamice_eqns`). Velocities will be zero.
-   The corresponding parameters :varlink:`flux_bdry_val_NORTH`, :varlink:`flux_bdry_val_SOUTH`, 
+   The corresponding parameters :varlink:`flux_bdry_val_NORTH`, :varlink:`flux_bdry_val_SOUTH`,
    :varlink:`flux_bdry_val_EAST` and  :varlink:`flux_bdry_val_WEST` then set the values.
 
 -  ``CFBC``: calving front boundary condition, a Neumann condition based on ice thickness and bed depth,
    is imposed at this boundary (see :ref:`ssub_phys_pkg_streamice_eqns`).
-  
+
 Note the above only apply if there is dynamic ice in the cells at the boundary in question.
 The boundary conditions are then set by specifying the above conditions over ranges of each
 (north/south/east/west) boundary. The division of each boundary should be exhaustive and the ranges should not overlap.
@@ -257,11 +252,11 @@ Parameters to initialize boundary conditions (defined under :varlink:`STREAMICE_
 
 .. table:: Parameters to initialize boundary conditions (defined under :varlink:`STREAMICE_PARM03` namelist)
    :name: tab_phys_pkg_streamice_domainparms
-  
+
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
    | Parameter                                 | Default                      | Description                                                                                                        |
    +===========================================+==============================+====================================================================================================================+
-   | :varlink:`min_x_noflow_NORTH`             |   0                          | western limit of no-flow region on northern boundary (m)                                                           | 
+   | :varlink:`min_x_noflow_NORTH`             |   0                          | western limit of no-flow region on northern boundary (m)                                                           |
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
    | :varlink:`max_x_noflow_NORTH`             |   0                          | eastern limit of no-flow region on northern boundary (m)                                                           |
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
@@ -334,9 +329,8 @@ Parameters to initialize boundary conditions (defined under :varlink:`STREAMICE_
    | :varlink:`flux_bdry_val_WEST`             |   0                          | volume flux per width entering at flux-boundary on southern boundary (m\ :sup:`2`\ /a)                             |
    +-------------------------------------------+------------------------------+--------------------------------------------------------------------------------------------------------------------+
 
-  
 .. _ssub_phys_pkg_streamice_descr:
-  
+
 Description
 ~~~~~~~~~~~
 
@@ -400,18 +394,6 @@ wherever
 is satisfied. Floatation criteria is stored in :varlink:`float_frac_streamice`,
 equal to 1 where ice is grounded, and equal to 0 where ice is floating.
 
-The strain rates :math:`\varepsilon_{ij}` are generalized to the case of
-orthogonal curvilinear coordinates, to include the "metric" terms that
-arise when casting the equations of motion on a sphere or projection on
-to a sphere (see :ref:`para_phys_pkg_seaice_discretization`).
-Thus
-
-.. math::
-   \begin{aligned}
-   \dot{\varepsilon}_{xx} = & u_x + k_1 v, \notag \\
-   \dot{\varepsilon}_{yy} = & v_y + k_1 u, \notag \\ 
-   \dot{\varepsilon}_{xy} = & \frac{1}{2}(u_y+v_x) + k_1 u + k_2 v. \notag \end{aligned}
-
 :math:`\nu` has the form arising from Glen's law
 
 .. math::
@@ -421,7 +403,7 @@ Thus
    \varepsilon}_{\min}^2\right)^{\frac{1-n}{2n}}
    :label: visc_eqn
 
-though the form is slightly different if a hybrid formulation is used. 
+though the form is slightly different if a hybrid formulation is used.
 
 Whether :math:`\tau_b` is nonzero depends on whether the floatation
 condition is satisfied. Currently this is determined simply on an
@@ -433,35 +415,35 @@ rethought if the effects of tides are to be considered.
 .. math::
    \vec{\tau}_b = C (|\vec{u}|^2+u_{\min}^2)^{\frac{m-1}{2}}\vec{u}.
    :label: tau_eqn
- 
+
 Again, the form is slightly different if a hybrid formulation is to be
 used, and the velocity refers to sliding velocity (:math:`u_b`).
 
 An alternative to the above "power law" sliding parameterization can be used by
-defining the :varlink:`STREAMICE_COULOMB_SLIDING` CPP option and setting 
+defining the :varlink:`STREAMICE_COULOMB_SLIDING` CPP option and setting
 :varlink:`streamice_allow_reg_coulomb` to ``.TRUE.``:
 
 .. math::
    \vec{\tau}_b = C\frac{|u|^{m}N}{2\left[C^{1/m}|u|+(0.5N)^{1/m}\right]^{m}}u^{-1}\vec{u}
    :label: coul_eqn
 
-where :math:`u` is shorthand for the regularized norm in :eq:`tau_eqn` (or for :math:`u_b` if a hybrid formulation is used). 
+where :math:`u` is shorthand for the regularized norm in :eq:`tau_eqn` (or for :math:`u_b` if a hybrid formulation is used).
 :math:`m` is the same exponent as in :eq:`tau_eqn`. :math:`N` is effective pressure:
 
 .. math::
    N = \rho g (h - h_f),
    :label: eff_press
 
-with :math:`h_f` the floatation thickness 
+with :math:`h_f` the floatation thickness
 
 .. math::
    h_f = \max\left(0,-\frac{\rho_w}{\rho}R\right),
 
 where :math:`R` is bed elevation. This formulation was used in the MISMIP+ intercomparison tests :cite:`asay-davis:16`.
-:eq:`eff_press` assumes complete hydraulic connectivity to the ocean throughout 
-the domain, which is likely only true within a few tens of kilometers of the 
-grounding line. With this sliding relation, Coulomb sliding is predominant near the grounding line, with 
-the yield strength proportional to height above floatation. Further inland sliding transitions to 
+:eq:`eff_press` assumes complete hydraulic connectivity to the ocean throughout
+the domain, which is likely only true within a few tens of kilometers of the
+grounding line. With this sliding relation, Coulomb sliding is predominant near the grounding line, with
+the yield strength proportional to height above floatation. Further inland sliding transitions to
 the power law relation in :eq:`tau_eqn`.
 
 The momentum equations are solved together with appropriate boundary
@@ -471,15 +453,15 @@ condition (CFBC), the boundary condition has the following form:
 .. math::
    (h\nu(4\dot{\varepsilon}_{xx}+2\dot{\varepsilon}_{yy}))n_x +
    (2h\nu\dot{\varepsilon}_{xy})n_y = \frac{1}{2}g \left(\rho h^2 - \rho_w
-   b^2\right)n_x   
+   b^2\right)n_x
    :label: cfbc_x
 
 .. math::
    (2h\nu\dot{\varepsilon}_{xy})n_x +
    (h\nu(4\dot{\varepsilon}_{yy}+2\dot{\varepsilon}_{xx}))n_y = \frac{1}{2}g
-   \left(\rho h^2 - \rho_w b^2\right)n_y. 
+   \left(\rho h^2 - \rho_w b^2\right)n_y.
    :label: cfbc_y
- 
+
 Here :math:`\vec{n}` is the normal to the boundary, and :math:`b`
 is ice base.
 
@@ -513,6 +495,38 @@ becomes
 In the formulation for :math:`\tau_b`, :math:`u_b`, the horizontal
 velocity at :math:`u_b` is used instead. The details are given in Goldberg (2011)
 :cite:`goldberg:2011`.
+
+General Orthogonal Curvilinear Coordinates
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The strain rates :math:`\varepsilon_{ij}` are generalized to the case of
+orthogonal curvilinear coordinates, to include the "metric" terms that
+arise when casting the equations of motion on a sphere or projection on
+to a sphere:
+
+.. math::
+   \begin{aligned}
+   \dot{\varepsilon}_{xx} = & \frac{\partial u}{\partial x} + k_2 v, \notag \\
+   \dot{\varepsilon}_{yy} = & \frac{\partial v}{\partial y} + k_1 u, \notag \\
+   \dot{\varepsilon}_{xy} = & \frac{1}{2}(\frac{\partial u}{\partial y}+ \frac{\partial v}{\partial x} - k_1 v - k_2 u). \notag \end{aligned}
+
+:math:`k_1` and :math:`k_2` are terms describing how the mesh spacing changes when moving across the mesh. See :ref:`para_phys_pkg_seaice_discretization` for their general definitions. In the specific case of spherical polar coordinates, :math:`k_1=0` and :math:`k_2=-\mathrm{tan}(\phi)/a`, where :math:`\phi` is latitude and :math:`a` is the spherical (earth) radius.
+
+As with the sea-ice model, additional terms are needed in the stress balance (expressed here for SSA only):
+
+.. math::
+   \begin{aligned}
+   \partial_x(h\nu(4\dot{\varepsilon}_{xx}+2\dot{\varepsilon}_{yy})) +
+   \partial_y(2h\nu\dot{\varepsilon}_{xy}) - k_1 h\nu(4\dot{\varepsilon}_{yy}+2\dot{\varepsilon}_{xx}) + & 2k_2 h\nu\dot{\varepsilon}_{xy} \notag \\
+   & - \tau_{bx} = \rho g h \frac{\partial s}{\partial x},\end{aligned}
+   :label: mom_x_latlon
+
+.. math::
+   \begin{aligned}
+   \partial_x(2h\nu\dot{\varepsilon}_{xy}) +
+   \partial_y(h\nu(4\dot{\varepsilon}_{yy}+2\dot{\varepsilon}_{xx})) - k_2 h\nu(4\dot{\varepsilon}_{xx}+2\dot{\varepsilon}_{yy}) + & 2k_1 h\nu\dot{\varepsilon}_{xy} \notag \\
+   & - \tau_{by} = \rho g h \frac{\partial s}{\partial y}.\end{aligned}
+   :label: mom_y_latlon
 
 .. _ssub_phys_pkg_streamice_advance:
 
@@ -556,6 +570,8 @@ where :math:`n` is :varlink:`n_glen`.
 :math:`\mathrm{Pa}^{1/2} (\mathrm{m }\ \mathrm{yr}^{-1})^{n_b}`
 where :math:`n_b` is :varlink:`n_basal_friction`.
 
+.. _para_phys_pkg_streamice_discretization:
+
 Numerical Details
 ~~~~~~~~~~~~~~~~~
 
@@ -566,7 +582,7 @@ Numerical Details
    :name: figstencil
 
    Grid locations of thickness (`h`), velocity (`u,v`), area, and various masks.
-   
+
 .. figure:: figs/mask_cover.*
    :width: 50%
    :align: center
@@ -609,7 +625,7 @@ arrays within :filelink:`pkg/streamice`. They are
 :math:`hmask` is defined at cell centers, like :math:`h`. :math:`umask`
 and :math:`vmask` are defined at cell nodes, like velocities.
 :math:`ufacemaskbdry` and :math:`vfacemaskbdry` are defined at cell
-faces, like velocities in a C-grid - but unless one sets 
+faces, like velocities in a C-grid - but unless one sets
 ``#define`` :varlink:`STREAMICE_GEOM_FILE_SETUP`  in
 :filelink:`STREAMICE_OPTIONS.h <pkg/streamice/STREAMICE_OPTIONS.h>`,
 the values are only relevant at the boundaries of the grid.
@@ -626,7 +642,6 @@ With :math:`umask` and :math:`vmask` appropriately initialized, subroutine
 Contributions are only evaluated if :math:`hmask=1` in a given cell, and a given nodal
 basis function is only considered if :math:`umask=1` or :math:`vmask=1`
 at that node.
-
 
 Additional Features
 ~~~~~~~~~~~~~~~~~~~
@@ -665,12 +680,12 @@ as in Goldberg et al. (2015) :cite:`Goldberg:2015`. The user can then modify the
 .. math::
    (h\nu(4\dot{\varepsilon}_{xx}+2\dot{\varepsilon}_{yy}))n_x +
    (2h\nu\dot{\varepsilon}_{xy})n_y = \frac{1}{2}g \left(\rho h^2 - \rho_w
-   b^2\right)n_x + \sigma n_x + \tau n_y 
+   b^2\right)n_x + \sigma n_x + \tau n_y
 
 .. math::
   (2h\nu\dot{\varepsilon}_{xy})n_x +
    (h\nu(4\dot{\varepsilon}_{yy}+2\dot{\varepsilon}_{xx}))n_y = \frac{1}{2}g
-   \left(\rho h^2 - \rho_w b^2\right)n_y + \sigma n_y + \tau n_x 
+   \left(\rho h^2 - \rho_w b^2\right)n_y + \sigma n_y + \tau n_x
 
 In these equations, :math:`\sigma` and :math:`\tau` represent normal and shear stresses at the boundaries of cells.
 They are not specified directly, but through coefficients :math:`\gamma_{\sigma}` and :math:`\gamma_{\tau}`:
@@ -694,11 +709,12 @@ have an effect if they are specified along calving front boundaries (see :ref:`s
 Adjoint
 ~~~~~~~
 
-The STREAMICE package is adjointable using both TAF (Goldberg et al. 2013 :cite:`goldberg_heimbach:2013`)
-and OpenAD (Goldberg et al. 2016 :cite:`goldberg_openad_fixed:2016`). In OpenAD, the fixed-point method of
-:cite:`christianson:94` is implemented, greatly reducing the memory requirements and also improving performance when PETSc is used.
+The STREAMICE package is adjointable using both TAF (Goldberg et al. 2013 :cite:`goldberg_heimbach:2013`),
+OpenAD (Goldberg et al. 2016 :cite:`goldberg_openad_fixed:2016`), and Tapenade. In Tapenade, the fixed-point method of
+Christianson (1994) :cite:`christianson:94` is implemented, greatly reducing the memory requirements and also improving performance when PETSc is used.
+(**Note**: OpenAD differentiation is no longer supported by MITgcm.)
 
-Verification experiments with both OpenAD and TAF are located in the :filelink:`verification/halfpipe_streamice` (see below).
+Verification experiments with both TAF and Tapenade are located in the :filelink:`verification/halfpipe_streamice` (see below).
 
 Key Subroutines
 ~~~~~~~~~~~~~~~
@@ -732,18 +748,17 @@ Top-level routine: :filelink:`streamice_timestep.F <pkg/streamice/streamice_time
   |    |       #endif
   |    |
   |    |-- #ifdef STREAMICE_HYBRID_STRESS
-  |         STREAMICE_VISC_BETA_HYBRID 
+  |         STREAMICE_VISC_BETA_HYBRID
   |        #else
-  |         STREAMICE_VISC_BETA 
+  |         STREAMICE_VISC_BETA
   |        #endif
   |
   |-- STREAMICE_ADVECT_THICKNESS
   |   |
-  |   |-- STREAMICE_ADV_FRONT  
+  |   |-- STREAMICE_ADV_FRONT
   |
   |-- STREAMICE_UPD_FFRAC_UNCOUPLED
   |
-
 
 STREAMICE diagnostics
 ~~~~~~~~~~~~~~~~~~~~~
