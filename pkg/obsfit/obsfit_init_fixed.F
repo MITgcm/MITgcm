@@ -21,7 +21,7 @@ C     == Global variables ===
 #include "GRID.h"
 #include "DYNVARS.h"
 #ifdef ALLOW_CAL
-#include "cal.h"
+# include "cal.h"
 #endif
 #ifdef ALLOW_OBSFIT
 # include "OBSFIT_SIZE.h"
@@ -98,7 +98,7 @@ c     _RL xy_buffer_r8(0:sNx+1,0:sNy+1)
 # ifdef ALLOW_TANGENTLINEAR_RUN
       CHARACTER*(MAX_LEN_FNAM) tlobsfnameequinc, tlobsfnameequincglo
 # endif
-      CHARACTER*(MAX_LEN_MBUF) msgbuf
+      CHARACTER*(MAX_LEN_MBUF) msgBuf
       LOGICAL stopObsfit
       INTEGER stopObsfit_cnt
       INTEGER stopGenericGrid, stopGenericGrid_max
@@ -107,19 +107,19 @@ c     _RL xy_buffer_r8(0:sNx+1,0:sNy+1)
       stopGenericGrid_max = 0
 
       iUnit = standardMessageUnit
-      WRITE( msgbuf,'(A)' ) ' '
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE( msgbuf,'(A)' )
+      WRITE( msgBuf,'(A)' ) ' '
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
+      WRITE( msgBuf,'(A)' )
      &     '// ======================================================='
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE( msgbuf,'(A)' )
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
+      WRITE( msgBuf,'(A)' )
      &     '// insitu obsfit model sampling >>> START <<<'
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE( msgbuf,'(A)' )
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
+      WRITE( msgBuf,'(A)' )
      &     '// ======================================================='
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE(msgbuf,'(A)' ) ' '
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
+      WRITE(msgBuf,'(A)' ) ' '
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
       IF ( (.NOT.obsfitDoGenGrid) .AND.
      &     (.NOT.usingSphericalPolarGrid .OR. rotateGrid) ) THEN
@@ -141,23 +141,23 @@ c       CALL ALL_PROC_DIE( myThid )
 c       STOP 'ABNORMAL END: S/R OBSFIT_INIT_FIXED'
 c      ENDIF
 
-      WRITE( msgbuf,'(A)' ) ' '
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE( msgbuf,'(A)' ) 'general packages parameters :'
+      WRITE( msgBuf,'(A)' ) ' '
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
+      WRITE( msgBuf,'(A)' ) 'general packages parameters :'
 
       JL = ILNBLNK( obsfitDir )
       IF (JL.NE.0) THEN
-       WRITE( msgbuf,'(2A)' ) '  obsfitDir ',obsfitDir(1:JL)
+       WRITE( msgBuf,'(2A)' ) '  obsfitDir ',obsfitDir(1:JL)
       ELSE
-       WRITE( msgbuf,'(2A)' ) '  obsfitDir ','./'
+       WRITE( msgBuf,'(2A)' ) '  obsfitDir ','./'
       ENDIF
       CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE( msgbuf,'(A,l5)' ) '  obsfitDoGenGrid  ',obsfitDoGenGrid
+      WRITE( msgBuf,'(A,l5)' ) '  obsfitDoGenGrid  ',obsfitDoGenGrid
       CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE( msgbuf,'(A,l5)' ) '  obsfitDoNcOutput ',obsfitDoNcOutput
+      WRITE( msgBuf,'(A,l5)' ) '  obsfitDoNcOutput ',obsfitDoNcOutput
       CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE( msgbuf,'(A)' ) ' '
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+      WRITE( msgBuf,'(A)' ) ' '
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
       _BEGIN_MASTER( myThid )
 
@@ -186,15 +186,11 @@ C Initialize global variables for obsfit_read_obs.F
        IL = ILNBLNK( obsfitFiles(num_file) )
        IF (IL.NE.0) THEN
         WRITE( obsfitFile,'(1A)' ) obsfitFiles(num_file)(1:IL)
-        WRITE( msgbuf,'(A)' ) ' '
-        CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
-        WRITE( msgbuf,'(A,I3,2A)' ) 'obsfit file #', num_file,
+        WRITE( msgBuf,'(A)' ) ' '
+        CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
+        WRITE( msgBuf,'(A,I3,2A)' ) 'obsfit file #', num_file,
      &       ' is ', obsfitFile(1:IL)
-        CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
-       ENDIF
-
-       IL = ILNBLNK( obsfitFile )
-       IF (IL.NE.0) THEN
+        CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
 C===========================================================
 C Open input files and read information
@@ -230,10 +226,10 @@ C (ObsNo=0 so that the rest of this file's setup is skipped)
          ObsNo(num_file) = 0
         ENDIF
 
-        WRITE(msgbuf,'(A,I9)')
+        WRITE(msgBuf,'(A,I9)')
      &       '  # of observations in file                   =',
      &       obsNo(num_file)
-        CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+        CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
 C Read number of interpolation points (generic grid only):
         err = NF_INQ_DIMID(fid,'iINTERP', dimid)
@@ -268,10 +264,10 @@ C (reset iINTERP so that the reads below stay in bounds)
          iINTERP = NUM_INTERP_PTS_OBS
         ENDIF
 
-        WRITE( msgbuf,'(A,I9)' )
+        WRITE( msgBuf,'(A,I9)' )
      &       '  # of interpolation points                   =',
      &       iINTERP
-        CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+        CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
 C Read number of samples (if missing, assume it's 1):
         loopThroughSamples = 1
@@ -279,10 +275,10 @@ C Read number of samples (if missing, assume it's 1):
         IF ( err.NE.NF_NOERR ) THEN
          loopThroughSamples = 0
 
-         WRITE( msgbuf,'(2A)' )
+         WRITE( msgBuf,'(2A)' )
      &        '      input obsfit file does not include NP ',
      &        '      (num. samples); assume NP=1 for all obs '
-         CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+         CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
         ENDIF
 
@@ -305,7 +301,6 @@ C Read the info for observations:
      &       'INIT_FIXED: NF_INQ_VARID obs_uncert',err,0,0,myThid )
 
         IF ( nerr.NE.0 ) THEN
-         IL  = ILNBLNK( obsfitFile )
          WRITE( msgBuf,'(3A)' )
      &        'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL),
      &        '.nc is not in the pkg/obsfit format'
@@ -318,10 +313,10 @@ C Read the info for observations:
 C Time interval (if missing, assume instantaneous):
         IF ( err.NE.NF_NOERR ) THEN
          readDelT = 0
-         WRITE( msgbuf,'(2A)' )
+         WRITE( msgBuf,'(2A)' )
      &        '      input obsfit file does not include time interval;',
      &        '      assume observations are instantaneous '
-         CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+         CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
         ENDIF
 
 C Read the info for samples:
@@ -344,7 +339,6 @@ C Read the info for samples:
 
 C Stop if any of the sample variables above is missing
         IF ( nerr.NE.0 ) THEN
-         IL  = ILNBLNK( obsfitFile )
          WRITE( msgBuf,'(3A)' )
      &        'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL),
      &        '.nc is not in the pkg/obsfit format'
@@ -357,10 +351,10 @@ C Stop if any of the sample variables above is missing
 C Weight for each sample (if missing, assume all samples weigh equally):
         IF ( err.NE.NF_NOERR ) THEN
          weighSamples = 0
-         WRITE( msgbuf,'(2A)' )
+         WRITE( msgBuf,'(2A)' )
      &        '      input obsfit file does not include sample weight;',
      &        '      assume all samples are weighed evenly '
-         CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+         CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
         ENDIF
 
         IF (obsfitDoGenGrid) THEN
@@ -382,8 +376,7 @@ C Read interpolation information (grid points, fractions, etc.)
          err = NF_INQ_VARID(fid,'sample_interp_k',varID_intp6)
          nerr = nerr + ABS( err - NF_NOERR )
          IF ( nerr.NE.0 ) THEN
-          IL  = ILNBLNK( obsfitFile )
-          WRITE( msgBuf,'(3A)' )
+          WRITE( msgBuf,'(4A)' )
      &         'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL), '.nc is',
      &         ' missing interpolation information (obsfitDoGenGrid)'
           CALL PRINT_ERROR( msgBuf, myThid )
@@ -534,7 +527,6 @@ C Read a chunk
      &         (vec_start.LE.0) .OR.
      &         (vec_count+vec_start-1.GT.ObsNo(num_file)) )
      &    THEN
-           IL  = ILNBLNK( obsfitFile )
            WRITE( msgBuf,'(3A)' )
      &          'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL),
      &          '.nc was not read properly (case 1).'
@@ -542,7 +534,7 @@ C Read a chunk
            stopObsfit = .TRUE.
           ENDIF
 
-C Read time 
+C Read time
           err = NF_GET_VARA_DOUBLE( fid,varID1a,vec_start,
      &          vec_count, tmpyymmdd )
           nerr = ABS( err - NF_NOERR )
@@ -634,17 +626,17 @@ C delT=0: instantaneous
             IF ( obsfitOperation(num_file).LT.0 ) THEN
              obsfitOperation(num_file) = op_cur
             ELSEIF ( op_cur.NE.obsfitOperation(num_file) ) THEN
-             WRITE(msgbuf,'(3A,I9,A)')
+             WRITE(msgBuf,'(3A,I9,A)')
      &        'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL),
      &        '.nc: obs #', ic+chunk, ' has a different operation'
-             CALL PRINT_ERROR( msgbuf, myThid )
-             WRITE(msgbuf,'(2A)')
+             CALL PRINT_ERROR( msgBuf, myThid )
+             WRITE(msgBuf,'(2A)')
      &        '(sign of obs_delT) than the first obs; all obs in ',
      &        'a file must be of the same type'
-             CALL PRINT_ERROR( msgbuf, myThid )
-             WRITE(msgbuf,'(A)')
+             CALL PRINT_ERROR( msgBuf, myThid )
+             WRITE(msgBuf,'(A)')
      &        '(delT>0: average, delT<0: integral, delT=0: instant.)'
-             CALL PRINT_ERROR( msgbuf, myThid )
+             CALL PRINT_ERROR( msgBuf, myThid )
              stopObsfit = .TRUE.
             ENDIF
 
@@ -661,29 +653,29 @@ C If yes then store obs index position and number of samples
              ObsNo_valid = ObsNo_valid+1
 C Check that the maximum number of obs per file is not exceeded
              IF ( ObsNo_valid .GT. NOBSMAX_OBS ) THEN
-              WRITE(msgbuf,'(5A,I8)')
+              WRITE(msgBuf,'(5A,I8)')
      &         'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL),
      &         '.nc was not read properly.',
      &         ' Number of valid observations in one file ',
      &         ' exceeds NOBSMAX_OBS=', NOBSMAX_OBS
-              CALL PRINT_ERROR( msgbuf, myThid )
-              WRITE(msgbuf,'(A)')
+              CALL PRINT_ERROR( msgBuf, myThid )
+              WRITE(msgBuf,'(A)')
      &         'Increase NOBSMAX_OBS in OBSFIT_SIZE.h and recompile'
-              CALL PRINT_ERROR( msgbuf, myThid )
+              CALL PRINT_ERROR( msgBuf, myThid )
               stopObsfit = .TRUE.
              ENDIF
 C Check that the maximum number of samples per obs is not exceeded
              IF ( np_cur .GT. NSAMP_PER_OBS_MAX ) THEN
-              WRITE(msgbuf,'(5A,I8)')
+              WRITE(msgBuf,'(5A,I8)')
      &         'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL),
      &         '.nc was not read properly.',
      &         ' Number of samples in one observation ',
      &         ' exceeds NSAMP_PER_OBS_MAX=', NSAMP_PER_OBS_MAX
-              CALL PRINT_ERROR( msgbuf, myThid )
-              WRITE(msgbuf,'(2A)')
+              CALL PRINT_ERROR( msgBuf, myThid )
+              WRITE(msgBuf,'(2A)')
      &        'Increase NSAMP_PER_OBS_MAX in OBSFIT_SIZE.h ',
      &        'and recompile'
-              CALL PRINT_ERROR( msgbuf, myThid )
+              CALL PRINT_ERROR( msgBuf, myThid )
               stopObsfit = .TRUE.
              ENDIF
 C Store obs info only if the size checks passed
@@ -702,16 +694,16 @@ C Check that the maximum number of samples per file is not exceeded;
 C this applies to all obs, in run time or not, since samples are
 C indexed by their position in the file
             IF ( sample_cnt+np_cur-1 .GT. NSAMPLES_MAX_GLO ) THEN
-             WRITE(msgbuf,'(5A,I8)')
+             WRITE(msgBuf,'(5A,I8)')
      &        'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL),
      &        '.nc was not read properly. ',
      &        'Total number of samples in file',
      &        ' exceeds NSAMPLES_MAX_GLO=', NSAMPLES_MAX_GLO
-             CALL PRINT_ERROR( msgbuf, myThid )
-             WRITE(msgbuf,'(2A)')
+             CALL PRINT_ERROR( msgBuf, myThid )
+             WRITE(msgBuf,'(2A)')
      &        'Increase NSAMPLES_MAX_GLO in OBSFIT_SIZE.h ',
      &        'and recompile'
-             CALL PRINT_ERROR( msgbuf, myThid )
+             CALL PRINT_ERROR( msgBuf, myThid )
              stopObsfit = .TRUE.
             ENDIF
 
@@ -736,17 +728,17 @@ C Number of valid observations in the file
         IF ( obsfitOperation(num_file).LT.0 )
      &       obsfitOperation(num_file) = 0
 
-        WRITE( msgbuf,'(A,I9)' )
+        WRITE( msgBuf,'(A,I9)' )
      &       '  # of obs with erroneous HHMMSS values =', ObsNo_hh
-        CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+        CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
-        WRITE( msgbuf,'(A,I9)' )
+        WRITE( msgBuf,'(A,I9)' )
      &       '  # of obs with window ending after run =', ObsNo_win
-        CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+        CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
-        WRITE(msgbuf,'(A,I9)')
+        WRITE(msgBuf,'(A,I9)')
      &       '  # of obs within time period  =', ObsNo(num_file)
-        CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+        CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
 C===========================================================
 C Second: loop through samples
@@ -825,7 +817,6 @@ C Read a chunk
      &           (vec_start.LE.0).OR.
      &           (vec_count+vec_start-1.GT.
      &            sampleNo(num_file,bi,bj)) ) THEN
-             IL  = ILNBLNK( obsfitFile )
              WRITE( msgBuf,'(3A)' )
      &            'OBSFIT_INIT_FIXED: file ', obsfitFile(1:IL),
      &            '.nc was not read properly (case 3).'
@@ -833,7 +824,7 @@ C Read a chunk
              stopObsfit = .TRUE.
             ENDIF
 
-C Read sample info 
+C Read sample info
             err = NF_GET_VARA_INT( fid,varID2,vec_start,
      &            vec_count, tmp_type2 )
             nerr = ABS( err - NF_NOERR )
@@ -1340,17 +1331,17 @@ C Check that maximum number of samples per tile is not exceeded
 C Number of valid samples in the file
           sampleNo(num_file,bi,bj) = sampleNo_tile
 
-          WRITE( msgbuf,'(A,I4,A,I4)' )
+          WRITE( msgBuf,'(A,I4,A,I4)' )
      &         '  current tile is bi,bj                      =',
      &         bi,',',bj
           CALL PRINT_MESSAGE(
-     &         msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+     &         msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
-          WRITE( msgbuf,'(A,I9)' )
+          WRITE( msgBuf,'(A,I9)' )
      &         '  # of samples within tile and time period  =',
      &         sampleNo(num_file,bi,bj)
           CALL PRINT_MESSAGE(
-     &         msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+     &         msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
           IF ( ntype_ssh.GT.0 ) THEN
            IF ( ntype_other.GT.0 ) THEN
@@ -1511,7 +1502,6 @@ C===========================================================
        stopGenericGrid_max = MAX( stopGenericGrid_max,
      &                            stopGenericGrid )
 
-
       ENDDO !num_file
 
 C===========================================================
@@ -1610,22 +1600,22 @@ c2) stop after other kind of errors
        STOP 'ABNORMAL END: S/R OBSFIT_INIT_FIXED'
       ENDIF
 
-      WRITE(msgbuf,'(A)') ' '
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
-      WRITE( msgbuf,'(A)' )
+      WRITE(msgBuf,'(A)') ' '
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
+      WRITE( msgBuf,'(A)' )
      &'// ======================================================='
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
-      WRITE( msgbuf,'(A)' )
+      WRITE( msgBuf,'(A)' )
      &'// obsfit model sampling >>> END <<<'
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
-      WRITE( msgbuf,'(A)' )
+      WRITE( msgBuf,'(A)' )
      &'// ======================================================='
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
-      WRITE( msgbuf,'(A)' ) ' '
-      CALL PRINT_MESSAGE( msgbuf, iUnit, SQUEEZE_RIGHT, myThid )
+      WRITE( msgBuf,'(A)' ) ' '
+      CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
 
 #endif
 
