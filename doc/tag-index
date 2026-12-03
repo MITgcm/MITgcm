@@ -1,6 +1,9 @@
     Notes on tags used in MITgcmUV
     ==============================
 
+o pkg/obsfit:
+  - refine check and error messages (like in pkg/profiles) to report all errors
+    before stopping. Also clean-up common blocks, comments/description ...
 o doc/phys_pkgs:
   - update pkg/streamice documentation to reflect removal of OpenAD and
     updates to code for metric terms.
