@@ -921,9 +921,7 @@ C     MITgcm GLobal variables
 
 C LOCAL VARIABLES
       INTEGER i, j, k
-      _RL  bdepth
-      _RL  cdepth
-      _RL  pressc
+      _RL pAppl
       _RL t
       _RL s
       _RL zds
@@ -958,25 +956,11 @@ C pH scale converstions
       _RL total2sw
       _RL sw2total
 
-c determine pressure (bar) from depth
-c 1 BAR at z=0m (atmos pressure)
-c use UPPER surface of cell so top layer pressure = 0 bar
-c for surface exchange coeffs
-
 cmick..............................
 c        write(6,*)'Klevel ',klevel
 
-        bdepth = 0. _d 0
-        cdepth = 0. _d 0
-        pressc = 1. _d 0
-        do k = 1,Klevel
-            cdepth = bdepth + 0.5 _d 0*drF(k)
-            bdepth = bdepth + drF(k)
-            pressc = 1. _d 0 + 0.1 _d 0*cdepth
-        end do
-cmick...................................................
-c        write(6,*)'depth,pressc ',cdepth,pressc
-cmick....................................................
+C Applied pressure for pressure corrections a la Millero (1995)
+        pAppl = -0.1 _d 0*rC(Klevel)
 
         do i=imin,imax
          do j=jmin,jmax
@@ -1016,7 +1000,7 @@ C       Recalculate Fugacity Factor needed for non-ideality in ocean
 C       with pressure dependence.
 C       Reference : Weiss (1974) Marine Chemistry
 C       pH scale  : N/A
-           Pzatm = 1.01325 _d 0+pressc ! bars
+           Pzatm = 1.01325 _d 0 + pAppl ! bars
            delta = (57.7 _d 0 - 0.118 _d 0*t_k)
            B1 = -1636.75 _d 0 + 12.0408 _d 0*t_k -0.0327957 _d 0*t_k*t_k
            B  = B1 + 3.16528 _d 0*t_k*t_k*t_k*(0.00001 _d 0)
@@ -1029,7 +1013,7 @@ C       Apply pressure dependence to the dissociation constant of hydrogen
 C       sulfate (bisulfate).  Ref: Millero (1995) for pressure correction
            zdvi         =  -18.03 _d 0 + t*(0.0466 _d 0 + t*0.316 _d -3)
            zdki         = ( -4.53 _d 0 + t*0.0900 _d 0)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            aks(i,j,bi,bj) = total2free_surf*aks(i,j,bi,bj) * exp(pfac)
 
            total2free = 1. _d 0/
@@ -1048,7 +1032,7 @@ C       Apply pressure dependence to dissociation constant for hydrogen fluoride
 C       References: Millero (1995) for pressure correction
            zdvi   =   -9.78 _d 0 + t*(-0.0090 _d 0 - t*0.942 _d -3)
            zdki   = ( -3.91 _d 0 + t*0.054 _d 0)*1. _d -3
-           pfac   = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac   = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            akf(i,j,bi,bj) = total2free_surf*akf(i,j,bi,bj) * exp(pfac)
 
 C free2sw has an additional component from fluoride add it here
@@ -1068,7 +1052,7 @@ C       Apply pressure dependence to 1rst dissociation constant of carbonic acid
 C       References: Millero (1982) pressure correction
            zdvi =  -25.50 _d 0 -0.151 _d 0*zds + 0.1271 _d 0*t
            zdki = ( -3.08 _d 0 -0.578 _d 0*zds + 0.0877 _d 0*t)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            ak1(i,j,bi,bj) = (total2sw_surf*ak1(i,j,bi,bj)
      &                      * exp(pfac))*sw2total
 
@@ -1077,7 +1061,7 @@ C       Apply pressure dependence to 2nd dissociation constant of carbonic acid
 C       References: Millero (1979) pressure correction
            zdvi = -15.82 _d 0 + 0.321 _d 0*zds - 0.0219 _d 0*t
            zdki = ( 1.13 _d 0 - 0.314 _d 0*zds - 0.1475 _d 0*t)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            ak2(i,j,bi,bj) = (total2sw_surf*ak2(i,j,bi,bj)
      &                      * exp(pfac))*sw2total
 
@@ -1087,7 +1071,7 @@ C       References: Millero (1979) pressure correction
            zdvi      = -29.48 _d 0 + 0.295 _d 0*zds + 0.1622 _d 0*t
      &                 - 0.002608 _d 0*t*t
            zdki      = (-2.84 _d 0 + 0.354 _d 0*zds)*1. _d -3
-           pfac =  (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac =  (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            akb(i,j,bi,bj) = (total2sw_surf*akb(i,j,bi,bj)
      &                      * exp(pfac))*sw2total
 
@@ -1096,7 +1080,7 @@ C       Apply pressure dependence to water dissociation constant Kw in
 C       (mol/kg-SW)^2. Ref.: Millero (pers. comm. 1996) for pressure correction
            zdvi    =  -20.02 _d 0 + 0.1119 _d 0*t - 0.1409 _d -2*t*t
            zdki    = ( -5.13 _d 0 + 0.0794 _d 0*t)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            akw(i,j,bi,bj) = (total2sw_surf*akw(i,j,bi,bj)
      &                      * exp(pfac))*sw2total
 
@@ -1106,7 +1090,7 @@ C       of phosphoric acid (H3PO4) in seawater
 C       References: Millero (1995) for pressure correction
            zdvi      =  -14.51 _d 0 + 0.1211 _d 0*t - 0.321 _d -3*t*t
            zdki      = ( -2.67 _d 0 + 0.0427 _d 0*t)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            ak1p(i,j,bi,bj) = (total2sw_surf*ak1p(i,j,bi,bj)
      &                       * exp(pfac))*sw2total
 
@@ -1116,7 +1100,7 @@ C       of phosphoric acid (H3PO4) in seawater
 C       References: Millero (1995) for pressure correction
            zdvi       =  -23.12 _d 0 + 0.1758 _d 0*t -2.647 _d -3*t*t
            zdki       = ( -5.15 _d 0 +   0.09 _d 0*t)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            ak2p(i,j,bi,bj) = (total2sw_surf*ak2p(i,j,bi,bj)
      &                       * exp(pfac))*sw2total
 
@@ -1126,7 +1110,7 @@ C       of phosphoric acid (H3PO4) in seawater
 C       References: Millero (1995) for pressure correction
            zdvi      =  -26.57 _d 0 + 0.2020 _d 0*t -3.042 _d -3*t*t
            zdki      = ( -4.08 _d 0 + 0.0714 _d 0*t)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            ak3p(i,j,bi,bj) = (total2sw_surf*ak3p(i,j,bi,bj)
      &                       * exp(pfac))*sw2total
 
@@ -1138,7 +1122,7 @@ C        correction estimated to be the same as borate (Millero, 1995)
            zdvi      = -29.48 _d 0 + 0.295 _d 0*zds + 0.1622 _d 0*t
      &                 - 0.002608 _d 0*t*t
            zdki      = (-2.84 _d 0 + 0.354 _d 0*zds)*1. _d -3
-           pfac =  (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac =  (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            aksi(i,j,bi,bj) = (total2sw_surf*aksi(i,j,bi,bj)
      &                       * exp(pfac))*sw2total
 
@@ -1148,7 +1132,7 @@ C       sulfide in sea-water
 C       References: Millero (1995) for pressure correction
            zdvi         =  -14.80 _d 0 + t*(0.0020 _d 0 - t*0.400 _d -3)
            zdki         = (  2.89 _d 0 + t*0.054 _d 0)*1. _d -3
-           pfac  = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac  = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            akhs(i,j,bi,bj) = (total2sw_surf*akhs(i,j,bi,bj)
      &                       * exp(pfac))*sw2total
 
@@ -1158,7 +1142,7 @@ C       of ammonium in sea-water [mol/kg-SW]
 C       References: Millero (1995) for pressure correction
            zdvi         =  -26.43 _d 0 + t*(0.0889 _d 0 - t*0.905 _d -3)
            zdki         = ( -5.03 _d 0 + t*0.0814 _d 0)*1. _d -3
-           pfac  = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac  = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            akn(i,j,bi,bj) = (total2sw_surf*akn(i,j,bi,bj)
      &                      * exp(pfac))*sw2total
 
@@ -1168,7 +1152,7 @@ C       of calcite in seawater
 C       References: Millero (1995) for pressure correction
            zdvi      =  -48.76 _d 0 + 0.5304 _d 0*t
            zdki      = (-11.76 _d 0 + 0.3692 _d 0*t)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            Ksp_TP_Calc(i,j,bi,bj) = Ksp_TP_Calc(i,j,bi,bj) * exp(pfac)
 
 C -----------------------------------------------------------------------
@@ -1177,7 +1161,7 @@ C       of aragonite in seawater
 C       References: Millero (1979) for pressure correction
            zdvi      =  -48.76 _d 0 + 0.5304 _d 0*t  + 2.8 _d 0
            zdki      = (-11.76 _d 0 + 0.3692 _d 0*t)*1. _d -3
-           pfac = (-zdvi + zdki*pressc/2. _d 0)*pressc/zrt
+           pfac = (-zdvi + zdki*pAppl/2. _d 0)*pAppl/zrt
            Ksp_TP_Arag(i,j,bi,bj) = Ksp_TP_Arag(i,j,bi,bj) * exp(pfac)
          else
            bt(i,j,bi,bj)  = 0. _d 0
