@@ -1977,6 +1977,32 @@ flow will look as follows -
     ln -s ../build/mitgcmuv_tap_adj .
     ./mitgcmuv_tap_adj > output_tap_adj.txt 2>&1
 
+Checkpointing of the time-stepping loop with Tapenade
+-----------------------------------------------------
+
+The multi-level checkpointing scheme used with TAF (CPP option
+``ALLOW_TAMC_CHECKPOINTING``) is not available with Tapenade. By default,
+the Tapenade adjoint stores one snapshot of the model state for each time
+step, so that memory usage grows linearly with :varlink:`nTimeSteps`.
+
+For longer integrations, binomial checkpointing (Griewank and Walther's
+"revolve" algorithm, as implemented in Tapenade) can be applied to the
+time-stepping loop in :filelink:`the_main_loop.F <model/src/the_main_loop.F>`
+by defining the CPP option ``ALLOW_TAPENADE_BINOMIAL_CKP`` in a local copy of
+:filelink:`TAPENADE_OPTIONS.h <pkg/tapenade/TAPENADE_OPTIONS.h>`
+(placed in, e.g., ``code_tap``):
+
+::
+
+    #define ALLOW_TAPENADE_BINOMIAL_CKP
+    #define TAP_BINOMIAL_NSNAP 40
+
+At most ``TAP_BINOMIAL_NSNAP`` snapshots (default 40, maximum 98) are then
+kept at any time, at the cost of re-computing some of the forward time
+steps; any output written by these time steps (e.g., from
+:filelink:`pkg/monitor`) is then repeated. No re-computation takes place as
+long as :varlink:`nTimeSteps` does not exceed ``TAP_BINOMIAL_NSNAP`` + 1.
+
 .. rubric:: Footnotes
 
 .. [#thanks-Dan] A big thank you to Dan Goldberg for supplying the definition
