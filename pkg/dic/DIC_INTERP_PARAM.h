@@ -11,32 +11,36 @@ C Requires: EXF_INTERP_SIZE.h
 
 C Surface silica forcing parameters for exf
 
-      COMMON/dic_interp_Silicate_i/
-     &    Silicate_nlon, Silicate_nlat, Silicate_interpMethod
-      COMMON/dic_interp_Silicate_r/
-     &    Silicate_lon0, Silicate_lat0, Silicate_lon_inc,
-     &    Silicate_lat_inc
-      INTEGER Silicate_interpMethod, Silicate_nlon, Silicate_nlat
-      _RL Silicate_lon0
-      _RL Silicate_lat0
-      _RL Silicate_lon_inc
-      _RL Silicate_lat_inc(MAX_LAT_INC)
+      COMMON/dic_interp_SilicaSurf_i/
+     &    SilicaSurf_nlon, SilicaSurf_nlat, SilicaSurf_interpMethod
+      INTEGER SilicaSurf_interpMethod
+      INTEGER SilicaSurf_nlon
+      INTEGER SilicaSurf_nlat
+      COMMON/dic_interp_SilicaSurf_r/
+     &    SilicaSurf_lon0, SilicaSurf_lat0, SilicaSurf_lon_inc,
+     &    SilicaSurf_lat_inc
+      _RL SilicaSurf_lon0
+      _RL SilicaSurf_lat0
+      _RL SilicaSurf_lon_inc
+      _RL SilicaSurf_lat_inc(MAX_LAT_INC)
 
 C Three dimensional silica forcing parameters for exf (3D interp)
-#ifdef DIC_3D_SILICA
-      COMMON/dic_interp_SilicateDeep_i/
-     &    SilicateDeep_nlon, SilicateDeep_nlat, SilicateDeep_interpMethod, SilicateDeep_nzin
-      COMMON/dic_interp_SilicateDeep_r/
-     &    SilicateDeep_lon0, SilicateDeep_lat0, SilicateDeep_lon_inc,
-     &    SilicateDeep_lat_inc, SilicateDeep_dzin
-      INTEGER SilicateDeep_interpMethod, SilicateDeep_nlon, SilicateDeep_nlat
-      INTEGER SilicateDeep_nzin
-      _RL SilicateDeep_lon0
-      _RL SilicateDeep_lat0
-      _RL SilicateDeep_lon_inc
-      _RL SilicateDeep_lat_inc(MAX_LAT_INC)
-      _RL SilicateDeep_dzin(MAX_LEV_IN)
-#endif /* DIC_3D_SILICA */
+      COMMON/dic_interp_SilicaDeep_i/
+     &    SilicaDeep_interpMethod, SilicaDeep_nlon, SilicaDeep_nlat, 
+     &    SilicaDeep_nzin
+      INTEGER SilicaDeep_interpMethod
+      INTEGER SilicaDeep_nlon
+      INTEGER SilicaDeep_nlat
+      INTEGER SilicaDeep_nzin
+      COMMON/dic_interp_SilicaDeep_r/
+     &    SilicaDeep_lon0, SilicaDeep_lat0, 
+     &    SilicaDeep_lon_inc, SilicaDeep_lat_inc, 
+     &    SilicaDeep_dzin
+      _RL SilicaDeep_lon0
+      _RL SilicaDeep_lat0
+      _RL SilicaDeep_lon_inc
+      _RL SilicaDeep_lat_inc(MAX_LAT_INC)
+      _RL SilicaDeep_dzin(MAX_LEV_IN)
 
 C PAR forcing parameters for exf
       COMMON/dic_interp_PAR_i/

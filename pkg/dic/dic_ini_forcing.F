@@ -1,5 +1,7 @@
 #include "DIC_OPTIONS.h"
-
+#ifdef ALLOW_EXF
+# include "EXF_OPTIONS.h"
+#endif
 CBOP
 C !ROUTINE: DIC_INI_FORCING
 
@@ -25,6 +27,7 @@ C !USES: ===============================================================
 # include "DIC_EXF.h"
 # ifdef USE_EXF_INTERPOLATION
 #  include "EXF_INTERP_SIZE.h"
+#  include "EXF_INTERP_PARAM.h"
 #  include "DIC_INTERP_PARAM.h"
 # endif
 #endif

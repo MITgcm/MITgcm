@@ -32,6 +32,11 @@ C     === Global variables ===
 # include "EXF_PARAM.h"
 # include "DIC_EXF.h"
 # ifdef USE_EXF_INTERPOLATION
+#  ifdef ALLOW_EXCH2
+#   include "W2_EXCH2_SIZE.h"
+#   include "W2_EXCH2_TOPOLOGY.h"
+#  endif /* ALLOW_EXCH2 */
+#  include "SET_GRID.h"
 #  include "EXF_INTERP_SIZE.h"
 #  include "EXF_INTERP_PARAM.h"
 #  include "DIC_INTERP_PARAM.h"
@@ -269,11 +274,13 @@ C
      &     par_lon0, par_lat0, par_nlon, par_nlat,
      &     par_lon_inc, par_lat_inc, par_interpMethod,
 C
-     &     Fe_lon0, Fe_lat0, Fe_nlon, Fe_nlat,
-     &     Fe_lon_inc, Fe_lat_inc, Fe_interpMethod,
+     &     iron_lon0, iron_lat0, iron_nlon, iron_nlat,
+     &     iron_lon_inc, iron_lat_inc, iron_interpMethod,
 C
-     &     apco2_lon0, apco2_lat0, apco2_nlon, apco2_nlat,
-     &     apco2_lon_inc, apco2_lat_inc, apco2_interpMethod,
+     &     atmospco2_lon0, atmospco2_lat0,  
+     &     atmospco2_nlon, atmospco2_nlat, 
+     &     atmospco2_lon_inc, atmospco2_lat_inc,
+     &     atmospco2_interpMethod,
 C
      &     wind_lon0, wind_lat0, wind_nlon, wind_nlat,
      &     wind_lon_inc, wind_lat_inc, wind_interpMethod,
@@ -559,22 +566,22 @@ C     This is done in s/r exf_init_interp only if useEXF=T
         ENDDO
        ENDIF
 
-       Silicate_lon0              = inp_lon0
-       Silicate_lat0              = inp_lat0
-       Silicate_nlon              = inp_gNx
-       Silicate_nlat              = inp_gNy
-       Silicate_lon_inc           = inp_dLon
-       Silicate_interpMethod      = 1
+       SilicaSurf_lon0              = inp_lon0
+       SilicaSurf_lat0              = inp_lat0
+       SilicaSurf_nlon              = inp_gNx
+       SilicaSurf_nlat              = inp_gNy
+       SilicaSurf_lon_inc           = inp_dLon
+       SilicaSurf_interpMethod      = 1
 
-       SilicateDeep_lon0          = inp_lon0
-       SilicateDeep_lat0          = inp_lat0
-       SilicateDeep_nlon          = inp_gNx
-       SilicateDeep_nlat          = inp_gNy
-       SilicateDeep_lon_inc       = inp_dLon
-       SilicateDeep_interpMethod  = 1
-       SilicateDeep_nzin          = UNSET_I
+       SilicaDeep_lon0          = inp_lon0
+       SilicaDeep_lat0          = inp_lat0
+       SilicaDeep_nlon          = inp_gNx
+       SilicaDeep_nlat          = inp_gNy
+       SilicaDeep_lon_inc       = inp_dLon
+       SilicaDeep_interpMethod  = 1
+       SilicaDeep_nzin          = UNSET_I
        DO j = 1, MAX_LEV_IN
-         SilicateDeep_dzin(j)     = UNSET_RL
+         SilicaDeep_dzin(j)     = UNSET_RL
        ENDDO
 
        par_lon0                   = inp_lon0
@@ -637,8 +644,8 @@ C     This is done in s/r exf_init_interp only if useEXF=T
        SSS_interpMethod            = 1
 
        DO j=1,MAX_LAT_INC
-        Silicate_lat_inc(j)        = inp_dLat(j)
-        SilicateDeep_lat_inc(j)    = inp_dLat(j)
+        SilicaSurf_lat_inc(j)        = inp_dLat(j)
+        SilicaDeep_lat_inc(j)    = inp_dLat(j)
         par_lat_inc(j)             = inp_dLat(j)
         iron_lat_inc(j)            = inp_dLat(j)
         atmospCO2_lat_inc(j)         = inp_dLat(j)

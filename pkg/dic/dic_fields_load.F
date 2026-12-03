@@ -1,5 +1,7 @@
 #include "DIC_OPTIONS.h"
-
+#ifdef ALLOW_EXF
+# include "EXF_OPTIONS.h"
+#endif
 CBOP
 C !ROUTINE: DIC_FIELDS_LOAD
 
@@ -25,6 +27,7 @@ C !USES: ===============================================================
 # include "DIC_EXF.h"
 # ifdef USE_EXF_INTERPOLATION
 #  include "EXF_INTERP_SIZE.h"
+#  include "EXF_INTERP_PARAM.h"
 #  include "DIC_INTERP_PARAM.h"
 # endif
 #endif
@@ -370,10 +373,10 @@ C EXFs pressure is in Pa, convert to atm for DIC package.
      &     dic_SilicaSurf_exfremo_slope,
      &     silicaSurf, silicaSurf0, silicaSurf1,
 # ifdef USE_EXF_INTERPOLATION
-     &     silicaSurfLon0, silicaSurfLonInc,
-     &     silicaSurfLat0, silicaSurfLatInc,
-     &     silicaSurfNlon, silicaSurfNlat, xC, yC,
-     &     silicaSurfInterpMethod,
+     &     silicaSurf_lon0, silicaSurf_lon_inc,
+     &     silicaSurf_lat0, silicaSurf_lat_inc,
+     &     silicaSurf_nlon, silicaSurf_nlat, xC, yC,
+     &     silicaSurf_InterpMethod,
 # endif
      &     mytime, myiter, mythid )
        ENDIF
