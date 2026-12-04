@@ -54,18 +54,10 @@ jobs:
      matrix:
       llvm: [ "23" ]
       exp:
-        - "offline_exf_seaice"
-        - "global_ocean.cs32x15"
-        - "tutorial_deep_convection"
-        - "aim.5l_cs"
-        - "isomip"
-        - "global_ocean.90x40x15"
-        - "tutorial_plume_on_slope"
-        - "tutorial_advection_in_gyre"
-        - "hs94.cs-32x32x5"
-        - "tutorial_global_oce_biogeo"
-        - "tutorial_global_oce_in_p"
-        - "tutorial_cfc_offline"
+        - "global_oce_biogeo_bling"
+        - "halfpipe_streamice"
+        - "lab_sea"
+        - "seaice_itd"
 
    continue-on-error: true
 
