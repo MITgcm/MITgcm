@@ -1,6 +1,27 @@
     Notes on tags used in MITgcmUV
     ==============================
 
+o pkg/obsfit:
+  - refine check and error messages (like in pkg/profiles) to report all errors
+    before stopping. Also clean-up common blocks, comments/description ...
+o doc/phys_pkgs:
+  - update pkg/streamice documentation to reflect removal of OpenAD and
+    updates to code for metric terms.
+
+checkpoint69t (2026/11/30)
+o pkg/generic_advdiff:
+  - fix a bug in 4 tracer vertical advection routines (Adv-Scheme: 4, 30, 33
+    and 7) when dry grid-cells are present at lower k-index end of the column,
+    i.e., using P-coord with bathy/orography or if using with pkg/shelfice.
+  - also fix diagnostics of vertical velocity times tracers (T,S, or Ptracer)
+    when free-surface location is not at k=1.
+  - add a secondary test to  exp. advect_xz using Linear free-surface and with
+    1 level of dry cells at the top. also update isomip.htd AD ref. output.
+o verification:
+  - add Tapenade (AD & TL) tests to experiment "tutorial_baroclinic_gyre",
+    also included in CI "tapenade-other" group.
+o pkg/streamice:
+  - fix metric terms k1AtC_str,k2AtC_str and how they are applied.
 o pkg/steep_icecavity:
   - fix temp_addMas/salt_addMass contribution to heating-tendency with
     selectAddFluid=1 ; fix typo (wrong pkg name) in pkg/pkg_depend.
