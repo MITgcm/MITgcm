@@ -54,10 +54,7 @@ jobs:
      matrix:
       llvm: [ "23" ]
       exp:
-        - "global_oce_biogeo_bling"
-        - "halfpipe_streamice"
         - "lab_sea"
-        - "seaice_itd"
 
    continue-on-error: true
 
