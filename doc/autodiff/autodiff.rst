@@ -1981,27 +1981,41 @@ Checkpointing of the time-stepping loop with Tapenade
 -----------------------------------------------------
 
 The multi-level checkpointing scheme used with TAF (CPP option
-``ALLOW_TAMC_CHECKPOINTING``) is not available with Tapenade. By default,
-the Tapenade adjoint stores one snapshot of the model state for each time
-step, so that memory usage grows linearly with :varlink:`nTimeSteps`.
+``ALLOW_TAMC_CHECKPOINTING``) is not available with Tapenade. Instead,
+binomial checkpointing (Griewank and Walther's "revolve" algorithm, as
+implemented in Tapenade) is applied to the time-stepping loop in
+:filelink:`the_main_loop.F <model/src/the_main_loop.F>`, by means of the
+Tapenade directive ``$AD BINOMIAL-CKP`` placed in front of this loop.
+This is controlled by the CPP option ``ALLOW_TAPENADE_BINOMIAL_CKP``, which
+is defined by default in
+:filelink:`TAPENADE_OPTIONS.h <pkg/tapenade/TAPENADE_OPTIONS.h>`.
 
-For longer integrations, binomial checkpointing (Griewank and Walther's
-"revolve" algorithm, as implemented in Tapenade) can be applied to the
-time-stepping loop in :filelink:`the_main_loop.F <model/src/the_main_loop.F>`
-by defining the CPP option ``ALLOW_TAPENADE_BINOMIAL_CKP`` in a local copy of
-:filelink:`TAPENADE_OPTIONS.h <pkg/tapenade/TAPENADE_OPTIONS.h>`
+The adjoint keeps at most ``TAP_BINOMIAL_NSNAP`` snapshots of the model state
+(default 40, maximum 98) at any time and re-computes forward time steps as
+needed; any output written by these time steps (e.g., from
+:filelink:`pkg/monitor`) is then repeated. No re-computation takes place as
+long as :varlink:`nTimeSteps` does not exceed ``TAP_BINOMIAL_NSNAP`` + 1.
+More snapshots reduce the number of re-computed time steps but increase the
+memory used by the adjoint. To change the number of snapshots, set it in a
+local copy of :filelink:`TAPENADE_OPTIONS.h <pkg/tapenade/TAPENADE_OPTIONS.h>`
 (placed in, e.g., ``code_tap``):
 
 ::
 
     #define ALLOW_TAPENADE_BINOMIAL_CKP
-    #define TAP_BINOMIAL_NSNAP 40
+    #define TAP_BINOMIAL_NSNAP 80
 
-At most ``TAP_BINOMIAL_NSNAP`` snapshots (default 40, maximum 98) are then
-kept at any time, at the cost of re-computing some of the forward time
-steps; any output written by these time steps (e.g., from
-:filelink:`pkg/monitor`) is then repeated. No re-computation takes place as
-long as :varlink:`nTimeSteps` does not exceed ``TAP_BINOMIAL_NSNAP`` + 1.
+If ``ALLOW_TAPENADE_BINOMIAL_CKP`` is undefined, the Tapenade adjoint stores
+one snapshot of the model state for each time step, so that memory usage
+grows linearly with :varlink:`nTimeSteps`; this avoids all re-computation of
+time steps but is only feasible for short integrations.
+
+Independently of the time-stepping loop, Tapenade by default also checkpoints
+every subroutine call; this can be changed with Tapenade command-line flags
+(e.g., ``-defaultnocheckpoint``) passed through ``TAPENADE_FLAGS`` in
+``genmake_local`` or through the :filelink:`genmake2 <tools/genmake2>`
+option ``-tap_extra``, see
+:filelink:`verification/halfpipe_streamice/build/genmake_local`.
 
 .. rubric:: Footnotes
 
