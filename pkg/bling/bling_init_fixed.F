@@ -81,7 +81,7 @@ C coefficients for determining saturation O2
 # endif
        CALL EXF_GETFFIELD_START( useExfYearlyFields,
      I                         'bling', 'apco2', bling_apco2Period,
-     I                         bling_apco2StartDate1, 
+     I                         bling_apco2StartDate1,
      I                         bling_apco2StartDate2,
      U                         bling_apco2StartTime, errCount,
      I                         myThid )
@@ -161,9 +161,14 @@ C coefficients for determining saturation O2
        ENDIF
 
       ENDIF /* bling_useEXF */
-#endif
+#endif /* ALLOW_EXF */
 
       _END_MASTER(myThid)
+
+#ifdef ALLOW_DEBUG
+      IF (debugMode) CALL DEBUG_CALL( 'BLING_SUMMARY', myThid )
+#endif
+      CALL BLING_SUMMARY( myThid )
 
 #ifdef ALLOW_DIAGNOSTICS
       IF ( useDIAGNOSTICS ) THEN

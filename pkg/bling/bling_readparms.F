@@ -55,11 +55,10 @@ C     iUnit     :: Work variable for IO unit number
       _RL secperday
 #ifdef ALLOW_EXF
 C     Local helper parameters that can be set in case we want to use
-C       pkg/exf machinery for bling fields with bling_useEXF=T but useEXF=F 
+C       pkg/exf machinery for bling fields with bling_useEXF=T but useEXF=F
 C.      (physical model not using pkg/exf)
       INTEGER bling_exf_iprec, bling_exf_debugLev
       LOGICAL bling_useExfYearlyFields, bling_twoDigitYear
-      LOGICAL prtBlkLn, addBlkLn
 # ifdef USE_EXF_INTERPOLATION
       LOGICAL bling_exf_output_interp
       INTEGER j
@@ -270,7 +269,7 @@ C ==========================================================
      &          bling_apco2_lat0, bling_apco2_lat_inc,
      &          bling_apco2_nlon, bling_apco2_nlat,
      &          bling_apco2_interpMethod,
-     &          bling_silica_lon0, bling_silica_lon_inc, 
+     &          bling_silica_lon0, bling_silica_lon_inc,
      &          bling_silica_lat0, bling_silica_lat_inc,
      &          bling_silica_nlon, bling_silica_nlat,
      &          bling_silica_interpMethod,
@@ -737,93 +736,7 @@ C--   Close the open data file
       CLOSE(iUnit,STATUS='DELETE')
 #endif /* SINGLE_DISK_IO */
 
-      iUnit = standardMessageUnit
-C Record the solver to calculate pH and evaluate surface ocean pCO2
-#ifdef CARBONCHEM_SOLVESAPHE
-      IF ( selectPHsolver.GT.0 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Munhoven (2013) Solvesaphe for pH/pCO2'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectPHsolver.EQ.0 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Follows et al. (2006) for pH/pCO2'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-#endif
-
-C Record which carbonate coefficients are used and which pH/pCO2 solver
-#ifdef CARBONCHEM_SOLVESAPHE
-      WRITE(msgBuf,'(A)')
-     &  'Using Munhoven (2013) Solvesaphe carbon coefficients'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-C Munhoven (2013)'s "Solvesaphe" coefficients have several options:
-      IF ( selectK1K2const.EQ.1 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Millero (1995)/Mehrbach K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.2 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Roy et al. (1993) K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.3 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Millero (1995) "consensus" K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.4 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Luecker et al. (2000) K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.5 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Millero et al. (2010) K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.6 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Waters et al. (2014) K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-      IF ( selectHFconst.EQ.1 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Dickson and Riley (1979) KF coefficient'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectHFconst.EQ.2 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Perez and Fraga (1987) KF coefficient'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-      IF ( selectBTconst.EQ.1 ) THEN
-         WRITE(msgBuf,'(A)')
-     & 'Using Uppstrom (1974) BT estimation from salinity'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectBTconst.EQ.2 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Lee et al (2010) BT estimation from salinity'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-      IF ( selectFTconst.EQ.1 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Riley (1965) FT estimation from salinity'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectBTconst.EQ.2 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Culkin (1965) FT estimation from salinity'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-#else
-C OCMIP2 Coefficients from S/R CARBON_COEFFS in CARBON_CHEM.F
-      WRITE(msgBuf,'(A)')
-     &  'Using Millero (1995)/Mehrbach K1 and K2 coefficients'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      WRITE(msgBuf,'(A)')
-     &  'Using Dickson and Riley (1979) KF coefficient'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      WRITE(msgBuf,'(A)')
-     &  'Using Uppstrom (1974) BT estimation from salinity'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      WRITE(msgBuf,'(A)')
-     &  'Using Riley (1965) FT estimation from salinity'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-#endif
+C---+----1----+----2----+----3----+----4----+----5----+----6----+----7-|--+----|
 
 #ifdef CARBONCHEM_SOLVESAPHE
       IF ( selectHFconst.GT.2 .OR. selectBTconst.GT.2
@@ -846,177 +759,6 @@ C OCMIP2 Coefficients from S/R CARBON_COEFFS in CARBON_CHEM.F
 #endif
 
 #ifdef ALLOW_EXF
-      IF ( bling_useEXF ) THEN
-C--   Print general parameters:
-        WRITE(msgBuf,'(A)') ' bling_useEXF general parameters:'
-        CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
-     &                      SQUEEZE_RIGHT , myThid )
-        WRITE(msgBuf,'(A)') ' '
-        CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
-     &                      SQUEEZE_RIGHT , myThid )
-#ifdef USE_EXF_INTERPOLATION
-        WRITE(msgBuf,'(A)')
-     &  '// USE_EXF_INTERPOLATION:              defined'
-        CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
-     &                      SQUEEZE_RIGHT , myThid)
-#else
-          WRITE(msgBuf,'(A)')
-     &  '// USE_EXF_INTERPOLATION:          NOT defined'
-        CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
-     &                      SQUEEZE_RIGHT , myThid)
-#endif
-C--   For each data set used the summary prints the calendar data
-C     and the corresponding file from which the data will be read.
-      prtBlkLn = .FALSE.
-      addBlkLn = .TRUE.
-
-C--   bling wind speed
-        IF ( bling_windFile .NE. ' ' ) THEN
-          CALL EXF_FLD_SUMMARY( 'wind speed',
-     I         bling_windFile, 
-     I         bling_windRepCycle, 
-     I         bling_windPeriod,
-     I         bling_windStartTime, 
-     I         bling_useExfYearlyFields,
-     I         addBlkLn, 
-     I         myThid )
-#ifdef USE_EXF_INTERPOLATION
-          CALL EXF_PRINT_INTERP( 'blingWind',
-     I         bling_wind_lon0, 
-     I         bling_wind_lon_inc, 
-     I         bling_wind_lat0, 
-     I         bling_wind_lat_inc,
-     I         bling_wind_nlon, 
-     I         bling_wind_nlat, 
-     I         bling_wind_interpMethod, 
-     I         myThid )
-#endif   
-          prtBlkLn = .TRUE.
-        ENDIF
-
-C--   bling atmospheric pressure
-        IF ( bling_apressFile .NE. ' ' ) THEN
-          CALL EXF_FLD_SUMMARY( 'atmospheric pressure',
-     I         bling_apressFile, 
-     I         bling_apressRepCycle, 
-     I         bling_apressPeriod,
-     I         bling_apressStartTime, 
-     I         bling_useExfYearlyFields, 
-     I         addBlkLn, 
-     I         myThid )
-#ifdef USE_EXF_INTERPOLATION
-          CALL EXF_PRINT_INTERP( 'blingApress',
-     I         bling_apress_lon0, 
-     I         bling_apress_lon_inc, 
-     I         bling_apress_lat0, 
-     I         bling_apress_lat_inc,
-     I         bling_apress_nlon, 
-     I         bling_apress_nlat, 
-     I         bling_apress_interpMethod, 
-     I         myThid )
-#endif  
-         prtBlkLn = .TRUE.
-        ENDIF 
-
-C--   bling surface silica
-        IF ( bling_silicaFile .NE. ' ' ) THEN
-          CALL EXF_FLD_SUMMARY( 'surface silica',
-     I         bling_silicaFile, 
-     I         bling_silicaRepCycle, 
-     I         bling_silicaPeriod,
-     I         bling_silicaStartTime, 
-     I         bling_useExfYearlyFields, 
-     I         addBlkLn, 
-     I         myThid )
-#ifdef USE_EXF_INTERPOLATION
-          CALL EXF_PRINT_INTERP( 'blingSilica',
-     I         bling_silica_lon0, 
-     I         bling_silica_lon_inc, 
-     I         bling_silica_lat0, 
-     I         bling_silica_lat_inc,
-     I         bling_silica_nlon, 
-     I         bling_silica_nlat, 
-     I         bling_silica_interpMethod, 
-     I         myThid )
-#endif   
-          prtBlkLn = .TRUE.
-        ENDIF
-
-C--   bling iron forcing
-        IF ( bling_ironFile .NE. ' ' ) THEN
-          CALL EXF_FLD_SUMMARY( 'aeolian iron flux',
-     I         bling_ironFile, 
-     I         bling_ironRepCycle, 
-     I         bling_ironPeriod,
-     I         bling_ironStartTime, 
-     I         bling_useExfYearlyFields, 
-     I         addBlkLn, 
-     I         myThid )
-#ifdef USE_EXF_INTERPOLATION
-          CALL EXF_PRINT_INTERP( 'InputFe',
-     I         bling_iron_lon0, 
-     I         bling_iron_lon_inc, 
-     I         bling_iron_lat0, 
-     I         bling_iron_lat_inc,
-     I         bling_iron_nlon, 
-     I         bling_iron_nlat, 
-     I         bling_iron_interpMethod, 
-     I         myThid )
-#endif   
-          prtBlkLn = .TRUE.
-      ENDIF
-
-C--   bling atmospheric CO2 forcing
-        IF ( bling_apco2File .NE. ' ' ) THEN
-          CALL EXF_FLD_SUMMARY( 'atmospheric CO2',
-     I         bling_apco2File, 
-     I         bling_apco2RepCycle, 
-     I         bling_apco2Period,
-     I         bling_apco2StartTime, 
-     I         bling_useExfYearlyFields, 
-     I         addBlkLn, 
-     I         myThid)
-#ifdef USE_EXF_INTERPOLATION
-          CALL EXF_PRINT_INTERP( 'blingAtmosCO2',
-     I         bling_apco2_lon0, 
-     I         bling_apco2_lon_inc, 
-     I         bling_apco2_lat0, 
-     I         bling_apco2_lat_inc,
-     I         bling_apco2_nlon, 
-     I         bling_apco2_nlat, 
-     I         bling_apco2_interpMethod, 
-     I         myThid )
-#endif  
-         prtBlkLn = .TRUE.
-        ENDIF
-
-C--  bling sea ice forcing
-        IF ( bling_iceFile .NE. ' ' ) THEN
-          CALL EXF_FLD_SUMMARY( 'sea ice fraction',
-     I         bling_iceFile, 
-     I         bling_iceRepCycle, 
-     I         bling_icePeriod,
-     I         bling_iceStartTime, 
-     I         bling_useExfYearlyFields, 
-     I         addBlkLn, 
-     I         myThid ) 
-#ifdef USE_EXF_INTERPOLATION
-          CALL EXF_PRINT_INTERP( 'blingIce',
-     I         bling_ice_lon0, 
-     I         bling_ice_lon_inc, 
-     I         bling_ice_lat0, 
-     I         bling_ice_lat_inc,
-     I         bling_ice_nlon, 
-     I         bling_ice_nlat, 
-     I         bling_ice_interpMethod, 
-     I         myThid )
-#endif   
-          prtBlkLn = .TRUE.
-        ENDIF
-
-C bling_useEXF
-      ENDIF
-
 C     bling_useEXF and bling_useExfYearlyFields
       IF ( bling_useEXF .AND. bling_useExfYearlyFields ) THEN
        IF ( bling_ironFile.NE.' ' .AND.
