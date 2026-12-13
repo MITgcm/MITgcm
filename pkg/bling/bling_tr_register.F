@@ -16,7 +16,7 @@ C     *==========================================================*
 C     !USES:
       IMPLICIT NONE
 
-C     == GLobal variables ==
+C     == Global variables ==
 #include "SIZE.h"
 #include "EEPARAMS.h"
 c#include "PARAMS.h"

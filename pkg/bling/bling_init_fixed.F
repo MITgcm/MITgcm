@@ -4,7 +4,7 @@
 #endif
 
 CBOP
-      subroutine BLING_INIT_FIXED( myThid )
+      SUBROUTINE BLING_INIT_FIXED( myThid )
 
 C     ==========================================================
 C     | subroutine bling_init_fixed
@@ -31,8 +31,11 @@ C     myThid       :: my Thread Id number
 CEOP
 
 #ifdef ALLOW_BLING
+C     !LOCAL VARIABLES:
+#ifdef ALLOW_EXF
       INTEGER errCount
       CHARACTER*(MAX_LEN_MBUF) msgBuf
+#endif
 
 C---+----1----+----2----+----3----+----4----+----5----+----6----+----7-|--+----|
 
