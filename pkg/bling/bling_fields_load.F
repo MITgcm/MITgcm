@@ -24,9 +24,7 @@ C     === Global variables ===
 #ifdef ALLOW_EXF
 # include "EXF_PARAM.h"
 # include "EXF_FIELDS.h"
-# ifdef USE_EXF_INTERPOLATION
-#  include "EXF_INTERP_SIZE.h"
-# endif
+# include "EXF_INTERP_SIZE.h"
 # include "BLING_EXF.h"
 #endif
 #include "BLING_VARS.h"
@@ -237,8 +235,7 @@ C      Wind speed
      I     'wind', bling_windFile, bling_windMask,
      I     bling_windStartTime, bling_windPeriod,
      I     bling_windRepCycle,
-     I     bling_inscal_wind,
-     I     bling_wind_exfremo_intercept, bling_wind_exfremo_slope,
+     I     bling_inscal_wind, bling_wind_subtract, zeroRL,
      U     wind, dicwind0, dicwind1,
 # ifdef USE_EXF_INTERPOLATION
      I     bling_wind_lon0, bling_wind_lon_inc,
@@ -254,8 +251,7 @@ C      Sea ice fraction
      I     'fIce', bling_iceFile, bling_iceMask,
      I     bling_iceStartTime, bling_icePeriod,
      I     bling_iceRepCycle,
-     I     bling_inscal_ice,
-     I     bling_ice_exfremo_intercept, bling_ice_exfremo_slope,
+     I     bling_inscal_ice, bling_ice_subtract, zeroRL,
      U     fIce, ice0, ice1,
 # ifdef USE_EXF_INTERPOLATION
      I     bling_ice_lon0, bling_ice_lon_inc,
@@ -271,8 +267,7 @@ C      Atmospheric pressure (in atm)
      I     'AtmosP', bling_apressFile, bling_apressMask,
      I     bling_apressStartTime, bling_apressPeriod,
      I     bling_apressRepCycle,
-     I     bling_inscal_apress,
-     I     bling_apress_exfremo_intercept, bling_apress_exfremo_slope,
+     I     bling_inscal_apress, bling_apress_subtract, zeroRL,
      U     AtmosP, apress0, apress1,
 # ifdef USE_EXF_INTERPOLATION
      I     bling_apress_lon0, bling_apress_lon_inc,
@@ -360,8 +355,7 @@ C     Atmospheric carbon dioxide concentration
      I     'apco2', bling_apco2File, bling_apco2Mask,
      I     bling_apco2StartTime, bling_apco2Period,
      I     bling_apco2RepCycle,
-     I     bling_inscal_apco2,
-     I     bling_apco2_exfremo_intercept, bling_apco2_exfremo_slope,
+     I     bling_inscal_apco2, bling_apco2_subtract, zeroRL,
      U     apco2, bling_apco20, bling_apco21,
 # ifdef USE_EXF_INTERPOLATION
      I     bling_apco2_lon0, bling_apco2_lon_inc,
@@ -384,8 +378,7 @@ C     Silica concentration
      I     'silica', bling_silicaFile, bling_silicaMask,
      I     bling_silicaStartTime, bling_silicaPeriod,
      I     bling_silicaRepCycle,
-     I     bling_inscal_silica,
-     I     bling_silica_exfremo_intercept, bling_silica_exfremo_slope,
+     I     bling_inscal_silica, bling_silica_subtract, zeroRL,
      U     silica, silica0, silica1,
 # ifdef USE_EXF_INTERPOLATION
      I     bling_silica_lon0, bling_silica_lon_inc,
@@ -400,8 +393,7 @@ C      Surface iron flux
         CALL EXF_SET_FLD(
      I     'InputFe', bling_ironFile, bling_ironMask,
      I     bling_ironStartTime, bling_ironPeriod, bling_ironRepCycle,
-     I     bling_inscal_iron,
-     I     bling_iron_exfremo_intercept, bling_iron_exfremo_slope,
+     I     bling_inscal_iron, bling_iron_subtract, zeroRL,
      U     InputFe, InputFe0, InputFe1,
 # ifdef USE_EXF_INTERPOLATION
      I     bling_iron_lon0, bling_iron_lon_inc,

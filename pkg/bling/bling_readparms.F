@@ -2,9 +2,6 @@
 #ifdef ALLOW_EXF
 # include "EXF_OPTIONS.h"
 #endif
-#ifdef ALLOW_EXCH2
-# include "W2_OPTIONS.h"
-#endif /* ALLOW_EXCH2 */
 
 CBOP
       SUBROUTINE BLING_READPARMS( myThid )
@@ -21,17 +18,9 @@ C     === Global variables ===
 #include "EEPARAMS.h"
 #include "PARAMS.h"
 #include "BLING_VARS.h"
-#ifdef ALLOW_CAL
-# include "cal.h"
-#endif
 #ifdef ALLOW_EXF
 # include "EXF_PARAM.h"
 # ifdef USE_EXF_INTERPOLATION
-#  ifdef ALLOW_EXCH2
-#   include "W2_EXCH2_SIZE.h"
-#   include "W2_EXCH2_TOPOLOGY.h"
-#  endif /* ALLOW_EXCH2 */
-#  include "SET_GRID.h"
 #  include "EXF_INTERP_SIZE.h"
 #  include "EXF_INTERP_PARAM.h"
 # endif /* USE_EXF_INTERPOLATION */
@@ -59,8 +48,8 @@ C       pkg/exf machinery for bling fields with bling_useEXF=T but useEXF=F
 C.      (physical model not using pkg/exf)
       INTEGER bling_exf_iprec, bling_exf_debugLev
       LOGICAL bling_useExfYearlyFields, bling_twoDigitYear
-# ifdef USE_EXF_INTERPOLATION
       LOGICAL bling_exf_output_interp
+# ifdef USE_EXF_INTERPOLATION
       INTEGER j
 # endif
 #endif
@@ -221,75 +210,55 @@ C ==========================================================
      &          bling_pCO2,
      &          river_conc_po4, river_dom_to_nut
 #ifdef ALLOW_EXF
-     &        , bling_exf_iprec, bling_exf_debugLev,
-     &          bling_useExfYearlyFields, bling_twoDigitYear,
-     &          bling_apco2File, bling_apco2StartDate1,
-     &          bling_apco2StartDate2,
-     &          bling_apco2RepCycle, bling_apco2Period,
-     &          bling_apco2StartTime,
-     &          bling_inscal_apco2, bling_outscal_apco2,
-     &          bling_apco2Const,
-     &          bling_apco2_exfremo_intercept,
-     &          bling_apco2_exfremo_slope,
-     &          bling_silicaStartDate1, bling_silicaStartDate2,
-     &          bling_silicaRepCycle, bling_silicaPeriod,
-     &          bling_silicaStartTime,
-     &          bling_inscal_silica, bling_outscal_silica,
-     &          bling_silicaConst,
-     &          bling_silica_exfremo_intercept,
-     &          bling_silica_exfremo_slope,
-     &          bling_ironStartDate1, bling_ironStartDate2,
-     &          bling_ironRepCycle, bling_ironPeriod,
-     &          bling_ironStartTime,
-     &          bling_inscal_iron, bling_outscal_iron, bling_ironConst,
-     &          bling_iron_exfremo_intercept, bling_iron_exfremo_slope,
-     &          bling_windStartDate1, bling_windStartDate2,
-     &          bling_windRepCycle, bling_windPeriod,
-     &          bling_windStartTime,
-     &          bling_inscal_wind, bling_outscal_wind,
-     &          bling_windConst,
-     &          bling_wind_exfremo_intercept,
-     &          bling_wind_exfremo_slope,
-     &          bling_iceStartDate1, bling_iceStartDate2,
-     &          bling_iceRepCycle, bling_icePeriod,
-     &          bling_iceStartTime,
-     &          bling_inscal_ice, bling_outscal_ice,
-     &          bling_iceConst,
-     &          bling_ice_exfremo_intercept,
-     &          bling_ice_exfremo_slope,
-     &          bling_apressStartDate1, bling_apressStartDate2,
-     &          bling_apressRepCycle, bling_apressPeriod,
-     &          bling_apressStartTime,
-     &          bling_inscal_apress, bling_outscal_apress,
-     &          bling_apressConst,
-     &          bling_apress_exfremo_intercept,
-     &          bling_apress_exfremo_slope
+     &   , bling_apco2File, bling_apco2Const, bling_apco2StartTime,
+     &     bling_apco2StartDate1, bling_apco2StartDate2,
+     &     bling_apco2RepCycle, bling_apco2Period,
+     &     bling_inscal_apco2, bling_apco2_subtract,
+     &     bling_silicaConst, bling_silicaStartTime,
+     &     bling_silicaStartDate1, bling_silicaStartDate2,
+     &     bling_silicaRepCycle, bling_silicaPeriod,
+     &     bling_inscal_silica, bling_silica_subtract,
+     &     bling_ironConst, bling_ironStartTime,
+     &     bling_ironStartDate1, bling_ironStartDate2,
+     &     bling_ironRepCycle, bling_ironPeriod,
+     &     bling_inscal_iron, bling_iron_subtract,
+     &     bling_windConst, bling_windStartTime,
+     &     bling_windStartDate1, bling_windStartDate2,
+     &     bling_windRepCycle, bling_windPeriod,
+     &     bling_inscal_wind, bling_wind_subtract,
+     &     bling_iceConst, bling_iceStartTime,
+     &     bling_iceStartDate1, bling_iceStartDate2,
+     &     bling_iceRepCycle, bling_icePeriod,
+     &     bling_inscal_ice, bling_ice_subtract,
+     &     bling_apressConst, bling_apressStartTime,
+     &     bling_apressStartDate1, bling_apressStartDate2,
+     &     bling_apressRepCycle, bling_apressPeriod,
+     &     bling_inscal_apress, bling_apress_subtract,
 #ifdef USE_EXF_INTERPOLATION
-     &         ,bling_apco2_lon0, bling_apco2_lon_inc,
-     &          bling_apco2_lat0, bling_apco2_lat_inc,
-     &          bling_apco2_nlon, bling_apco2_nlat,
-     &          bling_apco2_interpMethod,
-     &          bling_silica_lon0, bling_silica_lon_inc,
-     &          bling_silica_lat0, bling_silica_lat_inc,
-     &          bling_silica_nlon, bling_silica_nlat,
-     &          bling_silica_interpMethod,
-     &          bling_iron_lon0, bling_iron_lon_inc,
-     &          bling_iron_lat0, bling_iron_lat_inc,
-     &          bling_iron_nlon, bling_iron_nlat,
-     &          bling_iron_interpMethod,
-     &          bling_wind_lon0, bling_wind_lon_inc,
-     &          bling_wind_lat0, bling_wind_lat_inc,
-     &          bling_wind_nlon, bling_wind_nlat,
-     &          bling_wind_interpMethod,
-     &          bling_ice_lon0, bling_ice_lon_inc,
-     &          bling_ice_lat0, bling_ice_lat_inc,
-     &          bling_ice_nlon, bling_ice_nlat,
-     &          bling_ice_interpMethod,
-     &          bling_apress_lon0, bling_apress_lon_inc,
-     &          bling_apress_lat0, bling_apress_lat_inc,
-     &          bling_apress_nlon, bling_apress_nlat,
-     &          bling_apress_interpMethod
+     &     bling_apco2_lon0, bling_apco2_lon_inc,
+     &     bling_apco2_lat0, bling_apco2_lat_inc,
+     &     bling_apco2_nlon, bling_apco2_nlat, bling_apco2_interpMethod,
+     &     bling_silica_lon0, bling_silica_lon_inc,
+     &     bling_silica_lat0, bling_silica_lat_inc,
+     &     bling_silica_nlon, bling_silica_nlat,
+     &     bling_silica_interpMethod,
+     &     bling_iron_lon0, bling_iron_lon_inc,
+     &     bling_iron_lat0, bling_iron_lat_inc,
+     &     bling_iron_nlon, bling_iron_nlat, bling_iron_interpMethod,
+     &     bling_wind_lon0, bling_wind_lon_inc,
+     &     bling_wind_lat0, bling_wind_lat_inc,
+     &     bling_wind_nlon, bling_wind_nlat, bling_wind_interpMethod,
+     &     bling_ice_lon0, bling_ice_lon_inc,
+     &     bling_ice_lat0, bling_ice_lat_inc,
+     &     bling_ice_nlon, bling_ice_nlat, bling_ice_interpMethod,
+     &     bling_apress_lon0, bling_apress_lon_inc,
+     &     bling_apress_lat0, bling_apress_lat_inc,
+     &     bling_apress_nlon, bling_apress_nlat,
+     &     bling_apress_interpMethod,
 #endif /* USE_EXF_INTERPOLATION */
+     &     bling_exf_iprec,
+     &     bling_useExfYearlyFields, bling_twoDigitYear,
+     &     bling_exf_debugLev, bling_exf_output_interp
 #endif /* ALLOW_EXF */
 
 C ==========================================================
@@ -538,98 +507,71 @@ C     default periodic forcing to same as for physics
       bling_forcingPeriod = externForcingPeriod
       bling_forcingCycle  = externForcingCycle
 
+#ifdef USE_EXF_INTERPOLATION
+C     just to set default interpolation grid (already been done if useEXF=T)
+      IF ( .NOT.useEXF ) CALL EXF_INIT_INTERP( myThid )
+#endif /* USE_EXF_INTERPOLATION */
+
 #ifdef ALLOW_EXF
 C     If useEXF=F, s/r exf_readparms is not called and exf-parameters
 C     are not initialiased properly. The following few exf-related
 C     parameters need to have a defined value to be used in s/r
 C     exf_set_fld.
-       bling_exf_iprec           = 32
-       bling_useExfYearlyFields  = .FALSE.
-       bling_twoDigitYear        = .FALSE.
-       bling_exf_debugLev        = debugLevel
-
+       bling_exf_iprec          = 32
+       bling_useExfYearlyFields = .FALSE.
+       bling_twoDigitYear       = .FALSE.
+       bling_exf_debugLev       = debugLevel
+       bling_exf_output_interp  = .FALSE.
+#ifdef USE_EXF_INTERPOLATION
+       IF ( useEXF ) bling_exf_output_interp = exf_output_interp
+#endif
 C     repeatPeriod is needed now as default for bling_*RepCycle
-       IF ( .NOT. useEXF ) repeatPeriod = bling_ForcingCycle
+       IF ( .NOT. useEXF ) repeatPeriod = bling_forcingCycle
 
-      bling_apco2StartDate1         = 0
-      bling_apco2StartDate2         = 0
-      bling_apco2StartTime          = UNSET_RL
-      bling_apco2Period             = 0.0 _d 0
-      bling_apco2RepCycle           = repeatPeriod
-      bling_apco2_exfremo_intercept = 0.0 _d 0
-      bling_apco2_exfremo_slope     = 0.0 _d 0
-      bling_inscal_apco2            =  1. _d 0
-      bling_outscal_apco2           =  1. _d 0
-      bling_silicaStartDate1        = 0
-      bling_silicaStartDate2        = 0
-      bling_silicaStartTime         = UNSET_RL
-      bling_silicaPeriod            = 0.0 _d 0
-      bling_silicaRepCycle          = repeatPeriod
-      bling_silica_exfremo_intercept= 0.0 _d 0
-      bling_silica_exfremo_slope    = 0.0 _d 0
-      bling_inscal_silica           =  1. _d 0
-      bling_outscal_silica          =  1. _d 0
-      bling_ironStartDate1          = 0
-      bling_ironStartDate2          = 0
-      bling_ironStartTime           = UNSET_RL
-      bling_ironPeriod              = 0.0 _d 0
-      bling_ironRepCycle            = repeatPeriod
-      bling_iron_exfremo_intercept  = 0.0 _d 0
-      bling_iron_exfremo_slope      = 0.0 _d 0
-      bling_inscal_iron             =  1. _d 0
-      bling_outscal_iron            =  1. _d 0
-      bling_apressStartDate1        = 0
-      bling_apressStartDate2        = 0
-      bling_apressStartTime         = UNSET_RL
-      bling_apressPeriod            = 0.0 _d 0
-      bling_apressRepCycle          = repeatPeriod
-      bling_apress_exfremo_intercept= 0.0 _d 0
-      bling_apress_exfremo_slope    = 0.0 _d 0
-      bling_inscal_apress           =  1. _d 0
-      bling_outscal_apress          =  1. _d 0
-      bling_windStartDate1          = 0
-      bling_windStartDate2          = 0
-      bling_windStartTime           = UNSET_RL
-      bling_windPeriod              = 0.0 _d 0
-      bling_windRepCycle            = repeatPeriod
-      bling_wind_exfremo_intercept  = 0.0 _d 0
-      bling_wind_exfremo_slope      = 0.0 _d 0
-      bling_inscal_wind             =  1. _d 0
-      bling_outscal_wind            =  1. _d 0
-      bling_iceStartDate1           = 0
-      bling_iceStartDate2           = 0
-      bling_iceStartTime            = UNSET_RL
-      bling_icePeriod               = 0.0 _d 0
-      bling_iceRepCycle             = repeatPeriod
-      bling_ice_exfremo_intercept   = 0.0 _d 0
-      bling_ice_exfremo_slope       = 0.0 _d 0
-      bling_inscal_ice              =  1. _d 0
-      bling_outscal_ice             =  1. _d 0
+      bling_apco2StartDate1   = 0
+      bling_apco2StartDate2   = 0
+      bling_apco2StartTime    = UNSET_RL
+      bling_apco2Period       = 0.0 _d 0
+      bling_apco2RepCycle     = repeatPeriod
+      bling_apco2_subtract    = 0.0 _d 0
+      bling_inscal_apco2      =  1. _d 0
+      bling_silicaStartDate1  = 0
+      bling_silicaStartDate2  = 0
+      bling_silicaStartTime   = UNSET_RL
+      bling_silicaPeriod      = 0.0 _d 0
+      bling_silicaRepCycle    = repeatPeriod
+      bling_silica_subtract   = 0.0 _d 0
+      bling_inscal_silica     =  1. _d 0
+      bling_ironStartDate1    = 0
+      bling_ironStartDate2    = 0
+      bling_ironStartTime     = UNSET_RL
+      bling_ironPeriod        = 0.0 _d 0
+      bling_ironRepCycle      = repeatPeriod
+      bling_iron_subtract     = 0.0 _d 0
+      bling_inscal_iron       =  1. _d 0
+      bling_apressStartDate1  = 0
+      bling_apressStartDate2  = 0
+      bling_apressStartTime   = UNSET_RL
+      bling_apressPeriod      = 0.0 _d 0
+      bling_apressRepCycle    = repeatPeriod
+      bling_apress_subtract   = 0.0 _d 0
+      bling_inscal_apress     =  1. _d 0
+      bling_windStartDate1    = 0
+      bling_windStartDate2    = 0
+      bling_windStartTime     = UNSET_RL
+      bling_windPeriod        = 0.0 _d 0
+      bling_windRepCycle      = repeatPeriod
+      bling_wind_subtract     = 0.0 _d 0
+      bling_inscal_wind       =  1. _d 0
+      bling_iceStartDate1     = 0
+      bling_iceStartDate2     = 0
+      bling_iceStartTime      = UNSET_RL
+      bling_icePeriod         = 0.0 _d 0
+      bling_iceRepCycle       = repeatPeriod
+      bling_ice_subtract      = 0.0 _d 0
+      bling_inscal_ice        =  1. _d 0
 
 #ifdef USE_EXF_INTERPOLATION
-
-       IF ( .NOT. useEXF ) THEN
-C     This is done in s/r exf_init_interp only if useEXF=T
-# ifdef ALLOW_EXCH2
-        inp_gNx = exch2_mydNx(1)
-        inp_gNy = exch2_mydNy(1)
-# else /* ALLOW_EXCH2 */
-        inp_gNx = Nx
-        inp_gNy = Ny
-# endif /* ALLOW_EXCH2 */
-
-        inp_lon0 = xgOrigin + delX(1)*halfRL
-        inp_lat0 = ygOrigin + delY(1)*halfRL
-
-        inp_dLon = delX(1)
-        DO j=1,MAX_LAT_INC
-         IF (j.LT.inp_gNy) THEN
-           inp_dLat(j) = (delY(j) + delY(j+1))*halfRL
-         ELSE
-           inp_dLat(j) = 0.
-         ENDIF
-        ENDDO
-       ENDIF
 
       bling_apco2_lon0          = inp_lon0
       bling_apco2_lat0          = inp_lat0
@@ -677,12 +619,6 @@ C     This is done in s/r exf_init_interp only if useEXF=T
         bling_ice_lat_inc(j)    = inp_dLat(j)
       ENDDO
 
-       bling_exf_output_interp = .FALSE.
-
-       IF ( .NOT. useEXF ) THEN
-        exf_output_interp      = bling_exf_output_interp
-       ENDIF
-
 #endif /* USE_EXF_INTERPOLATION */
 #endif /* ALLOW_EXF */
 
@@ -703,29 +639,9 @@ C-    BLING parameters
 
 C-    forcing filenames and parameters
       READ(UNIT=iUnit,NML=BLING_FORCING)
-      IF ( bling_apco2Const .EQ. UNSET_RL )
-     &     bling_apco2Const = bling_pCO2
-
-#ifdef ALLOW_EXF
-C     pass the exf-related parameters read from data.bling to pkg/exf
-C     (only if pkg/exf is not used; otherwise set in data.exf)
-      IF ( .NOT. useEXF ) THEN
-        exf_iprec          = bling_exf_iprec
-        useExfYearlyFields = bling_useExfYearlyFields
-        twoDigitYear       = bling_twoDigitYear
-        exf_debugLev       = bling_exf_debugLev
-      ENDIF
-#else /* ALLOW_EXF */
-      IF ( bling_useEXF ) THEN
-        WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
-     &   'bling_useEXF=.TRUE. requires pkg/exf (ALLOW_EXF undefined)'
-        CALL PRINT_ERROR( msgBuf, myThid )
-        errCount = errCount + 1
-      ENDIF
-#endif /* ALLOW_EXF */
 
       WRITE(msgBuf,'(A)')
-     &   ' BLING_READPARMS: finished reading data.BLING'
+     &   ' BLING_READPARMS: finished reading data.bling'
       CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
      I                    SQUEEZE_RIGHT, myThid )
 
@@ -735,6 +651,38 @@ C--   Close the open data file
 #else
       CLOSE(iUnit,STATUS='DELETE')
 #endif /* SINGLE_DISK_IO */
+
+C--   Set other parameters:
+      IF ( bling_apco2Const .EQ. UNSET_RL )
+     &     bling_apco2Const = bling_pCO2
+
+      IF ( bling_useEXF ) THEN
+#ifdef ALLOW_EXF
+C     pass the exf-related parameters read from data.bling to pkg/exf
+C     (only if pkg/exf is not used; otherwise set in data.exf)
+        IF ( .NOT. useEXF ) THEN
+          exf_iprec          = bling_exf_iprec
+          useExfYearlyFields = bling_useExfYearlyFields
+          twoDigitYear       = bling_twoDigitYear
+          exf_debugLev       = bling_exf_debugLev
+        ENDIF
+# ifdef USE_EXF_INTERPOLATION
+        IF ( .NOT. useEXF ) THEN
+          exf_output_interp  = bling_exf_output_interp
+        ELSEIF ( exf_output_interp .NEQV. bling_exf_output_interp ) THEN
+          WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &     'bling_exf_output_interp cannot overwite exf_output_interp'
+          CALL PRINT_ERROR( msgBuf, myThid )
+          errCount = errCount + 1
+        ENDIF
+# endif
+#else /* ALLOW_EXF */
+        WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &   'bling_useEXF=.TRUE. requires pkg/exf (ALLOW_EXF undefined)'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        errCount = errCount + 1
+#endif /* ALLOW_EXF */
+      ENDIF
 
 C---+----1----+----2----+----3----+----4----+----5----+----6----+----7-|--+----|
 

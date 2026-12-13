@@ -21,14 +21,12 @@ C     === Global variables ===
 #include "BLING_VARS.h"
 #include "BLING_LOAD.h"
 #ifdef ALLOW_EXF
-# ifdef USE_EXF_INTERPOLATION
-#  include "EXF_INTERP_SIZE.h"
-# endif
+# include "EXF_INTERP_SIZE.h"
 # include "BLING_EXF.h"
 #endif
 
 C !INPUT PARAMETERS: ===================================================
-C  myThid               :: thread number
+C  myThid               :: my thread Id number
       INTEGER myThid
 CEOP
 
@@ -37,7 +35,7 @@ CEOP
 c !LOCAL VARIABLES: ===================================================
        INTEGER bi,bj,i,j
        INTEGER intimeP, intime0, intime1
-       _RL aWght, bWght, myLocTime
+       _RL aWght, bWght
 #ifdef USE_BLING_V1
        CHARACTER*(MAX_LEN_MBUF) msgBuf
 #endif
@@ -57,8 +55,8 @@ C-    Initialise BLING_LOAD.h arrays:
           silica1 (i,j,bi,bj) = 0. _d 0
           InputFe0(i,j,bi,bj) = 0. _d 0
           InputFe1(i,j,bi,bj) = 0. _d 0
-          bling_apco20  (i,j,bi,bj) = 0. _d 0
-          bling_apco21  (i,j,bi,bj) = 0. _d 0
+          bling_apco20(i,j,bi,bj) = 0. _d 0
+          bling_apco21(i,j,bi,bj) = 0. _d 0
           ice0    (i,j,bi,bj) = 0. _d 0
           ice1    (i,j,bi,bj) = 0. _d 0
          ENDDO
@@ -205,20 +203,17 @@ C     if not bling_useEXF
      I     myThid )
        ENDIF
 C      Silica concentration
-C     Because in pkg/bling
-C     silica is already used before the first timestep (to initialize 
-C     pH/pCO2) and before dic_fields_load is called, silica needs 
-C     to have the correct value with respect to the current timestep 
-C     (nIter0) and myTime (startTime + deltaTClock*nIter0). Therefore, 
-C     we do not call exf_init_fld but exf_set_fld instead.
+C     Because in pkg/bling silica is already used before the first timestep
+C     (to initialize pH/pCO2) and before dic_fields_load is called, silica
+C     needs to have the correct value with respect to the current timestep
+C     (nIter0), which is startTime.
+C     Therefore, we do not call exf_init_fld but exf_set_fld instead.
        IF ( bling_silicaFile .NE. ' ' ) THEN
-      myLocTime = startTime + deltaTClock*nIter0
       CALL EXF_SET_FLD(
      I     'silica', bling_silicaFile, bling_silicaMask,
-     I     bling_silicaStartTime, bling_silicaPeriod, 
-     I     bling_silicaRepCycle, bling_inscal_silica, 
-     &     bling_silica_exfremo_intercept, 
-     &     bling_silica_exfremo_slope,
+     I     bling_silicaStartTime, bling_silicaPeriod,
+     I     bling_silicaRepCycle,
+     I     bling_inscal_silica, bling_silica_subtract, zeroRL,
      O     silica, silica0, silica1,
 # ifdef USE_EXF_INTERPOLATION
      I     bling_silica_lon0, bling_silica_lon_inc,
@@ -226,7 +221,7 @@ C     we do not call exf_init_fld but exf_set_fld instead.
      I     bling_silica_nlon, bling_silica_nlat, xC, yC,
      I     bling_silica_interpMethod,
 # endif
-     I     myLocTime, nIter0, myThid )
+     I     startTime, nIter0, myThid )
        ENDIF
 C      Surface iron flux
        IF ( bling_ironFile .NE. ' ' ) THEN
