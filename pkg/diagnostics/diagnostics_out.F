@@ -19,6 +19,9 @@ C     !USES:
 #include "GRID.h"
 #include "DIAGNOSTICS_SIZE.h"
 #include "DIAGNOSTICS.h"
+#ifdef ALLOW_CAL
+# include "cal.h"
+#endif
 
       INTEGER NrMax
       PARAMETER( NrMax = numLevels )
@@ -122,9 +125,37 @@ C-    end of time-averaging interval:
         timeRec(2) = myTime
 
 C-    begining of time-averaging interval:
-C      Derive it from the actual fill count (ndiag)
-        ip1 = ABS(idiag(1,listId))
-        timeRec(1) = timeRec(2) - deltaTClock*DFLOAT( ndiag(ip1,1,1) )
+#ifdef ALLOW_CAL
+        IF (useCAL.AND.calendarDumps) THEN
+C         Derive it from the actual fill count (ndiag)
+          ip1 = ABS(idiag(1,listId))
+          timeRec(1) = timeRec(2) - deltaTClock*DFLOAT( ndiag(ip1,1,1) )
+        ELSE
+#endif
+c         timeRec(1) = myTime - freq(listId)
+C       a) find the time of the previous multiple of output freq:
+          timeRec(1) = myTime-deltaTClock*0.5 _d 0
+          timeRec(1) = (timeRec(1)-phase(listId))/freq(listId)
+          tmpLoc     = DINT( timeRec(1) )
+          IF ( timeRec(1).LT.zeroRL ) THEN
+            IF ( timeRec(1).NE.tmpLoc ) tmpLoc = tmpLoc - 1. _d 0
+          ENDIF
+          timeRec(1) = phase(listId) + freq(listId)*tmpLoc
+c         WRITE(0,'(3I5,A,2F17.4)') myProcId, myThid, listId,
+c    &                       ' f ', tmpLoc, timeRec(1)/deltaTClock
+          timeRec(1) = MAX( timeRec(1), startTime )
+
+C       b) round off to nearest multiple of time-step:
+          timeRec(1) = (timeRec(1)-baseTime)/deltaTClock
+          tmpLoc = DNINT( timeRec(1) )
+C       if just half way, NINT will return the next time-step: correct this
+          IF ( (timeRec(1)+halfRL).EQ.tmpLoc ) tmpLoc = tmpLoc - 1. _d 0
+          timeRec(1) = baseTime + deltaTClock*tmpLoc
+c         WRITE(0,'(3I5,A,2F17.4)') myProcId, myThid, listId,
+c    &                       '   ', tmpLoc, timeRec(1)/deltaTClock
+#ifdef ALLOW_CAL
+        ENDIF
+#endif
       ENDIF
 C--   Convert time to iteration number (debug)
 c     DO i=1,nTimRec
