@@ -473,11 +473,11 @@ C       call PCGAMGSetReuseProl(pc,PETSC_FALSE,ierr)
       if (streamice_need2destroymat) then
 #endif
 #endif
-      call KSPDestroy (ksp, ierr)
-      call MatDestroy (matrix, ierr)
-      streamice_need2createmat = .TRUE.
+       call KSPDestroy (ksp, ierr)
+       call MatDestroy (matrix, ierr)
 #ifdef ALLOW_AUTODIFF
 #ifdef ALLOW_STREAMICE_FP_ADJ
+       streamice_need2createmat = .TRUE.
       endif
 #endif
 #endif

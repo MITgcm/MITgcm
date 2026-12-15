@@ -551,8 +551,11 @@ C-    Set Output type flags :
       ENDIF
 #ifndef ALLOW_STREAMICE_PETSC_MUMPS
       IF (streamice_use_petsc) then
-       IF (PETSC_PRECOND_TYPE.eq.'MUMPS'.or.
-     &     PETSC_PRECOND_OAD.eq.'MUMPS') then
+       IF (PETSC_PRECOND_TYPE.eq.'MUMPS'
+#ifdef ALLOW_STREAMICE_FP_ADJ
+     &     .or. PETSC_PRECOND_OAD.eq.'MUMPS'
+#endif
+     &    ) then
         WRITE(msgBuf,'(3A)') 'S/R STREAMICE_READPARMS: ',
      &       'MUMPS solver not allowed without defining ',
      &       'ALLOW_STREAMICE_PETSC_MUMPS in STREAMICE_OPTIONS.h'
