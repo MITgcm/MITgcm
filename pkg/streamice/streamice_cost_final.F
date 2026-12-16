@@ -142,10 +142,10 @@ C--   Calculate cost function on tile of this instance
               bglenval = B_glen(i,j,bi,bj)
 
               cfricvalp1 = C_basal_friction(i+1,j,bi,bj)
-              dCdx = (Cfricvalp1-cfricval) * 
+              dCdx = (Cfricvalp1-cfricval) *
      &               recip_dxC(i+1,j,bi,bj)
               cfricvalp1 = C_basal_friction(i,j+1,bi,bj)
-              dCdy = (Cfricvalp1-cfricval) * 
+              dCdy = (Cfricvalp1-cfricval) *
      &               recip_dyC(i,j+1,bi,bj)
 
               bglenvalp1 = B_glen(i+1,j,bi,bj)
@@ -158,7 +158,7 @@ C--   Calculate cost function on tile of this instance
      &               recip_dyC(i,j+1,bi,bj)
 
               dRdx = (R_low_si(i+1,j,bi,bj)-
-     &               R_low_si(i,j,bi,bj)) * 
+     &               R_low_si(i,j,bi,bj)) *
      &               recip_dxC(i+1,j,bi,bj)
               dRdy = (R_low_si(i,j+1,bi,bj)-
      &               R_low_si(i,j,bi,bj)) *

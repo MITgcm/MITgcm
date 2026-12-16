@@ -55,7 +55,7 @@ C     !INPUT/OUTPUT ARGUMENTS
      &       ABS (U_streamice(i,j,bi,bj)-u_new_SI(i,j,bi,bj))
            ENDIF
            IF (STREAMICE_vmask(i,j,bi,bj).eq.1) THEN
-            err_tempv = 
+            err_tempv =
      &       ABS (V_streamice(i,j,bi,bj)-v_new_SI(i,j,bi,bj))
            ENDIF
            err_tempv = max(err_tempu, err_tempv)

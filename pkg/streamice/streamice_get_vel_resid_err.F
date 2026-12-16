@@ -91,7 +91,7 @@ C     !INPUT/OUTPUT ARGUMENTS
      &            taudx_SI(i,j,bi,bj))
             ENDIF
             IF (STREAMICE_vmask(i,j,bi,bj).eq.1) THEN
-             err_tempv = 
+             err_tempv =
      &        ABS (Av_SI(i,j,bi,bj)+0*vbd_SI(i,j,bi,bj) -
      &            taudy_SI(i,j,bi,bj))
             ENDIF
