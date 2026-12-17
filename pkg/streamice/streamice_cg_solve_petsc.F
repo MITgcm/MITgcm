@@ -408,8 +408,8 @@ C       call PCGAMGSetThreshold(pc, .001,ierr)
 C       call PCGAMGSetReuseProl(pc,PETSC_FALSE,ierr)
        call kspsetup (ksp, ierr)
 
-       CASE ('MUMPS')
 #ifdef ALLOW_STREAMICE_PETSC_MUMPS               
+       CASE ('MUMPS')
        PRINT *, "PETSC PRECOND: SELECTED MUMPS"
        call PCSetType(pc,PCCHOLESKY,ierr)
        call PCFactorSetMatSolverType(pc,MATSOLVERMUMPS,ierr)
