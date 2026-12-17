@@ -17,12 +17,15 @@ C     === Global variables ===
 #include "SIZE.h"
 #include "EEPARAMS.h"
 #include "PARAMS.h"
+#include "BLING_VARS.h"
 #ifdef ALLOW_EXF
 # include "EXF_PARAM.h"
-# include "EXF_INTERP_SIZE.h"
-# include "EXF_INTERP_PARAM.h"
+# ifdef USE_EXF_INTERPOLATION
+#  include "EXF_INTERP_SIZE.h"
+#  include "EXF_INTERP_PARAM.h"
+# endif /* USE_EXF_INTERPOLATION */
+# include "BLING_EXF.h"
 #endif /* ALLOW_EXF */
-#include "BLING_VARS.h"
 
 C     === Routine arguments ===
 C     myThid    :: My Thread Id. number
@@ -38,6 +41,18 @@ C     iUnit     :: Work variable for IO unit number
       CHARACTER*(MAX_LEN_MBUF) msgBuf
       INTEGER errCount
       INTEGER iUnit
+      _RL secperday
+#ifdef ALLOW_EXF
+C     Local helper parameters that can be set in case we want to use
+C       pkg/exf machinery for bling fields with bling_useEXF=T but useEXF=F
+C.      (physical model not using pkg/exf)
+      INTEGER bling_exf_iprec, bling_exf_debugLev
+      LOGICAL bling_useExfYearlyFields, bling_twoDigitYear
+      LOGICAL bling_exf_output_interp
+# ifdef USE_EXF_INTERPOLATION
+      INTEGER j
+# endif
+#endif
 
 C ==========================================================
 C   Abiotic parameters
@@ -75,6 +90,7 @@ C     selectPHsolver=3 for Munhoven (2013) solvesaphe fast
 C ==========================================================
 
       NAMELIST /ABIOTIC_PARMS/
+     &                      bling_debugLevel,
      &                      permil,
      &                      Pa2Atm,
      &                      epsln
@@ -179,12 +195,9 @@ C ==========================================================
      &                     river_conc_po4,
      &                     river_dom_to_nut
 
-C ==========================================================
-C   BLING forcing
-C ==========================================================
-
       NAMELIST /BLING_FORCING/
-     &          bling_windFile, bling_atmospFile, bling_iceFile,
+     &          bling_useEXF,
+     &          bling_windFile, bling_apressFile, bling_iceFile,
      &          bling_ironFile, bling_silicaFile,
      &          bling_psmFile, bling_plgFile, bling_PdiazFile,
      &          bling_forcingPeriod, bling_forcingCycle,
@@ -197,14 +210,55 @@ C ==========================================================
      &          bling_pCO2,
      &          river_conc_po4, river_dom_to_nut
 #ifdef ALLOW_EXF
-     &         ,apco2file, apco2startdate1, apco2startdate2,
-     &          apco2RepCycle, apco2period, apco2StartTime,
-     &          exf_inscal_apco2, exf_outscal_apco2, apco2const,
-     &          apco2_exfremo_intercept, apco2_exfremo_slope
+     &   , bling_apco2File, bling_apco2Const, bling_apco2StartTime,
+     &     bling_apco2StartDate1, bling_apco2StartDate2,
+     &     bling_apco2RepCycle, bling_apco2Period,
+     &     bling_inscal_apco2, bling_apco2_subtract,
+     &     bling_silicaConst, bling_silicaStartTime,
+     &     bling_silicaStartDate1, bling_silicaStartDate2,
+     &     bling_silicaRepCycle, bling_silicaPeriod,
+     &     bling_inscal_silica, bling_silica_subtract,
+     &     bling_ironConst, bling_ironStartTime,
+     &     bling_ironStartDate1, bling_ironStartDate2,
+     &     bling_ironRepCycle, bling_ironPeriod,
+     &     bling_inscal_iron, bling_iron_subtract,
+     &     bling_windConst, bling_windStartTime,
+     &     bling_windStartDate1, bling_windStartDate2,
+     &     bling_windRepCycle, bling_windPeriod,
+     &     bling_inscal_wind, bling_wind_subtract,
+     &     bling_iceConst, bling_iceStartTime,
+     &     bling_iceStartDate1, bling_iceStartDate2,
+     &     bling_iceRepCycle, bling_icePeriod,
+     &     bling_inscal_ice, bling_ice_subtract,
+     &     bling_apressConst, bling_apressStartTime,
+     &     bling_apressStartDate1, bling_apressStartDate2,
+     &     bling_apressRepCycle, bling_apressPeriod,
+     &     bling_inscal_apress, bling_apress_subtract,
 #ifdef USE_EXF_INTERPOLATION
-     &         ,apco2_lon0, apco2_lon_inc, apco2_lat0, apco2_lat_inc,
-     &          apco2_nlon, apco2_nlat, apco2_interpMethod
+     &     bling_apco2_lon0, bling_apco2_lon_inc,
+     &     bling_apco2_lat0, bling_apco2_lat_inc,
+     &     bling_apco2_nlon, bling_apco2_nlat, bling_apco2_interpMethod,
+     &     bling_silica_lon0, bling_silica_lon_inc,
+     &     bling_silica_lat0, bling_silica_lat_inc,
+     &     bling_silica_nlon, bling_silica_nlat,
+     &     bling_silica_interpMethod,
+     &     bling_iron_lon0, bling_iron_lon_inc,
+     &     bling_iron_lat0, bling_iron_lat_inc,
+     &     bling_iron_nlon, bling_iron_nlat, bling_iron_interpMethod,
+     &     bling_wind_lon0, bling_wind_lon_inc,
+     &     bling_wind_lat0, bling_wind_lat_inc,
+     &     bling_wind_nlon, bling_wind_nlat, bling_wind_interpMethod,
+     &     bling_ice_lon0, bling_ice_lon_inc,
+     &     bling_ice_lat0, bling_ice_lat_inc,
+     &     bling_ice_nlon, bling_ice_nlat, bling_ice_interpMethod,
+     &     bling_apress_lon0, bling_apress_lon_inc,
+     &     bling_apress_lat0, bling_apress_lat_inc,
+     &     bling_apress_nlon, bling_apress_nlat,
+     &     bling_apress_interpMethod,
 #endif /* USE_EXF_INTERPOLATION */
+     &     bling_exf_iprec,
+     &     bling_useExfYearlyFields, bling_twoDigitYear,
+     &     bling_exf_debugLev, bling_exf_output_interp
 #endif /* ALLOW_EXF */
 
 C ==========================================================
@@ -295,13 +349,6 @@ C   river_conc_po4   :: Phosphate concentration in river runoff
 C   river_dom_to_nut :: DOM to PO4 ratio in river runoff
 C   chlsat_locTimWindow(1:2) :: local-time window (in h) for
 C                       satellite-equivalent chlorophyll diagnostic (and cost)
-
-      _RL secperday
-#ifdef ALLOW_EXF
-#ifdef USE_EXF_INTERPOLATION
-      INTEGER j
-#endif /* USE_EXF_INTERPOLATION */
-#endif /* ALLOW_EXF */
 
       _BEGIN_MASTER(myThid)
       errCount = 0
@@ -418,8 +465,11 @@ C     Default values
       chlsat_locTimWindow(1) = 12.0 _d 0
       chlsat_locTimWindow(2) = 13.5 _d 0
 
+      bling_debugLevel       = 0
+      bling_useEXF           = .FALSE.
+      bling_apco2File        = ' '
       bling_windFile         = ' '
-      bling_atmospFile       = ' '
+      bling_apressFile       = ' '
       bling_iceFile          = ' '
       bling_ironFile         = ' '
       bling_silicaFile       = ' '
@@ -442,36 +492,135 @@ C     Default values
       river_conc_po4         = 0.007 _d 0
       river_dom_to_nut       = 0. _d 0
 
-#ifdef ALLOW_EXF
-      apco2startdate1         = 0
-      apco2startdate2         = 0
-      apco2StartTime          = UNSET_RL
-      apco2period             = 0.0 _d 0
-      apco2RepCycle           = repeatPeriod
-      apco2const              = 0.0 _d 0
-      apco2_exfremo_intercept = 0.0 _d 0
-      apco2_exfremo_slope     = 0.0 _d 0
-      apco2file               = ' '
-      exf_inscal_apco2        =  1. _d 0
-      exf_outscal_apco2       =  1. _d 0
-#ifdef USE_EXF_INTERPOLATION
-C--   set default input location to match (in case of simple Lat-Long grid)
-C     model grid cell-center position (leading to trivial interpolation)
-      apco2_lon0         = inp_lon0
-      apco2_lat0         = inp_lat0
-      apco2_nlon         = inp_gNx
-      apco2_nlat         = inp_gNy
-      apco2_lon_inc      = inp_dLon
-      DO j=1,MAX_LAT_INC
-        apco2_lat_inc(j) = inp_dLat(j)
-      ENDDO
-      apco2_interpMethod = 1
-#endif /* USE_EXF_INTERPOLATION */
-#endif /* ALLOW_EXF */
+C     some sensible defaults
+      bling_iceConst        = 0.     _d 0
+      bling_apressConst     = 1.     _d 0
+      bling_silicaConst     = 7.6838 _d -3
+C     bling_apco2Const defaults to bling_pCO2, but bling_pCO2 is itself
+C     read from the BLING_FORCING namelist below: leave it unset here and
+C     resolve the default after the namelist has been read.
+      bling_apco2Const      = UNSET_RL
+      bling_windConst       = 5.      _d 0
+      bling_ironConst       = 1.      _d -11
 
 C     default periodic forcing to same as for physics
       bling_forcingPeriod = externForcingPeriod
       bling_forcingCycle  = externForcingCycle
+
+#ifdef USE_EXF_INTERPOLATION
+C     just to set default interpolation grid (already been done if useEXF=T)
+      IF ( .NOT.useEXF ) CALL EXF_INIT_INTERP( myThid )
+#endif /* USE_EXF_INTERPOLATION */
+
+#ifdef ALLOW_EXF
+C     If useEXF=F, s/r exf_readparms is not called and exf-parameters
+C     are not initialiased properly. The following few exf-related
+C     parameters need to have a defined value to be used in s/r
+C     exf_set_fld.
+       bling_exf_iprec          = 32
+       bling_useExfYearlyFields = .FALSE.
+       bling_twoDigitYear       = .FALSE.
+       bling_exf_debugLev       = debugLevel
+       bling_exf_output_interp  = .FALSE.
+#ifdef USE_EXF_INTERPOLATION
+       IF ( useEXF ) bling_exf_output_interp = exf_output_interp
+#endif
+C     repeatPeriod is needed now as default for bling_*RepCycle
+       IF ( .NOT. useEXF ) repeatPeriod = bling_forcingCycle
+
+      bling_apco2StartDate1   = 0
+      bling_apco2StartDate2   = 0
+      bling_apco2StartTime    = UNSET_RL
+      bling_apco2Period       = 0.0 _d 0
+      bling_apco2RepCycle     = repeatPeriod
+      bling_apco2_subtract    = 0.0 _d 0
+      bling_inscal_apco2      =  1. _d 0
+      bling_silicaStartDate1  = 0
+      bling_silicaStartDate2  = 0
+      bling_silicaStartTime   = UNSET_RL
+      bling_silicaPeriod      = 0.0 _d 0
+      bling_silicaRepCycle    = repeatPeriod
+      bling_silica_subtract   = 0.0 _d 0
+      bling_inscal_silica     =  1. _d 0
+      bling_ironStartDate1    = 0
+      bling_ironStartDate2    = 0
+      bling_ironStartTime     = UNSET_RL
+      bling_ironPeriod        = 0.0 _d 0
+      bling_ironRepCycle      = repeatPeriod
+      bling_iron_subtract     = 0.0 _d 0
+      bling_inscal_iron       =  1. _d 0
+      bling_apressStartDate1  = 0
+      bling_apressStartDate2  = 0
+      bling_apressStartTime   = UNSET_RL
+      bling_apressPeriod      = 0.0 _d 0
+      bling_apressRepCycle    = repeatPeriod
+      bling_apress_subtract   = 0.0 _d 0
+      bling_inscal_apress     =  1. _d 0
+      bling_windStartDate1    = 0
+      bling_windStartDate2    = 0
+      bling_windStartTime     = UNSET_RL
+      bling_windPeriod        = 0.0 _d 0
+      bling_windRepCycle      = repeatPeriod
+      bling_wind_subtract     = 0.0 _d 0
+      bling_inscal_wind       =  1. _d 0
+      bling_iceStartDate1     = 0
+      bling_iceStartDate2     = 0
+      bling_iceStartTime      = UNSET_RL
+      bling_icePeriod         = 0.0 _d 0
+      bling_iceRepCycle       = repeatPeriod
+      bling_ice_subtract      = 0.0 _d 0
+      bling_inscal_ice        =  1. _d 0
+
+#ifdef USE_EXF_INTERPOLATION
+
+      bling_apco2_lon0          = inp_lon0
+      bling_apco2_lat0          = inp_lat0
+      bling_apco2_nlon          = inp_gNx
+      bling_apco2_nlat          = inp_gNy
+      bling_apco2_lon_inc       = inp_dLon
+      bling_apco2_interpMethod  = 1
+      bling_silica_lon0         = inp_lon0
+      bling_silica_lat0         = inp_lat0
+      bling_silica_nlon         = inp_gNx
+      bling_silica_nlat         = inp_gNy
+      bling_silica_lon_inc      = inp_dLon
+      bling_silica_interpMethod = 1
+      bling_iron_lon0           = inp_lon0
+      bling_iron_lat0           = inp_lat0
+      bling_iron_nlon           = inp_gNx
+      bling_iron_nlat           = inp_gNy
+      bling_iron_lon_inc        = inp_dLon
+      bling_iron_interpMethod   = 1
+      bling_wind_lon0           = inp_lon0
+      bling_wind_lat0           = inp_lat0
+      bling_wind_nlon           = inp_gNx
+      bling_wind_nlat           = inp_gNy
+      bling_wind_lon_inc        = inp_dLon
+      bling_wind_interpMethod   = 1
+      bling_apress_lon0         = inp_lon0
+      bling_apress_lat0         = inp_lat0
+      bling_apress_nlon         = inp_gNx
+      bling_apress_nlat         = inp_gNy
+      bling_apress_lon_inc      = inp_dLon
+      bling_apress_interpMethod = 1
+      bling_ice_lon0            = inp_lon0
+      bling_ice_lat0            = inp_lat0
+      bling_ice_nlon            = inp_gNx
+      bling_ice_nlat            = inp_gNy
+      bling_ice_lon_inc         = inp_dLon
+      bling_ice_interpMethod    = 1
+
+      DO j=1,MAX_LAT_INC
+        bling_apco2_lat_inc(j)  = inp_dLat(j)
+        bling_silica_lat_inc(j) = inp_dLat(j)
+        bling_iron_lat_inc(j)   = inp_dLat(j)
+        bling_apress_lat_inc(j) = inp_dLat(j)
+        bling_wind_lat_inc(j)   = inp_dLat(j)
+        bling_ice_lat_inc(j)    = inp_dLat(j)
+      ENDDO
+
+#endif /* USE_EXF_INTERPOLATION */
+#endif /* ALLOW_EXF */
 
       WRITE(msgBuf,'(A)') ' BLING_READPARMS: opening data.bling'
       CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
@@ -492,7 +641,7 @@ C-    forcing filenames and parameters
       READ(UNIT=iUnit,NML=BLING_FORCING)
 
       WRITE(msgBuf,'(A)')
-     &   ' BLING_READPARMS: finished reading data.BLING'
+     &   ' BLING_READPARMS: finished reading data.bling'
       CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
      I                    SQUEEZE_RIGHT, myThid )
 
@@ -503,101 +652,39 @@ C--   Close the open data file
       CLOSE(iUnit,STATUS='DELETE')
 #endif /* SINGLE_DISK_IO */
 
-      iUnit = standardMessageUnit
-C Record the solver to calculate pH and evaluate surface ocean pCO2
-#ifdef CARBONCHEM_SOLVESAPHE
-      IF ( selectPHsolver.GT.0 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Munhoven (2013) Solvesaphe for pH/pCO2'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectPHsolver.EQ.0 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Follows et al. (2006) for pH/pCO2'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-#endif
+C--   Set other parameters:
+      IF ( bling_apco2Const .EQ. UNSET_RL )
+     &     bling_apco2Const = bling_pCO2
 
-C Record which carbonate coefficients are used and which pH/pCO2 solver
-#ifdef CARBONCHEM_SOLVESAPHE
-      WRITE(msgBuf,'(A)')
-     &  'Using Munhoven (2013) Solvesaphe carbon coefficients'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-C Munhoven (2013)'s "Solvesaphe" coefficients have several options:
-      IF ( selectK1K2const.EQ.1 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Millero (1995)/Mehrbach K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.2 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Roy et al. (1993) K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.3 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Millero (1995) "consensus" K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.4 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Luecker et al. (2000) K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.5 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Millero et al. (2010) K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectK1K2const.EQ.6 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Waters et al. (2014) K1 and K2 coefficients'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
+      IF ( bling_useEXF ) THEN
+#ifdef ALLOW_EXF
+C     pass the exf-related parameters read from data.bling to pkg/exf
+C     (only if pkg/exf is not used; otherwise set in data.exf)
+        IF ( .NOT. useEXF ) THEN
+          exf_iprec          = bling_exf_iprec
+          useExfYearlyFields = bling_useExfYearlyFields
+          twoDigitYear       = bling_twoDigitYear
+          exf_debugLev       = bling_exf_debugLev
+        ENDIF
+# ifdef USE_EXF_INTERPOLATION
+        IF ( .NOT. useEXF ) THEN
+          exf_output_interp  = bling_exf_output_interp
+        ELSEIF ( exf_output_interp .NEQV. bling_exf_output_interp ) THEN
+          WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &     'bling_exf_output_interp cannot overwite exf_output_interp'
+          CALL PRINT_ERROR( msgBuf, myThid )
+          errCount = errCount + 1
+        ENDIF
+# endif
+#else /* ALLOW_EXF */
+        WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &   'bling_useEXF=.TRUE. requires pkg/exf (ALLOW_EXF undefined)'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        errCount = errCount + 1
+#endif /* ALLOW_EXF */
       ENDIF
-      IF ( selectHFconst.EQ.1 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Dickson and Riley (1979) KF coefficient'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectHFconst.EQ.2 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Perez and Fraga (1987) KF coefficient'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-      IF ( selectBTconst.EQ.1 ) THEN
-         WRITE(msgBuf,'(A)')
-     & 'Using Uppstrom (1974) BT estimation from salinity'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectBTconst.EQ.2 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Lee et al (2010) BT estimation from salinity'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-      IF ( selectFTconst.EQ.1 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Riley (1965) FT estimation from salinity'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ELSEIF ( selectBTconst.EQ.2 ) THEN
-         WRITE(msgBuf,'(A)')
-     &  'Using Culkin (1965) FT estimation from salinity'
-         CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      ENDIF
-#else
-C OCMIP2 Coefficients from S/R CARBON_COEFFS in CARBON_CHEM.F
-      WRITE(msgBuf,'(A)')
-     &  'Using Millero (1995)/Mehrbach K1 and K2 coefficients'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      WRITE(msgBuf,'(A)')
-     &  'Using Dickson and Riley (1979) KF coefficient'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      WRITE(msgBuf,'(A)')
-     &  'Using Uppstrom (1974) BT estimation from salinity'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-      WRITE(msgBuf,'(A)')
-     &  'Using Riley (1965) FT estimation from salinity'
-      CALL PRINT_MESSAGE(msgBuf,iUnit,SQUEEZE_RIGHT,myThid)
-#endif
 
-      IF ( errCount.GE.1 ) THEN
-       WRITE(msgBuf,'(A,I3,A)')
-     &     'BLING_READPARMS: detected', errCount,' fatal error(s)'
-       CALL PRINT_ERROR( msgBuf, myThid )
-       CALL ALL_PROC_DIE( 0 )
-       STOP 'ABNORMAL END: S/R BLING_READPARMS'
-      ENDIF
+C---+----1----+----2----+----3----+----4----+----5----+----6----+----7-|--+----|
 
 #ifdef CARBONCHEM_SOLVESAPHE
       IF ( selectHFconst.GT.2 .OR. selectBTconst.GT.2
@@ -618,6 +705,69 @@ C OCMIP2 Coefficients from S/R CARBON_COEFFS in CARBON_CHEM.F
         STOP 'ABNORMAL END: S/R BLING_READPARMS: select pH solver error'
       ENDIF
 #endif
+
+#ifdef ALLOW_EXF
+C     bling_useEXF and bling_useExfYearlyFields
+      IF ( bling_useEXF .AND. bling_useExfYearlyFields ) THEN
+       IF ( bling_ironFile.NE.' ' .AND.
+     &      bling_ironRepCycle.NE.0. ) THEN
+        WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
+     &   'bling_useExfYearlyFields AND bling_ironRepCycle ',
+     &   'is not implemented'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        errCount = errCount + 1
+       ENDIF
+       IF ( bling_silicaFile.NE.' ' .AND.
+     &      bling_silicaRepCycle.NE.0. ) THEN
+        WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
+     &   'bling_useExfYearlyFields AND bling_silicaRepCycle ',
+     &   'is not implemented'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        errCount = errCount + 1
+       ENDIF
+       IF ( bling_apco2File.NE.' ' .AND.
+     &      bling_apco2RepCycle.NE.0. ) THEN
+        WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
+     &   'bling_useExfYearlyFields AND bling_apco2RepCycle ',
+     &   'is not implemented'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        errCount = errCount + 1
+       ENDIF
+       IF ( bling_windFile.NE.' ' .AND.
+     &      bling_windRepCycle.NE.0. ) THEN
+        WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
+     &   'bling_useExfYearlyFields AND bling_windRepCycle ',
+     &   'is not implemented'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        errCount = errCount + 1
+       ENDIF
+       IF ( bling_iceFile.NE.' ' .AND.
+     &      bling_iceRepCycle.NE.0. ) THEN
+        WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
+     &   'bling_useExfYearlyFields AND bling_iceRepCycle ',
+     &   'is not implemented'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        errCount = errCount + 1
+       ENDIF
+       IF ( bling_apressFile.NE.' ' .AND.
+     &      bling_apressRepCycle.NE.0. ) THEN
+        WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
+     &   'bling_useExfYearlyFields AND bling_apressRepCycle ',
+     &   'is not implemented'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        errCount = errCount + 1
+       ENDIF
+      ENDIF
+C     useEXF and useExfYearlyFields
+#endif /* ALLOW_EXF */
+
+      IF ( errCount.GE.1 ) THEN
+        WRITE(msgBuf,'(A,I3,A)')
+     &       'BLING_READPARMS: detected', errCount,' fatal error(s)'
+        CALL PRINT_ERROR( msgBuf, myThid )
+        CALL ALL_PROC_DIE( 0 )
+        STOP 'ABNORMAL END: S/R BLING_READPARMS'
+      ENDIF
 
       _END_MASTER(myThid)
 
