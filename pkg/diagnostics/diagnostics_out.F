@@ -127,7 +127,14 @@ C-    end of time-averaging interval:
 C-    begining of time-averaging interval:
 #ifdef ALLOW_CAL
         IF (useCAL.AND.calendarDumps) THEN
-C         Derive it from the actual fill count (ndiag)
+C         Derive it from the actual fill count (ndiag).
+C         Caveat: using ndiag for time assumes it increments once per
+C         model time-step. This still works for multi-fill diagnostics
+C         like TOTTTEND because only one call per step increments
+C         ndiag (bibjFlg=-1 skips it), but breaks if filled less often
+C         (pkg/longstep) or inside sub-stepping loops (pkg/cheapaml)
+C         where ndiag is needed for the average and no longer tracks
+C         time.
           ip1 = ABS(idiag(1,listId))
           timeRec(1) = timeRec(2) - deltaTClock*DFLOAT( ndiag(ip1,1,1) )
         ELSE
