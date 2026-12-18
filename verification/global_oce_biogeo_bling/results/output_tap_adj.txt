@@ -5,10 +5,9 @@
 (PID.TID 0000.0001) // ======================================================
 (PID.TID 0000.0001) // execution environment starting up...
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) // MITgcmUV version:  checkpoint68y
-(PID.TID 0000.0001) // Build user:        jmc
-(PID.TID 0000.0001) // Build host:        jaures.mit.edu
-(PID.TID 0000.0001) // Build date:        Mon Jun 17 12:01:07 PM EDT 2024
+(PID.TID 0000.0001) // MITgcmUV version:  checkpoint69r
+(PID.TID 0000.0001) // Build host:        8dfdf5cdb6fb
+(PID.TID 0000.0001) // Build date:        Fri Dec  4 20:32:51 UTC 2026
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Execution Environment parameter file "eedata"
@@ -128,7 +127,6 @@
 (PID.TID 0000.0001) > pChkptFreq = 216000.,
 (PID.TID 0000.0001) > chkptFreq  = 216000.,
 (PID.TID 0000.0001) > dumpFreq   = 216000.,
-(PID.TID 0000.0001) ># taveFreq   = 216000.,
 (PID.TID 0000.0001) > monitorSelect= 2,
 (PID.TID 0000.0001) > monitorFreq= 86400.,
 (PID.TID 0000.0001) > tauThetaClimRelax = 5184000.,
@@ -160,7 +158,7 @@
 (PID.TID 0000.0001) > meridWindFile=  'tren_tauy.bin',
 (PID.TID 0000.0001) > thetaClimFile=  'lev_monthly_temp.bin',
 (PID.TID 0000.0001) > saltClimFile=   'lev_monthly_salt.bin',
-(PID.TID 0000.0001) > surfQFile=      'shi_qnet.bin',
+(PID.TID 0000.0001) > surfQnetFile=   'shi_qnet.bin',
 (PID.TID 0000.0001) > EmPmRFile=      'shi_empmr_year.bin',
 (PID.TID 0000.0001) > the_run_name=   'Tutorial Biogeo',
 (PID.TID 0000.0001) > /
@@ -187,8 +185,10 @@
 (PID.TID 0000.0001) > usePTRACERS    = .TRUE.,
 (PID.TID 0000.0001) > useGCHEM       = .TRUE.,
 (PID.TID 0000.0001) > useECCO        = .TRUE.,
+(PID.TID 0000.0001) ># this is the default if useECCO=T or usePROFILES = T and ALLOW_CAL is defined
+(PID.TID 0000.0001) > useCAL         = .TRUE.,
 (PID.TID 0000.0001) > useGrdchk      = .TRUE.,
-(PID.TID 0000.0001) > usePROFILEs    = .TRUE.,
+(PID.TID 0000.0001) > usePROFILES    = .TRUE.,
 (PID.TID 0000.0001) > useDIAGNOSTICS = .TRUE.,
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) 
@@ -229,8 +229,7 @@
 (PID.TID 0000.0001) ># Calendar Parameters
 (PID.TID 0000.0001) ># *******************
 (PID.TID 0000.0001) > &CAL_NML
-(PID.TID 0000.0001) > TheCalendar='gregorian',
-(PID.TID 0000.0001) ># TheCalendar='model',
+(PID.TID 0000.0001) > theCalendar='model',
 (PID.TID 0000.0001) > startDate_1=20070101,
 (PID.TID 0000.0001) > startDate_2= 021130,
 (PID.TID 0000.0001) > /
@@ -373,6 +372,15 @@
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001)  GCHEM_READPARMS: finished reading data.gchem
+(PID.TID 0000.0001) 
+(PID.TID 0000.0001) // ===================================
+(PID.TID 0000.0001) // GCHEM package parameters :
+(PID.TID 0000.0001) // ===================================
+(PID.TID 0000.0001) Using Follows et al. (2006) for pH/pCO2
+(PID.TID 0000.0001) Using Millero (1995)/Mehrbach K1 and K2 coefficients
+(PID.TID 0000.0001) Using Dickson and Riley (1979) KF coefficient
+(PID.TID 0000.0001) Using Uppstrom (1974) BT estimation from salinity
+(PID.TID 0000.0001) Using Riley (1965) FT estimation from salinity
 (PID.TID 0000.0001)  BLING_READPARMS: opening data.bling
 (PID.TID 0000.0001)  OPEN_COPY_DATA_FILE: opening file data.bling
 (PID.TID 0000.0001) // =======================================================
@@ -394,10 +402,6 @@
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001)  BLING_READPARMS: finished reading data.BLING
-(PID.TID 0000.0001) Using Millero (1995)/Mehrbach K1 and K2 coefficients
-(PID.TID 0000.0001) Using Dickson and Riley (1979) KF coefficient
-(PID.TID 0000.0001) Using Uppstrom (1974) BT estimation from salinity
-(PID.TID 0000.0001) Using Riley (1965) FT estimation from salinity
 (PID.TID 0000.0001) GCHEM_TR_REGISTER:  Start registering GCHEM tracers
 (PID.TID 0000.0001)  BLING_TR_REGISTER: number of BLING tracers=    8
 (PID.TID 0000.0001)  BLING_TR_REGISTER:   starting at pTrc num =    1
@@ -653,16 +657,97 @@
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Parameter file "data.profiles"
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) ># ******************
-(PID.TID 0000.0001) ># PROFILES cost f',tion
-(PID.TID 0000.0001) ># ******************
+(PID.TID 0000.0001) ># **********************
+(PID.TID 0000.0001) ># PROFILES cost function
+(PID.TID 0000.0001) ># **********************
+(PID.TID 0000.0001) >#
+(PID.TID 0000.0001) ># NetCDF-file 'sample_prof.nc' only contains data for variables T, S, PH,
+(PID.TID 0000.0001) ># but if available bling allows many more variables, which are
+(PID.TID 0000.0001) ># left as example namelist entries without effect, because they are
+(PID.TID 0000.0001) ># not in 'sample_prof.nc'.
+(PID.TID 0000.0001) >#
+(PID.TID 0000.0001) ># >> ncdump -h sample_prof.nc
+(PID.TID 0000.0001) ># netcdf sample_prof {
+(PID.TID 0000.0001) ># dimensions:
+(PID.TID 0000.0001) ># 	iPROF = 63 ;
+(PID.TID 0000.0001) ># 	iDEPTH = 25 ;
+(PID.TID 0000.0001) ># variables:
+(PID.TID 0000.0001) ># 	double prof_depth(iDEPTH) ;
+(PID.TID 0000.0001) ># 	double prof_YYYYMMDD(iPROF) ;
+(PID.TID 0000.0001) ># 	double prof_HHMMSS(iPROF) ;
+(PID.TID 0000.0001) ># 	double prof_lon(iPROF) ;
+(PID.TID 0000.0001) >#	double prof_lat(iPROF) ;
+(PID.TID 0000.0001) ># 	double prof_T(iPROF, iDEPTH) ;
+(PID.TID 0000.0001) >#  	double prof_Tweight(iPROF, iDEPTH) ;
+(PID.TID 0000.0001) ># 	double prof_S(iPROF, iDEPTH) ;
+(PID.TID 0000.0001) ># 	double prof_Sweight(iPROF, iDEPTH) ;
+(PID.TID 0000.0001) ># 	double prof_PH(iPROF, iDEPTH) ;
+(PID.TID 0000.0001) >#	double prof_PHweight(iPROF, iDEPTH) ;
+(PID.TID 0000.0001) ># }
+(PID.TID 0000.0001) >
 (PID.TID 0000.0001) > &PROFILES_NML
 (PID.TID 0000.0001) ># profilesDir = 'PROF',
 (PID.TID 0000.0001) > profilesfiles(1) = 'sample_prof',
+(PID.TID 0000.0001) > prof_make_nc = .TRUE.,
+(PID.TID 0000.0001) > prof_dBugLevel = 4,
+(PID.TID 0000.0001) > profilesDoNcOutput = .TRUE.,
 (PID.TID 0000.0001) ># has T, S, and pH constraints.
+(PID.TID 0000.0001) ># The default mult_profiles = 1,
+(PID.TID 0000.0001) ># here we turn off the cost contribution of T and S.
 (PID.TID 0000.0001) > mult_profiles(1,1)   = 0.0,
 (PID.TID 0000.0001) > mult_profiles(1,2)   = 0.0,
-(PID.TID 0000.0001) > mult_profiles(1,14)   = 1.0,
+(PID.TID 0000.0001) > mult_profiles(1,14)  = 1.0,
+(PID.TID 0000.0001) >#
+(PID.TID 0000.0001) > prof_names(:,1)='prof_T',
+(PID.TID 0000.0001) > prof_names(:,2)='prof_S',
+(PID.TID 0000.0001) > prof_names(:,3)='prof_U',
+(PID.TID 0000.0001) > prof_names(:,4)='prof_V',
+(PID.TID 0000.0001) > prof_names(:,5)='prof_ptr',
+(PID.TID 0000.0001) > prof_names(:,6)='prof_ssh',
+(PID.TID 0000.0001) > prof_names(:,7)='prof_DIC',
+(PID.TID 0000.0001) > prof_names(:,8)='prof_ALK',
+(PID.TID 0000.0001) > prof_names(:,9)='prof_O2',
+(PID.TID 0000.0001) > prof_names(:,10)='prof_NO3',
+(PID.TID 0000.0001) > prof_names(:,11)='prof_PO4',
+(PID.TID 0000.0001) > prof_names(:,12)='prof_FE',
+(PID.TID 0000.0001) > prof_names(:,13)='prof_PCO',
+(PID.TID 0000.0001) > prof_names(:,14)='prof_PH',
+(PID.TID 0000.0001) > prof_names(:,15)='prof_CHL',
+(PID.TID 0000.0001) > prof_names(:,16)='prof_POC',
+(PID.TID 0000.0001) >#
+(PID.TID 0000.0001) > prof_itracer(:,1)=1,
+(PID.TID 0000.0001) > prof_itracer(:,2)=1,
+(PID.TID 0000.0001) > prof_itracer(:,3)=1,
+(PID.TID 0000.0001) > prof_itracer(:,4)=1,
+(PID.TID 0000.0001) > prof_itracer(:,5)=1,
+(PID.TID 0000.0001) > prof_itracer(:,6)=1,
+(PID.TID 0000.0001) > prof_itracer(:,7)=1,
+(PID.TID 0000.0001) > prof_itracer(:,8)=2,
+(PID.TID 0000.0001) > prof_itracer(:,9)=3,
+(PID.TID 0000.0001) > prof_itracer(:,10)=4,
+(PID.TID 0000.0001) > prof_itracer(:,11)=5,
+(PID.TID 0000.0001) > prof_itracer(:,12)=6,
+(PID.TID 0000.0001) > prof_itracer(:,13)=1,
+(PID.TID 0000.0001) > prof_itracer(:,14)=1,
+(PID.TID 0000.0001) > prof_itracer(:,15)=1,
+(PID.TID 0000.0001) > prof_itracer(:,16)=1,
+(PID.TID 0000.0001) >#
+(PID.TID 0000.0001) > prof_namesmod(:,1)='theta',
+(PID.TID 0000.0001) > prof_namesmod(:,2)='salt',
+(PID.TID 0000.0001) > prof_namesmod(:,3)='uVel',
+(PID.TID 0000.0001) > prof_namesmod(:,4)='vVel',
+(PID.TID 0000.0001) > prof_namesmod(:,5)='pTracer',
+(PID.TID 0000.0001) > prof_namesmod(:,6)='etaN',
+(PID.TID 0000.0001) > prof_namesmod(:,7)='pTracer',
+(PID.TID 0000.0001) > prof_namesmod(:,8)='pTracer',
+(PID.TID 0000.0001) > prof_namesmod(:,9)='pTracer',
+(PID.TID 0000.0001) > prof_namesmod(:,10)='pTracer',
+(PID.TID 0000.0001) > prof_namesmod(:,11)='pTracer',
+(PID.TID 0000.0001) > prof_namesmod(:,12)='pTracer',
+(PID.TID 0000.0001) > prof_namesmod(:,13)='PCO',
+(PID.TID 0000.0001) > prof_namesmod(:,14)='PH',
+(PID.TID 0000.0001) > prof_namesmod(:,15)='CHL',
+(PID.TID 0000.0001) > prof_namesmod(:,16)='POC',
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) PROFILES_READPARMS: finished reading data.profiles
@@ -865,7 +950,7 @@
 (PID.TID 0000.0001)                 9.000000000000000E+02
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) usingGregorianCalendar= /* Calendar Type: Gregorian Calendar */
-(PID.TID 0000.0001)                   T
+(PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) usingJulianCalendar = /* Calendar Type: Julian Calendar */
 (PID.TID 0000.0001)                   F
@@ -874,7 +959,7 @@
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) usingModelCalendar  = /* Calendar Type: Model Calendar */
-(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)                   T
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) modelStartDate YYYYMMDD = /* Model start date YYYY-MM-DD */
 (PID.TID 0000.0001)                20070101
@@ -961,10 +1046,13 @@
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001)   profilesDir ./
 (PID.TID 0000.0001)   profilesDoGenGrid      F
-(PID.TID 0000.0001)   profilesDoNcOutput     F
+(PID.TID 0000.0001)   profilesDoNcOutput     T
+(PID.TID 0000.0001)   prof_dBugLevel   =     4
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) profiles file #  1 is sample_prof
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_DIMID iINTERP  1  1 NetCDF: Invalid dimension ID or name
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no iINTERP dim in data file using iINTERP = NUM_INTERP_POINTS =  4
 (PID.TID 0000.0001)   current tile is bi,bj                      =   1,   1
 (PID.TID 0000.0001)   # of depth levels in file                  =       25
 (PID.TID 0000.0001)   # of profiles in file                      =       63
@@ -972,9 +1060,37 @@
 (PID.TID 0000.0001)   # of profiles within tile and time period  =        0
 (PID.TID 0000.0001)   variable #  1 is            prof_T and theta
 (PID.TID 0000.0001)   variable #  2 is            prof_S and salt
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_U  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_U, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_V  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_V, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ptr  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ptr, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ssh  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ssh, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_DIC  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_DIC, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ALK  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ALK, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_O2  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_O2, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_NO3  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_NO3, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_PO4  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_PO4, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_FE  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_FE, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_PCO  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_PCO, setting corresponding vec_quantities = F
 (PID.TID 0000.0001)   variable # 14 is            prof_PH and PH
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_CHL  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_CHL, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_POC  1  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_POC, setting corresponding vec_quantities = F
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) profiles file #  1 is sample_prof
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_DIMID iINTERP  2  1 NetCDF: Invalid dimension ID or name
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no iINTERP dim in data file using iINTERP = NUM_INTERP_POINTS =  4
 (PID.TID 0000.0001)   current tile is bi,bj                      =   2,   1
 (PID.TID 0000.0001)   # of depth levels in file                  =       25
 (PID.TID 0000.0001)   # of profiles in file                      =       63
@@ -982,9 +1098,95 @@
 (PID.TID 0000.0001)   # of profiles within tile and time period  =        1
 (PID.TID 0000.0001)   variable #  1 is            prof_T and theta
 (PID.TID 0000.0001)   variable #  2 is            prof_S and salt
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_U  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_U, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_V  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_V, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ptr  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ptr, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ssh  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ssh, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_DIC  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_DIC, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ALK  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ALK, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_O2  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_O2, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_NO3  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_NO3, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_PO4  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_PO4, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_FE  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_FE, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_PCO  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_PCO, setting corresponding vec_quantities = F
 (PID.TID 0000.0001)   variable # 14 is            prof_PH and PH
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_CHL  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_CHL, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_POC  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_POC, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: defining new variable prof_T
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: defining new variable prof_S
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_U
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_U  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_V
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_V  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_ptr
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_ptr  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_ssh
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_ssh  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_DIC
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_DIC  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_ALK
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_ALK  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_O2
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_O2  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_NO3
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_NO3  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_PO4
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_PO4  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_FE
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_FE  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_PCO
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_PCO  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: defining new variable prof_PH
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_CHL
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_CHL  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_POC
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_POC  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: defining new variable prof_T
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: defining new variable prof_S
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_U
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_U  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_V
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_V  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_ptr
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_ptr  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_ssh
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_ssh  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_DIC
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_DIC  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_ALK
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_ALK  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_O2
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_O2  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_NO3
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_NO3  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_PO4
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_PO4  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_FE
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_FE  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_PCO
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_PCO  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: defining new variable prof_PH
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_CHL
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_CHL  2  1 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_NCFILE: no variable prof_POC
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_NCFILE: NF_INQ_VARID prof_names = prof_POC  2  1 NetCDF: Variable not found
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) profiles file #  1 is sample_prof
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_DIMID iINTERP  1  2 NetCDF: Invalid dimension ID or name
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no iINTERP dim in data file using iINTERP = NUM_INTERP_POINTS =  4
 (PID.TID 0000.0001)   current tile is bi,bj                      =   1,   2
 (PID.TID 0000.0001)   # of depth levels in file                  =       25
 (PID.TID 0000.0001)   # of profiles in file                      =       63
@@ -992,9 +1194,37 @@
 (PID.TID 0000.0001)   # of profiles within tile and time period  =        0
 (PID.TID 0000.0001)   variable #  1 is            prof_T and theta
 (PID.TID 0000.0001)   variable #  2 is            prof_S and salt
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_U  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_U, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_V  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_V, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ptr  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ptr, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ssh  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ssh, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_DIC  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_DIC, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ALK  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ALK, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_O2  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_O2, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_NO3  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_NO3, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_PO4  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_PO4, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_FE  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_FE, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_PCO  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_PCO, setting corresponding vec_quantities = F
 (PID.TID 0000.0001)   variable # 14 is            prof_PH and PH
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_CHL  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_CHL, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_POC  1  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_POC, setting corresponding vec_quantities = F
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) profiles file #  1 is sample_prof
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_DIMID iINTERP  2  2 NetCDF: Invalid dimension ID or name
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no iINTERP dim in data file using iINTERP = NUM_INTERP_POINTS =  4
 (PID.TID 0000.0001)   current tile is bi,bj                      =   2,   2
 (PID.TID 0000.0001)   # of depth levels in file                  =       25
 (PID.TID 0000.0001)   # of profiles in file                      =       63
@@ -1002,7 +1232,33 @@
 (PID.TID 0000.0001)   # of profiles within tile and time period  =        0
 (PID.TID 0000.0001)   variable #  1 is            prof_T and theta
 (PID.TID 0000.0001)   variable #  2 is            prof_S and salt
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_U  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_U, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_V  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_V, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ptr  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ptr, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ssh  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ssh, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_DIC  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_DIC, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_ALK  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_ALK, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_O2  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_O2, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_NO3  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_NO3, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_PO4  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_PO4, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_FE  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_FE, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_PCO  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_PCO, setting corresponding vec_quantities = F
 (PID.TID 0000.0001)   variable # 14 is            prof_PH and PH
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_CHL  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_CHL, setting corresponding vec_quantities = F
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_INIT_FIXED: NF_INQ_VARID prof_names = prof_POC  2  2 NetCDF: Variable not found
+(PID.TID 0000.0001) S/R PROFILES_INIT_FIXED: no prof_POC, setting corresponding vec_quantities = F
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // insitu profiles model sampling >>> END <<<
@@ -1118,6 +1374,9 @@
 (PID.TID 0000.0001)       index      =     8  (use this for pkg/grdchk)
 (PID.TID 0000.0001)       ncvarindex =     8
 (PID.TID 0000.0001)       weight     = ones_32b.bin
+(PID.TID 0000.0001) useCtrlCostContribution =  /* compute regularisation for gen. ctrls */
+(PID.TID 0000.0001)                   T
+(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // control vector configuration  >>> END <<<
@@ -1125,35 +1384,35 @@
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) ------------------------------------------------------------
 (PID.TID 0000.0001) DIAGNOSTICS_SET_LEVELS: done
-(PID.TID 0000.0001)  Total Nb of available Diagnostics: ndiagt=   433
+(PID.TID 0000.0001)  Total Nb of available Diagnostics: ndiagt=   441
 (PID.TID 0000.0001)  write list of available Diagnostics to file: available_diagnostics.log
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   232 TRAC01
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   247 TRAC02
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   262 TRAC03
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   277 TRAC04
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   292 TRAC05
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   307 TRAC06
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   322 TRAC07
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   337 TRAC08
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   246 ADJptr01
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   261 ADJptr02
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   276 ADJptr03
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   291 ADJptr04
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   306 ADJptr05
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   321 ADJptr06
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   336 ADJptr07
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   351 ADJptr08
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   240 TRAC01
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   255 TRAC02
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   270 TRAC03
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   285 TRAC04
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   300 TRAC05
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   315 TRAC06
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   330 TRAC07
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   345 TRAC08
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   254 ADJptr01
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   269 ADJptr02
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   284 ADJptr03
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   299 ADJptr04
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   314 ADJptr05
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   329 ADJptr06
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   344 ADJptr07
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   359 ADJptr08
 (PID.TID 0000.0001)   space allocated for all diagnostics:     240 levels
 (PID.TID 0000.0001) DIAGNOSTICS_SET_POINTERS: Set levels for Outp.Stream: blingTracDiag
 (PID.TID 0000.0001)  Levels:       1.   2.   3.   4.   5.   6.   7.   8.   9.  10.  11.  12.  13.  14.  15.
 (PID.TID 0000.0001) DIAGNOSTICS_SET_POINTERS: Set levels for Outp.Stream: adjBlingTracDiag
 (PID.TID 0000.0001)  Levels:       1.   2.   3.   4.   5.   6.   7.   8.   9.  10.  11.  12.  13.  14.  15.
-(PID.TID 0000.0001) DIAGNOSTICS_SET_POINTERS: done
+(PID.TID 0000.0001) DIAGNOSTICS_SET_POINTERS: done, use     240 levels (numDiags =     240 )
 (PID.TID 0000.0001) ------------------------------------------------------------
 (PID.TID 0000.0001) DIAGSTATS_SET_REGIONS: define no region
 (PID.TID 0000.0001) ------------------------------------------------------------
 (PID.TID 0000.0001)   space allocated for all stats-diags:       0 levels
-(PID.TID 0000.0001) DIAGSTATS_SET_POINTERS: done
+(PID.TID 0000.0001) DIAGSTATS_SET_POINTERS: done, use       0 levels (diagSt_size=     150 )
 (PID.TID 0000.0001) ------------------------------------------------------------
 (PID.TID 0000.0001) %MON fCori_max                    =   1.4579854531444E-04
 (PID.TID 0000.0001) %MON fCori_min                    =  -1.4579854531444E-04
@@ -1391,7 +1650,7 @@
 (PID.TID 0000.0001) hFacMinDr = /* minimum partial cell thickness ( m) */
 (PID.TID 0000.0001)                 5.000000000000000E+01
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) exactConserv =  /* Exact Volume Conservation on/off flag */
+(PID.TID 0000.0001) exactConserv = /* Update etaN from continuity Eq on/off flag */
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) linFSConserveTr = /* Tracer correction for Lin Free Surface on/off flag */
@@ -1474,18 +1733,15 @@
 (PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)     0= Expl. ; 1= Impl. on provis. Vel ; 2= Fully Impl (with surf.P)
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) selectMetricTerms= /* Metric-Terms on/off flag (=0/1) */
+(PID.TID 0000.0001) selectMetricTerms= /* Scheme selector for Horizontal Metric Terms */
 (PID.TID 0000.0001)                       1
+(PID.TID 0000.0001)    = 0 : Off (ignore Spherical/Cylindrical Metric Terms)
+(PID.TID 0000.0001)    = 1 : original discretization
+(PID.TID 0000.0001)    = 2 : using (Spherical) grid-spacing
+(PID.TID 0000.0001)    = 3 : as 2 but gU-Metric inside Advection
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) useNHMTerms = /* Non-Hydrostatic Metric-Terms on/off */
 (PID.TID 0000.0001)                   F
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) selectCoriMap = /* Coriolis Map options (0,1,2,3)*/
-(PID.TID 0000.0001)                       2
-(PID.TID 0000.0001)     0= f-Plane ; 1= Beta-Plane ; 2= Spherical ; 3= read from file
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) select3dCoriScheme= /* 3-D Coriolis on/off flag (=0/1) */
-(PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) useCoriolis =  /* Coriolis on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1493,12 +1749,23 @@
 (PID.TID 0000.0001) useCDscheme =  /* CD scheme on/off flag */
 (PID.TID 0000.0001)                   T
 (PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) selectCoriMap = /* Coriolis Map options (0,1,2,3)*/
+(PID.TID 0000.0001)                       2
+(PID.TID 0000.0001)     0= f-Plane ; 1= Beta-Plane ; 2= Spherical ; 3= read from file
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) select3dCoriScheme= /* Scheme selector for 3-D Coriolis-Term */
+(PID.TID 0000.0001)                       0
+(PID.TID 0000.0001)    = 0 : Off (ignore 3-D Coriolis Terms in Omega.Cos(Lat) )
+(PID.TID 0000.0001)    = 1 : original discretization ; = 2 : using averaged Transport
+(PID.TID 0000.0001)    = 3 : same as 2 with hFac in gW_Cor
+(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) selectCoriScheme= /* Scheme selector for Coriolis-Term */
 (PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)    = 0 : original discretization (simple averaging, no hFac)
 (PID.TID 0000.0001)    = 1 : Wet-point averaging (Jamar & Ozer 1986)
 (PID.TID 0000.0001)    = 2 : energy conserving scheme (no hFac weight)
 (PID.TID 0000.0001)    = 3 : energy conserving scheme using Wet-point averaging
+(PID.TID 0000.0001)    = 4 : hFac weighted average (Angular Mom. conserving)
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) momForcing =  /* Momentum forcing on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1538,6 +1805,9 @@
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) tempForcing  =  /* Temperature forcing on/off flag */
 (PID.TID 0000.0001)                   T
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) selectPenetratingSW = /* short wave penetration selector */
+(PID.TID 0000.0001)                       1
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) doThetaClimRelax = /* apply SST relaxation on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1625,7 +1895,7 @@
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) printResidualFreq = /* Freq. for printing CG residual */
-(PID.TID 0000.0001)                       0
+(PID.TID 0000.0001)                      -1
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) //
 (PID.TID 0000.0001) // Time stepping paramters ( PARM03 in namelist )
@@ -2509,6 +2779,15 @@
 (PID.TID 0000.0001) globalArea = /* Integrated horizontal Area (m^2) */
 (PID.TID 0000.0001)                 3.303322488638320E+14
 (PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) rAc_3dMean = /* 3-D Averaged grid-cell Area (m^2) */
+(PID.TID 0000.0001)                 7.602653622583694E+10
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) n2dWetPts = /* Number of wet surface points (-) */
+(PID.TID 0000.0001)                 4.447000000000000E+03
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) n3dWetPts = /* Number of wet grid points (-) */
+(PID.TID 0000.0001)                 5.567300000000000E+04
+(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) the_run_name = /* Name of this simulation */
 (PID.TID 0000.0001)               'Tutorial Biogeo'
 (PID.TID 0000.0001)     ;
@@ -2628,13 +2907,7 @@
 (PID.TID 0000.0001) PTRACERS_dumpFreq = /* Frequency^-1 for snapshot output (s) */
 (PID.TID 0000.0001)                 2.160000000000000E+05
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) PTRACERS_taveFreq = /* Frequency^-1 for time-Aver. output (s) */
-(PID.TID 0000.0001)                 0.000000000000000E+00
-(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) PTRACERS_useRecords = /* all tracers in 1 file */
-(PID.TID 0000.0001)                   F
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) PTRACERS_timeave_mnc = /* use MNC for Tave output */
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) PTRACERS_snapshot_mnc = /* use MNC for snapshot output */
@@ -3072,6 +3345,41 @@
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001)  -----------------------------------
 (PID.TID 0000.0001) GCHEM_CHECK  --> Starts to check GCHEM set-up
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // pkg/gchem configuration
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) //
+(PID.TID 0000.0001) useCFC = /* use pkg/cfc */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useDIC =  /* use pkg/dic */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useBLING = /* use pkg/bling */
+(PID.TID 0000.0001)                   T
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useSPOIL = /* use pkg/spoil */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useDARWIN = /* use pkg/darwin */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) nsubtime = /* number of sub-timesteps withing bgc-module */
+(PID.TID 0000.0001)                       1
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_ForcingPeriod = /* gchem forcing period (s) */
+(PID.TID 0000.0001)                 2.592000000000000E+06
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_ForcingCycle = /* period of gchem forcing cycle (s) */
+(PID.TID 0000.0001)                 3.110400000000000E+07
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_secondsPerYear = /* second in a year for light computations */
+(PID.TID 0000.0001)                 3.110400000000000E+07
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of pkg/gchem config. summary
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) 
 (PID.TID 0000.0001) GCHEM_CHECK  <-- Ends Normally
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) CTRL_CHECK:  --> Starts to check CTRL set-up
@@ -3313,85 +3621,145 @@
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3452948195184E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8064642547178E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008883718479E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6949507050046E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2746654993222E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8064642527334E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008883718022E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6949507074467E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2746654758520E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3977381029597E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1285160603099E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062093207288E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1744694049296E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3465415545863E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062093207375E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1744694040990E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3465415423627E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7899923230136E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7170849379435E-03
-(PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7341080975134E-01
-(PID.TID 0000.0001) %MON trcstat_ptracer03_sd         =   6.3442736815904E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer03_del2       =   4.9487404016237E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7341080967382E-01
+(PID.TID 0000.0001) %MON trcstat_ptracer03_sd         =   6.3442736681316E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer03_del2       =   4.9487402380306E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer04_max        =   4.8773045869663E-02
 (PID.TID 0000.0001) %MON trcstat_ptracer04_min        =   2.3502027683985E-07
-(PID.TID 0000.0001) %MON trcstat_ptracer04_mean       =   3.1284162232990E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer04_sd         =   9.0967458217073E-03
-(PID.TID 0000.0001) %MON trcstat_ptracer04_del2       =   6.6228860101697E-06
+(PID.TID 0000.0001) %MON trcstat_ptracer04_mean       =   3.1284162224288E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer04_sd         =   9.0967458348453E-03
+(PID.TID 0000.0001) %MON trcstat_ptracer04_del2       =   6.6228860412048E-06
 (PID.TID 0000.0001) %MON trcstat_ptracer05_max        =   3.6434130473503E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer05_min        =   4.5894362582341E-07
-(PID.TID 0000.0001) %MON trcstat_ptracer05_mean       =   2.1903186537098E-03
-(PID.TID 0000.0001) %MON trcstat_ptracer05_sd         =   6.4713549935125E-04
-(PID.TID 0000.0001) %MON trcstat_ptracer05_del2       =   5.2293165057157E-07
+(PID.TID 0000.0001) %MON trcstat_ptracer05_mean       =   2.1903186541968E-03
+(PID.TID 0000.0001) %MON trcstat_ptracer05_sd         =   6.4713549718270E-04
+(PID.TID 0000.0001) %MON trcstat_ptracer05_del2       =   5.2293166165282E-07
 (PID.TID 0000.0001) %MON trcstat_ptracer06_max        =   4.3089423516555E-06
 (PID.TID 0000.0001) %MON trcstat_ptracer06_min        =   4.5689175951902E-08
-(PID.TID 0000.0001) %MON trcstat_ptracer06_mean       =   4.3239688603206E-07
-(PID.TID 0000.0001) %MON trcstat_ptracer06_sd         =   1.4360661817814E-07
-(PID.TID 0000.0001) %MON trcstat_ptracer06_del2       =   3.2622276535550E-10
+(PID.TID 0000.0001) %MON trcstat_ptracer06_mean       =   4.3239688583787E-07
+(PID.TID 0000.0001) %MON trcstat_ptracer06_sd         =   1.4360661795546E-07
+(PID.TID 0000.0001) %MON trcstat_ptracer06_del2       =   3.2622279500082E-10
 (PID.TID 0000.0001) %MON trcstat_ptracer07_max        =   4.8010445666216E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer07_min        =   9.9999379746210E-12
-(PID.TID 0000.0001) %MON trcstat_ptracer07_mean       =   9.5295614200038E-05
-(PID.TID 0000.0001) %MON trcstat_ptracer07_sd         =   4.2146129269158E-04
-(PID.TID 0000.0001) %MON trcstat_ptracer07_del2       =   5.3237281887747E-07
+(PID.TID 0000.0001) %MON trcstat_ptracer07_mean       =   9.5295603467115E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer07_sd         =   4.2146124970736E-04
+(PID.TID 0000.0001) %MON trcstat_ptracer07_del2       =   5.3237295488582E-07
 (PID.TID 0000.0001) %MON trcstat_ptracer08_max        =   3.0005090905173E-04
 (PID.TID 0000.0001) %MON trcstat_ptracer08_min        =   9.9998579863907E-12
-(PID.TID 0000.0001) %MON trcstat_ptracer08_mean       =   5.9557313072136E-06
-(PID.TID 0000.0001) %MON trcstat_ptracer08_sd         =   2.6340175906419E-05
-(PID.TID 0000.0001) %MON trcstat_ptracer08_del2       =   3.3272352457865E-08
+(PID.TID 0000.0001) %MON trcstat_ptracer08_mean       =   5.9557308199671E-06
+(PID.TID 0000.0001) %MON trcstat_ptracer08_sd         =   2.6340173911483E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer08_del2       =   3.3272362676882E-08
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // End MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) %CHECKPOINT         4 ckptA
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) buffer readvector         1       63       51        1       63
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995834308266821D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995834308266821D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782615893076D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783453768039D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995783453768039D+03
-(PID.TID 0000.0001)  global fc =  0.995783453768039D+03
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782615893076D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783453768039D+03
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_U  )  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_V  )  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_ptr)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_ssh)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_DIC)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_ALK)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_O2 )  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_NO3)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_PO4)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_FE )  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_PCO)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_CHL)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) NF_MESSAGE: PROFILES_MAKE_NCFILE: NF_INQ_VARID(prof_POC)  3  3 NetCDF: Variable not found
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834308266821E+02  1 14  1.00E+00
+(PID.TID 0000.0001) Writing profiles cost function info to costfunction_profiles.0000
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001) Writing ecco cost function info to costfunction_ecco.0000
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001) Writing generic ctrl cost function info to costfunction_ctrl.0000
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95835146141784E+02
+(PID.TID 0000.0001) Writing global cost function info to costfunction.0000
+(PID.TID 0000.0001) Reading cost function info from costfunction_profiles.0000
+(PID.TID 0000.0001) Reading cost function info from costfunction_ecco.0000
+(PID.TID 0000.0001) Reading cost function info from costfunction_ctrl.0000
+(PID.TID 0000.0001)  global fc =   9.95835146141784E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834308266821E+02  1 14  1.00E+00
+(PID.TID 0000.0001) Writing profiles cost function info to costfunction_profiles.0000
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001) Writing ecco cost function info to costfunction_ecco.0000
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001) Writing generic ctrl cost function info to costfunction_ctrl.0000
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
@@ -3404,7 +3772,7 @@
  cg2d: Sum(rhs),rhsMax =  -8.61533067109121E-14  2.39652939031455E+00
  cg2d: Sum(rhs),rhsMax =  -8.61533067109121E-14  2.39652939031455E+00
  cg2d: Sum(rhs),rhsMax =  -8.61533067109121E-14  2.39652939031455E+00
- cg2d: Sum(rhs),rhsMax =  -6.53773910008759E-17  1.46104192693624E-06
+ cg2d: Sum(rhs),rhsMax =  -7.07984018633034E-17  1.46085995515661E-06
  EXTERNAL_FIELDS_LOAD, it=         0 : Reading new data, i0,i1=   12    1 (prev=   12    0 )
  BLING_FIELDS_LOAD, it=         0 : Reading new data, i0,i1=   12    1 (prev=   12    0 )
 (PID.TID 0000.0001) SOLVE_FOR_PRESSURE: putPmEinXvector =    F
@@ -3414,7 +3782,7 @@
 (PID.TID 0000.0001) SOLVE_FOR_PRESSURE: putPmEinXvector =    F
  cg2d: Sum(rhs),rhsMax =   1.86517468137026E-14  1.12640530997835E+00
  cg2d: Sum(rhs),rhsMax =   1.86517468137026E-14  1.12640530997835E+00
- cg2d: Sum(rhs),rhsMax =   1.16815519930757E-13  1.47065098763721E-06
+ cg2d: Sum(rhs),rhsMax =   1.16829939819652E-13  1.47104680732726E-06
  EXTERNAL_FIELDS_LOAD, it=         0 : Reading new data, i0,i1=   12    1 (prev=   12    0 )
  BLING_FIELDS_LOAD, it=         0 : Reading new data, i0,i1=   12    1 (prev=   12    0 )
 (PID.TID 0000.0001) Start initial hydrostatic pressure computation
@@ -3446,29 +3814,73 @@
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995834308266821D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995834308266821D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782615893076D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783453768039D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995783453768039D+03
-(PID.TID 0000.0001)  global fc =  0.995783453768039D+03
-(PID.TID 0000.0001) grdchk reference fc: fcref       =  9.95783453768039E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834308266821E+02  1 14  1.00E+00
+(PID.TID 0000.0001) Writing profiles cost function info to costfunction_profiles.0000
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001) Writing ecco cost function info to costfunction_ecco.0000
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001) Writing generic ctrl cost function info to costfunction_ctrl.0000
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95835146141784E+02
+(PID.TID 0000.0001) Writing global cost function info to costfunction.0000
+(PID.TID 0000.0001) Reading cost function info from costfunction_profiles.0000
+(PID.TID 0000.0001) Reading cost function info from costfunction_ecco.0000
+(PID.TID 0000.0001) Reading cost function info from costfunction_ctrl.0000
+(PID.TID 0000.0001)  global fc =   9.95835146141784E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk reference fc: fcref       =  9.95835146141784E+02
 grad-res -------------------------------
  grad-res  proc    #    i    j    k   bi   bj iobc       fc ref            fc + eps           fc - eps
  grad-res  proc    #    i    j    k   bi   bj iobc      adj grad            fd grad          1 - fd/adj
@@ -3496,29 +3908,67 @@ grad-res -------------------------------
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995834308294635D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995834308294635D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782615920884D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.999999949475751D-10 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783453795948D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995783453795948D+03
-(PID.TID 0000.0001)  global fc =  0.995783453795948D+03
-(PID.TID 0000.0001) grdchk perturb(+)fc: fcpertplus  =  9.95783453795948E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834308294635E+02  1 14  1.00E+00
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001)  skip writing to costfunction_ecco.XXXX
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  9.99999949475751E-11 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95835146169699E+02
+(PID.TID 0000.0001)  global fc =   9.95835146169699E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk perturb(+)fc: fcpertplus  =  9.95835146169699E+02
 (PID.TID 0000.0001) Start initial hydrostatic pressure computation
 (PID.TID 0000.0001) Pressure is predetermined for buoyancyRelation OCEANIC
 (PID.TID 0000.0001) 
@@ -3536,35 +3986,73 @@ grad-res -------------------------------
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995834308239006D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995834308239006D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782615865268D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.999999949475751D-10 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783453740331D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995783453740331D+03
-(PID.TID 0000.0001)  global fc =  0.995783453740331D+03
-(PID.TID 0000.0001) grdchk perturb(-)fc: fcpertminus =  9.95783453740331E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834308239006E+02  1 14  1.00E+00
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001)  skip writing to costfunction_ecco.XXXX
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  9.99999949475751E-11 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95835146114070E+02
+(PID.TID 0000.0001)  global fc =   9.95835146114070E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk perturb(-)fc: fcpertminus =  9.95835146114070E+02
 grad-res -------------------------------
- grad-res     0    1   34   10    1    2    1    1   9.95783453768E+02  9.95783453796E+02  9.95783453740E+02
- grad-res     0    1    1  257    0    2    1    1   2.78083630838E-03  2.78083120975E-03  1.83348702809E-06
-(PID.TID 0000.0001)  ADM  ref_cost_function      =  9.95783453768039E+02
-(PID.TID 0000.0001)  ADM  adjoint_gradient       =  2.78083630837500E-03
-(PID.TID 0000.0001)  ADM  finite-diff_grad       =  2.78083120974770E-03
+ grad-res     0    1   34   10    1    2    1    1   9.95835146142E+02  9.95835146170E+02  9.95835146114E+02
+ grad-res     0    1    1  257    0    2    1    1   2.78144958429E-03  2.78145080301E-03 -4.38161060545E-07
+(PID.TID 0000.0001)  ADM  ref_cost_function      =  9.95835146141784E+02
+(PID.TID 0000.0001)  ADM  adjoint_gradient       =  2.78144958429039E-03
+(PID.TID 0000.0001)  ADM  finite-diff_grad       =  2.78145080301329E-03
 (PID.TID 0000.0001) ====== End of gradient-check number   1 (ierr=  0) =======
 (PID.TID 0000.0001) ====== Starts gradient-check number   2 (=ichknum) =======
  ph-test icomp, ncvarcomp, ichknum          258       55673           2
@@ -3588,29 +4076,67 @@ grad-res -------------------------------
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995834514715839D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995834514715839D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782822310452D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.999999949475751D-10 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783660185515D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995783660185515D+03
-(PID.TID 0000.0001)  global fc =  0.995783660185515D+03
-(PID.TID 0000.0001) grdchk perturb(+)fc: fcpertplus  =  9.95783660185515E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834514715839E+02  1 14  1.00E+00
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001)  skip writing to costfunction_ecco.XXXX
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  9.99999949475751E-11 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95835352590903E+02
+(PID.TID 0000.0001)  global fc =   9.95835352590903E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk perturb(+)fc: fcpertplus  =  9.95835352590903E+02
 (PID.TID 0000.0001) Start initial hydrostatic pressure computation
 (PID.TID 0000.0001) Pressure is predetermined for buoyancyRelation OCEANIC
 (PID.TID 0000.0001) 
@@ -3628,35 +4154,73 @@ grad-res -------------------------------
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995834101810451D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995834101810451D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782409468357D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.999999949475751D-10 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783247343420D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995783247343420D+03
-(PID.TID 0000.0001)  global fc =  0.995783247343420D+03
-(PID.TID 0000.0001) grdchk perturb(-)fc: fcpertminus =  9.95783247343420E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834101810451E+02  1 14  1.00E+00
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001)  skip writing to costfunction_ecco.XXXX
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  9.99999949475751E-11 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95834939685515E+02
+(PID.TID 0000.0001)  global fc =   9.95834939685515E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk perturb(-)fc: fcpertminus =  9.95834939685515E+02
 grad-res -------------------------------
- grad-res     0    2   35   10    1    2    1    1   9.95783453768E+02  9.95783660186E+02  9.95783247343E+02
- grad-res     0    2    2  258    0    2    1    1   2.06421051025E+01  2.06421047437E+01  1.73824428185E-08
-(PID.TID 0000.0001)  ADM  ref_cost_function      =  9.95783453768039E+02
-(PID.TID 0000.0001)  ADM  adjoint_gradient       =  2.06421051025391E+01
-(PID.TID 0000.0001)  ADM  finite-diff_grad       =  2.06421047437289E+01
+ grad-res     0    2   35   10    1    2    1    1   9.95835146142E+02  9.95835352591E+02  9.95834939686E+02
+ grad-res     0    2    2  258    0    2    1    1   2.06452693939E+01  2.06452693760E+01  8.67147464945E-10
+(PID.TID 0000.0001)  ADM  ref_cost_function      =  9.95835146141784E+02
+(PID.TID 0000.0001)  ADM  adjoint_gradient       =  2.06452693939209E+01
+(PID.TID 0000.0001)  ADM  finite-diff_grad       =  2.06452693760184E+01
 (PID.TID 0000.0001) ====== End of gradient-check number   2 (ierr=  0) =======
 (PID.TID 0000.0001) ====== Starts gradient-check number   3 (=ichknum) =======
  ph-test icomp, ncvarcomp, ichknum          259       55673           3
@@ -3680,29 +4244,67 @@ grad-res -------------------------------
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995835104853080D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995835104853080D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995783412354715D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.999999949475751D-10 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995784250229779D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995784250229779D+03
-(PID.TID 0000.0001)  global fc =  0.995784250229779D+03
-(PID.TID 0000.0001) grdchk perturb(+)fc: fcpertplus  =  9.95784250229779E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95835104853080E+02  1 14  1.00E+00
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001)  skip writing to costfunction_ecco.XXXX
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  9.99999949475751E-11 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95835942728144E+02
+(PID.TID 0000.0001)  global fc =   9.95835942728144E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk perturb(+)fc: fcpertplus  =  9.95835942728144E+02
 (PID.TID 0000.0001) Start initial hydrostatic pressure computation
 (PID.TID 0000.0001) Pressure is predetermined for buoyancyRelation OCEANIC
 (PID.TID 0000.0001) 
@@ -3720,35 +4322,73 @@ grad-res -------------------------------
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995833511653482D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995833511653482D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995781819404385D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.999999949475751D-10 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995782657279449D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995782657279449D+03
-(PID.TID 0000.0001)  global fc =  0.995782657279449D+03
-(PID.TID 0000.0001) grdchk perturb(-)fc: fcpertminus =  9.95782657279449E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95833511653482E+02  1 14  1.00E+00
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001)  skip writing to costfunction_ecco.XXXX
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  9.99999949475751E-11 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95834349528546E+02
+(PID.TID 0000.0001)  global fc =   9.95834349528546E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk perturb(-)fc: fcpertminus =  9.95834349528546E+02
 grad-res -------------------------------
- grad-res     0    3   36   10    1    2    1    1   9.95783453768E+02  9.95784250230E+02  9.95782657279E+02
- grad-res     0    3    3  259    0    2    1    1   7.96475143433E+01  7.96475164975E+01 -2.70473552444E-08
-(PID.TID 0000.0001)  ADM  ref_cost_function      =  9.95783453768039E+02
-(PID.TID 0000.0001)  ADM  adjoint_gradient       =  7.96475143432617E+01
-(PID.TID 0000.0001)  ADM  finite-diff_grad       =  7.96475164975163E+01
+ grad-res     0    3   36   10    1    2    1    1   9.95835146142E+02  9.95835942728E+02  9.95834349529E+02
+ grad-res     0    3    3  259    0    2    1    1   7.96599807739E+01  7.96599799060E+01  1.08959454792E-08
+(PID.TID 0000.0001)  ADM  ref_cost_function      =  9.95835146141784E+02
+(PID.TID 0000.0001)  ADM  adjoint_gradient       =  7.96599807739258E+01
+(PID.TID 0000.0001)  ADM  finite-diff_grad       =  7.96599799059550E+01
 (PID.TID 0000.0001) ====== End of gradient-check number   3 (ierr=  0) =======
 (PID.TID 0000.0001) ====== Starts gradient-check number   4 (=ichknum) =======
  ph-test icomp, ncvarcomp, ichknum          260       55673           4
@@ -3772,29 +4412,67 @@ grad-res -------------------------------
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995834308361515D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995834308361515D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782615987750D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.999999949475751D-10 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783453862814D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995783453862814D+03
-(PID.TID 0000.0001)  global fc =  0.995783453862814D+03
-(PID.TID 0000.0001) grdchk perturb(+)fc: fcpertplus  =  9.95783453862814E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834308361515E+02  1 14  1.00E+00
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001)  skip writing to costfunction_ecco.XXXX
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  9.99999949475751E-11 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95835146236579E+02
+(PID.TID 0000.0001)  global fc =   9.95835146236579E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk perturb(+)fc: fcpertplus  =  9.95835146236579E+02
 (PID.TID 0000.0001) Start initial hydrostatic pressure computation
 (PID.TID 0000.0001) Pressure is predetermined for buoyancyRelation OCEANIC
 (PID.TID 0000.0001) 
@@ -3812,35 +4490,73 @@ grad-res -------------------------------
  cg2d: Sum(rhs),rhsMax =  -1.18349774425042E-13  4.12647380987143E+00
 (PID.TID 0000.0001) Did not write pickup because writePickupAtEnd = FALSE
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) == cost_profiles: begin ==
-(PID.TID 0000.0001)  cost_profiles( 1, 1)=  0.15761D+05 0.24000D+02
-(PID.TID 0000.0001)  cost_profiles( 1, 2)=  0.17325D+06 0.19000D+02
-(PID.TID 0000.0001)  cost_profiles( 1,14)=  0.99578D+03 0.24000D+02
-(PID.TID 0000.0001) == cost_profiles: end   ==
+(PID.TID 0000.0001) == profiles_cost: begin ==
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        1
+(PID.TID 0000.0001) prof_T   0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        2
+(PID.TID 0000.0001) prof_S   0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        3
+(PID.TID 0000.0001) prof_U   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        4
+(PID.TID 0000.0001) prof_V   0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        5
+(PID.TID 0000.0001) prof_ptr 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        6
+(PID.TID 0000.0001) prof_ssh 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        7
+(PID.TID 0000.0001) prof_DIC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        8
+(PID.TID 0000.0001) prof_ALK 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1        9
+(PID.TID 0000.0001) prof_O2  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       10
+(PID.TID 0000.0001) prof_NO3 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       11
+(PID.TID 0000.0001) prof_PO4 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       12
+(PID.TID 0000.0001) prof_FE  0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       13
+(PID.TID 0000.0001) prof_PCO 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       14
+(PID.TID 0000.0001) prof_PH  0.995834308172125D+03 0.240000000000000D+02
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       15
+(PID.TID 0000.0001) prof_CHL 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001) bi,bj,prof_num,num_var         2        1        1       16
+(PID.TID 0000.0001) prof_POC 0.000000000000000D+00 0.000000000000000D+00
+(PID.TID 0000.0001)  profiles_cost( 1, 1) =  0.157611479210415D+05 0.240000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1, 2) =  0.173248996930195D+06 0.190000000000000D+02
+(PID.TID 0000.0001)  profiles_cost( 1,14) =  0.995834308172125D+03 0.240000000000000D+02
+(PID.TID 0000.0001) == profiles_cost: end   ==
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001)  --> f_profiles = 0.157611479210415D+05 1 1
-(PID.TID 0000.0001)  --> f_profiles = 0.173248996930195D+06 1 2
-(PID.TID 0000.0001)  --> f_profiles = 0.995782615798402D+03 114
-(PID.TID 0000.0001)  --> f_gencost = 0.837874963434406D-02 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 1
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 2
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 3
-(PID.TID 0000.0001)  --> f_genarr3d = 0.999999949475751D-10 4
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 5
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 6
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 7
-(PID.TID 0000.0001)  --> f_genarr3d = 0.000000000000000D+00 8
-(PID.TID 0000.0001)  --> fc               = 0.995783453673465D+03
-(PID.TID 0000.0001)   early fc =  0.000000000000000D+00
-(PID.TID 0000.0001)   local fc =  0.995783453673465D+03
-(PID.TID 0000.0001)  global fc =  0.995783453673465D+03
-(PID.TID 0000.0001) grdchk perturb(-)fc: fcpertminus =  9.95783453673465E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // Start of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001)  --> f_profiles =  1.57611479210415E+04  1  1  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  1.73248996930195E+05  1  2  0.00E+00
+(PID.TID 0000.0001)  --> f_profiles =  9.95834308172125E+02  1 14  1.00E+00
+(PID.TID 0000.0001)  --> f_gencost  =  8.37874963434406E-03  1  1.00E-01 (sst-MW)
+(PID.TID 0000.0001)  skip writing to costfunction_ecco.XXXX
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 1  1.00E+00 (xx_theta)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 2  1.00E+00 (xx_salt)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 3  1.00E+00 (xx_ptr1)
+(PID.TID 0000.0001)  --> f_genarr3d =  9.99999949475751E-11 4  1.00E+00 (xx_ptr2)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 5  1.00E+00 (xx_ptr3)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 6  1.00E+00 (xx_ptr4)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 7  1.00E+00 (xx_ptr5)
+(PID.TID 0000.0001)  --> f_genarr3d =  0.00000000000000E+00 8  1.00E+00 (xx_ptr6)
+(PID.TID 0000.0001)   early fc =   0.00000000000000E+00
+(PID.TID 0000.0001)   local fc =   9.95835146047189E+02
+(PID.TID 0000.0001)  global fc =   9.95835146047189E+02
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of S/R COST_FINAL
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) grdchk perturb(-)fc: fcpertminus =  9.95835146047189E+02
 grad-res -------------------------------
- grad-res     0    4   37   10    1    2    1    1   9.95783453768E+02  9.95783453863E+02  9.95783453673E+02
- grad-res     0    4    4  260    0    2    1    1   9.46742855012E-03  9.46741920416E-03  9.87170645783E-07
-(PID.TID 0000.0001)  ADM  ref_cost_function      =  9.95783453768039E+02
-(PID.TID 0000.0001)  ADM  adjoint_gradient       =  9.46742855012417E-03
-(PID.TID 0000.0001)  ADM  finite-diff_grad       =  9.46741920415661E-03
+ grad-res     0    4   37   10    1    2    1    1   9.95835146142E+02  9.95835146237E+02  9.95835146047E+02
+ grad-res     0    4    4  260    0    2    1    1   9.46949608624E-03  9.46949967329E-03 -3.78800209866E-07
+(PID.TID 0000.0001)  ADM  ref_cost_function      =  9.95835146141784E+02
+(PID.TID 0000.0001)  ADM  adjoint_gradient       =  9.46949608623981E-03
+(PID.TID 0000.0001)  ADM  finite-diff_grad       =  9.46949967328692E-03
 (PID.TID 0000.0001) ====== End of gradient-check number   4 (ierr=  0) =======
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) // =======================================================
@@ -3854,229 +4570,233 @@ grad-res -------------------------------
 (PID.TID 0000.0001) grdchk output h.g:  Id     FC1-FC2/(2*EPS)      ADJ GRAD(FC)         1-FDGRD/ADGRD
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) grdchk output (p):   1    34    10     1    2    1   0.000000000E+00 -1.000000000E-05
-(PID.TID 0000.0001) grdchk output (c):   1  9.9578345376804E+02  9.9578345379595E+02  9.9578345374033E+02
-(PID.TID 0000.0001) grdchk output (g):   1     2.7808312097477E-03  2.7808363083750E-03  1.8334870280912E-06
+(PID.TID 0000.0001) grdchk output (c):   1  9.9583514614178E+02  9.9583514616970E+02  9.9583514611407E+02
+(PID.TID 0000.0001) grdchk output (g):   1     2.7814508030133E-03  2.7814495842904E-03 -4.3816106054528E-07
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) grdchk output (p):   2    35    10     1    2    1   0.000000000E+00 -1.000000000E-05
-(PID.TID 0000.0001) grdchk output (c):   2  9.9578345376804E+02  9.9578366018552E+02  9.9578324734342E+02
-(PID.TID 0000.0001) grdchk output (g):   2     2.0642104743729E+01  2.0642105102539E+01  1.7382442818459E-08
+(PID.TID 0000.0001) grdchk output (c):   2  9.9583514614178E+02  9.9583535259090E+02  9.9583493968551E+02
+(PID.TID 0000.0001) grdchk output (g):   2     2.0645269376018E+01  2.0645269393921E+01  8.6714746494465E-10
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) grdchk output (p):   3    36    10     1    2    1   0.000000000E+00 -1.000000000E-05
-(PID.TID 0000.0001) grdchk output (c):   3  9.9578345376804E+02  9.9578425022978E+02  9.9578265727945E+02
-(PID.TID 0000.0001) grdchk output (g):   3     7.9647516497516E+01  7.9647514343262E+01 -2.7047355244392E-08
+(PID.TID 0000.0001) grdchk output (c):   3  9.9583514614178E+02  9.9583594272814E+02  9.9583434952855E+02
+(PID.TID 0000.0001) grdchk output (g):   3     7.9659979905955E+01  7.9659980773926E+01  1.0895945479206E-08
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) grdchk output (p):   4    37    10     1    2    1   0.000000000E+00 -1.000000000E-05
-(PID.TID 0000.0001) grdchk output (c):   4  9.9578345376804E+02  9.9578345386281E+02  9.9578345367347E+02
-(PID.TID 0000.0001) grdchk output (g):   4     9.4674192041566E-03  9.4674285501242E-03  9.8717064578313E-07
+(PID.TID 0000.0001) grdchk output (c):   4  9.9583514614178E+02  9.9583514623658E+02  9.9583514604719E+02
+(PID.TID 0000.0001) grdchk output (g):   4     9.4694996732869E-03  9.4694960862398E-03 -3.7880020986591E-07
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) grdchk  summary  :  RMS of    4 ratios =  1.0412989814192E-06
+(PID.TID 0000.0001) grdchk  summary  :  RMS of    4 ratios =  2.8965245879555E-07
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Gradient check results  >>> END <<<
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) 
+(PID.TID 0000.0001) S/R PROFILES_NC_CLOSE: Closing sample_prof        1    65536        0        0        0
+(PID.TID 0000.0001) S/R PROFILES_NC_CLOSE: Closing sample_prof        1   131072   196608   262144        0
+(PID.TID 0000.0001) S/R PROFILES_NC_CLOSE: Closing sample_prof        1   327680        0        0        0
+(PID.TID 0000.0001) S/R PROFILES_NC_CLOSE: Closing sample_prof        1   393216        0        0        0
 (PID.TID 0000.0001)   Seconds in section "ALL                    [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:   111.79730027262121
-(PID.TID 0000.0001)         System time:   2.4586000053677708
-(PID.TID 0000.0001)     Wall clock time:   114.74376082420349
+(PID.TID 0000.0001)           User time:   73.612464141566306
+(PID.TID 0000.0001)         System time:  0.43450401443988085
+(PID.TID 0000.0001)     Wall clock time:   74.460693120956421
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "INITIALISE_FIXED       [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:  0.25705000804737210
-(PID.TID 0000.0001)         System time:   5.2597998641431332E-002
-(PID.TID 0000.0001)     Wall clock time:  0.31176400184631348
+(PID.TID 0000.0001)           User time:  0.15453099389560521
+(PID.TID 0000.0001)         System time:   4.4605998788028955E-002
+(PID.TID 0000.0001)     Wall clock time:  0.21197795867919922
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "FORWARD_STEP        [MAIN_DO_LOOP]":
-(PID.TID 0000.0001)           User time:   61.514707207679749
-(PID.TID 0000.0001)         System time:   4.4091403484344482E-002
-(PID.TID 0000.0001)     Wall clock time:   61.737849235534668
+(PID.TID 0000.0001)           User time:   36.643918514251709
+(PID.TID 0000.0001)         System time:   3.8189992308616638E-002
+(PID.TID 0000.0001)     Wall clock time:   36.863568782806396
 (PID.TID 0000.0001)          No. starts:          40
 (PID.TID 0000.0001)           No. stops:          40
 (PID.TID 0000.0001)   Seconds in section "DO_STATEVARS_DIAGS  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   1.9700050354003906E-002
-(PID.TID 0000.0001)         System time:   1.3023614883422852E-005
-(PID.TID 0000.0001)     Wall clock time:   1.9953966140747070E-002
+(PID.TID 0000.0001)           User time:   1.0513842105865479E-002
+(PID.TID 0000.0001)         System time:   1.1199712753295898E-004
+(PID.TID 0000.0001)     Wall clock time:   1.0709285736083984E-002
 (PID.TID 0000.0001)          No. starts:           8
 (PID.TID 0000.0001)           No. stops:           8
 (PID.TID 0000.0001)   Seconds in section "LOAD_FIELDS_DRIVER  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   9.8913669586181641E-002
-(PID.TID 0000.0001)         System time:   5.1338076591491699E-003
-(PID.TID 0000.0001)     Wall clock time:  0.10457921028137207
+(PID.TID 0000.0001)           User time:   6.3502073287963867E-002
+(PID.TID 0000.0001)         System time:   6.0050189495086670E-003
+(PID.TID 0000.0001)     Wall clock time:   6.9748401641845703E-002
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "EXTERNAL_FLDS_LOAD [LOAD_FLDS_DRIVER]":
-(PID.TID 0000.0001)           User time:   6.6902756690979004E-002
-(PID.TID 0000.0001)         System time:   3.0351728200912476E-003
-(PID.TID 0000.0001)     Wall clock time:   7.0352792739868164E-002
+(PID.TID 0000.0001)           User time:   4.1436195373535156E-002
+(PID.TID 0000.0001)         System time:   4.0070116519927979E-003
+(PID.TID 0000.0001)     Wall clock time:   4.5657157897949219E-002
 (PID.TID 0000.0001)          No. starts:          48
 (PID.TID 0000.0001)           No. stops:          48
 (PID.TID 0000.0001)   Seconds in section "CTRL_MAP_FORCING  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.12321531772613525
-(PID.TID 0000.0001)         System time:   2.0049214363098145E-003
-(PID.TID 0000.0001)     Wall clock time:  0.12577390670776367
+(PID.TID 0000.0001)           User time:   5.4812371730804443E-002
+(PID.TID 0000.0001)         System time:   3.0994415283203125E-005
+(PID.TID 0000.0001)     Wall clock time:   5.5124998092651367E-002
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "DO_ATMOSPHERIC_PHYS [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.1005868911743164E-002
-(PID.TID 0000.0001)         System time:   3.6835670471191406E-005
-(PID.TID 0000.0001)     Wall clock time:   2.1117925643920898E-002
+(PID.TID 0000.0001)           User time:   1.2559890747070312E-002
+(PID.TID 0000.0001)         System time:   3.9935111999511719E-006
+(PID.TID 0000.0001)     Wall clock time:   1.2629747390747070E-002
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "DO_OCEANIC_PHYS     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.8582700490951538
-(PID.TID 0000.0001)         System time:   9.7179412841796875E-004
-(PID.TID 0000.0001)     Wall clock time:   2.8682219982147217
+(PID.TID 0000.0001)           User time:   1.7106702327728271
+(PID.TID 0000.0001)         System time:   4.9769878387451172E-006
+(PID.TID 0000.0001)     Wall clock time:   1.7188398838043213
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "THERMODYNAMICS      [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   33.932035207748413
-(PID.TID 0000.0001)         System time:   9.9325180053710938E-004
-(PID.TID 0000.0001)     Wall clock time:   34.028679370880127
+(PID.TID 0000.0001)           User time:   21.463190972805023
+(PID.TID 0000.0001)         System time:   1.0619983077049255E-002
+(PID.TID 0000.0001)     Wall clock time:   21.570170640945435
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "DYNAMICS            [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   7.4584697484970093
-(PID.TID 0000.0001)         System time:   9.6692144870758057E-004
-(PID.TID 0000.0001)     Wall clock time:   7.4822311401367188
+(PID.TID 0000.0001)           User time:   4.8488121032714844
+(PID.TID 0000.0001)         System time:   4.9240291118621826E-003
+(PID.TID 0000.0001)     Wall clock time:   4.8796303272247314
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "SOLVE_FOR_PRESSURE  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.93804693222045898
-(PID.TID 0000.0001)         System time:   6.0200691223144531E-005
-(PID.TID 0000.0001)     Wall clock time:  0.94195985794067383
+(PID.TID 0000.0001)           User time:  0.59656405448913574
+(PID.TID 0000.0001)         System time:   9.0003013610839844E-006
+(PID.TID 0000.0001)     Wall clock time:  0.59915876388549805
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "MOM_CORRECTION_STEP [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.20090723037719727
-(PID.TID 0000.0001)         System time:   4.7683715820312500E-005
-(PID.TID 0000.0001)     Wall clock time:  0.20163726806640625
+(PID.TID 0000.0001)           User time:  0.12574076652526855
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:  0.12638831138610840
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "INTEGR_CONTINUITY   [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.20645785331726074
-(PID.TID 0000.0001)         System time:   2.6971101760864258E-005
-(PID.TID 0000.0001)     Wall clock time:  0.20724010467529297
+(PID.TID 0000.0001)           User time:  0.12973082065582275
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:  0.13063788414001465
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "TRC_CORRECTION_STEP [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.9754638671875000E-004
-(PID.TID 0000.0001)         System time:   9.5367431640625000E-007
-(PID.TID 0000.0001)     Wall clock time:   2.5534629821777344E-004
+(PID.TID 0000.0001)           User time:   1.7118453979492188E-004
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   1.5330314636230469E-004
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "GCHEM_FORCING_SEP  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   7.9487919807434082
-(PID.TID 0000.0001)         System time:   6.9199353456497192E-003
-(PID.TID 0000.0001)     Wall clock time:   7.9832103252410889
+(PID.TID 0000.0001)           User time:   4.1059664487838745
+(PID.TID 0000.0001)         System time:   8.6869895458221436E-003
+(PID.TID 0000.0001)     Wall clock time:   4.1405189037322998
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "BLOCKING_EXCHANGES  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.84234762191772461
-(PID.TID 0000.0001)         System time:   9.8401308059692383E-004
-(PID.TID 0000.0001)     Wall clock time:  0.84654378890991211
+(PID.TID 0000.0001)           User time:  0.42490100860595703
+(PID.TID 0000.0001)         System time:   1.8639862537384033E-003
+(PID.TID 0000.0001)     Wall clock time:  0.43001866340637207
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "MONITOR             [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   3.4034252166748047E-002
-(PID.TID 0000.0001)         System time:   9.9837779998779297E-007
-(PID.TID 0000.0001)     Wall clock time:   3.4096717834472656E-002
+(PID.TID 0000.0001)           User time:   2.0414352416992188E-002
+(PID.TID 0000.0001)         System time:   9.4701349735260010E-004
+(PID.TID 0000.0001)     Wall clock time:   2.1719217300415039E-002
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "COST_TILE           [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.3651123046875000E-004
-(PID.TID 0000.0001)         System time:   9.9837779998779297E-007
-(PID.TID 0000.0001)     Wall clock time:   2.5486946105957031E-004
+(PID.TID 0000.0001)           User time:   1.6272068023681641E-004
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   1.4901161193847656E-004
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "DO_THE_MODEL_IO     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   6.9712638854980469E-002
-(PID.TID 0000.0001)         System time:   7.0031434297561646E-003
-(PID.TID 0000.0001)     Wall clock time:   7.7041864395141602E-002
+(PID.TID 0000.0001)           User time:   5.1850199699401855E-002
+(PID.TID 0000.0001)         System time:   1.0379999876022339E-003
+(PID.TID 0000.0001)     Wall clock time:   5.3796529769897461E-002
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "PTRACERS_RESET      [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   2.6416778564453125E-004
-(PID.TID 0000.0001)         System time:   6.9886445999145508E-006
-(PID.TID 0000.0001)     Wall clock time:   2.5892257690429688E-004
+(PID.TID 0000.0001)           User time:   1.7488002777099609E-004
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   1.9216537475585938E-004
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
 (PID.TID 0000.0001)   Seconds in section "DO_WRITE_PICKUP     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   8.1750869750976562E-002
-(PID.TID 0000.0001)         System time:   1.9892871379852295E-002
-(PID.TID 0000.0001)     Wall clock time:  0.10223841667175293
+(PID.TID 0000.0001)           User time:   6.6387295722961426E-002
+(PID.TID 0000.0001)         System time:   4.9979984760284424E-003
+(PID.TID 0000.0001)     Wall clock time:   7.2540998458862305E-002
 (PID.TID 0000.0001)          No. starts:          44
 (PID.TID 0000.0001)           No. stops:          44
-(PID.TID 0000.0001)   Seconds in section "COST_GENCOST_ALL    [ECCO SPIN-DOWN]":
-(PID.TID 0000.0001)           User time:  0.11041355133056641
-(PID.TID 0000.0001)         System time:   3.1147003173828125E-003
-(PID.TID 0000.0001)     Wall clock time:  0.11428189277648926
+(PID.TID 0000.0001)   Seconds in section "COST_GENCOST_ALL  [COST_DRIVER]":
+(PID.TID 0000.0001)           User time:   6.2879562377929688E-002
+(PID.TID 0000.0001)         System time:   7.9649984836578369E-003
+(PID.TID 0000.0001)     Wall clock time:   7.1104288101196289E-002
 (PID.TID 0000.0001)          No. starts:          10
 (PID.TID 0000.0001)           No. stops:          10
-(PID.TID 0000.0001)   Seconds in section "CTRL_COST_DRIVER [ECCO SPIN-DOWN]":
-(PID.TID 0000.0001)           User time:  0.36285781860351562
-(PID.TID 0000.0001)         System time:   1.0913223028182983E-002
-(PID.TID 0000.0001)     Wall clock time:  0.37533545494079590
+(PID.TID 0000.0001)   Seconds in section "CTRL_COST_DRIVER  [COST_DRIVER]":
+(PID.TID 0000.0001)           User time:  0.27596616744995117
+(PID.TID 0000.0001)         System time:   4.9709677696228027E-003
+(PID.TID 0000.0001)     Wall clock time:  0.28173089027404785
 (PID.TID 0000.0001)          No. starts:          10
 (PID.TID 0000.0001)           No. stops:          10
 (PID.TID 0000.0001)   Seconds in section "GRDCHK_MAIN         [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:   62.032718658447266
-(PID.TID 0000.0001)         System time:   6.7739009857177734E-002
-(PID.TID 0000.0001)     Wall clock time:   62.284978866577148
+(PID.TID 0000.0001)           User time:   43.272735595703125
+(PID.TID 0000.0001)         System time:   7.1687996387481689E-002
+(PID.TID 0000.0001)     Wall clock time:   43.582607984542847
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "INITIALISE_VARIA    [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:   5.6034164428710938
-(PID.TID 0000.0001)         System time:   3.9678096771240234E-002
-(PID.TID 0000.0001)     Wall clock time:   5.6622889041900635
+(PID.TID 0000.0001)           User time:   3.2872848510742188
+(PID.TID 0000.0001)         System time:   2.8916954994201660E-002
+(PID.TID 0000.0001)     Wall clock time:   3.3436439037322998
 (PID.TID 0000.0001)          No. starts:           9
 (PID.TID 0000.0001)           No. stops:           9
 (PID.TID 0000.0001)   Seconds in section "MAIN LOOP           [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:   56.320678710937500
-(PID.TID 0000.0001)         System time:   2.2356033325195312E-002
-(PID.TID 0000.0001)     Wall clock time:   56.507853031158447
+(PID.TID 0000.0001)           User time:   39.899290084838867
+(PID.TID 0000.0001)         System time:   3.8934022188186646E-002
+(PID.TID 0000.0001)     Wall clock time:   40.148626089096069
 (PID.TID 0000.0001)          No. starts:           9
 (PID.TID 0000.0001)           No. stops:           9
 (PID.TID 0000.0001)   Seconds in section "COST_AVERAGESFIELDS [MAIN_DO_LOOP]":
-(PID.TID 0000.0001)           User time:  0.59126663208007812
-(PID.TID 0000.0001)         System time:   1.0631084442138672E-003
-(PID.TID 0000.0001)     Wall clock time:  0.59367036819458008
+(PID.TID 0000.0001)           User time:  0.52636909484863281
+(PID.TID 0000.0001)         System time:   1.8000602722167969E-005
+(PID.TID 0000.0001)     Wall clock time:  0.52854847908020020
 (PID.TID 0000.0001)          No. starts:          36
 (PID.TID 0000.0001)           No. stops:          36
 (PID.TID 0000.0001)   Seconds in section "PROFILES_INLOOP    [MAIN_DO_LOOP]":
-(PID.TID 0000.0001)           User time:   3.8833618164062500E-003
-(PID.TID 0000.0001)         System time:   2.3126602172851562E-005
-(PID.TID 0000.0001)     Wall clock time:   3.9103031158447266E-003
+(PID.TID 0000.0001)           User time:   2.6416778564453125E-003
+(PID.TID 0000.0001)         System time:   3.0100345611572266E-006
+(PID.TID 0000.0001)     Wall clock time:   2.6400089263916016E-003
 (PID.TID 0000.0001)          No. starts:          36
 (PID.TID 0000.0001)           No. stops:          36
 (PID.TID 0000.0001)   Seconds in section "MAIN_DO_LOOP        [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:   55.142696380615234
-(PID.TID 0000.0001)         System time:   7.1024894714355469E-003
-(PID.TID 0000.0001)     Wall clock time:   55.310720682144165
+(PID.TID 0000.0001)           User time:   32.990348815917969
+(PID.TID 0000.0001)         System time:   2.4048000574111938E-002
+(PID.TID 0000.0001)     Wall clock time:   33.172640800476074
 (PID.TID 0000.0001)          No. starts:          36
 (PID.TID 0000.0001)           No. stops:          36
 (PID.TID 0000.0001)   Seconds in section "COST_AVERAGESFIELDS [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:  0.15088653564453125
-(PID.TID 0000.0001)         System time:   9.8800659179687500E-004
-(PID.TID 0000.0001)     Wall clock time:  0.15225791931152344
+(PID.TID 0000.0001)           User time:  0.13383483886718750
+(PID.TID 0000.0001)         System time:   2.9059648513793945E-003
+(PID.TID 0000.0001)     Wall clock time:  0.13758158683776855
 (PID.TID 0000.0001)          No. starts:           9
 (PID.TID 0000.0001)           No. stops:           9
 (PID.TID 0000.0001)   Seconds in section "PROFILES_INLOOP    [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:   9.2315673828125000E-004
-(PID.TID 0000.0001)         System time:   2.8610229492187500E-006
-(PID.TID 0000.0001)     Wall clock time:   9.4532966613769531E-004
+(PID.TID 0000.0001)           User time:   5.6457519531250000E-004
+(PID.TID 0000.0001)         System time:   2.0265579223632812E-006
+(PID.TID 0000.0001)     Wall clock time:   5.5718421936035156E-004
 (PID.TID 0000.0001)          No. starts:           9
 (PID.TID 0000.0001)           No. stops:           9
-(PID.TID 0000.0001)   Seconds in section "ECCO_COST_DRIVER   [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:  0.42159271240234375
-(PID.TID 0000.0001)         System time:   1.2035846710205078E-002
-(PID.TID 0000.0001)     Wall clock time:  0.43570137023925781
+(PID.TID 0000.0001)   Seconds in section "COST_DRIVER        [THE_MAIN_LOOP]":
+(PID.TID 0000.0001)           User time:  0.30630874633789062
+(PID.TID 0000.0001)         System time:   6.9609880447387695E-003
+(PID.TID 0000.0001)     Wall clock time:  0.31419134140014648
 (PID.TID 0000.0001)          No. starts:           9
 (PID.TID 0000.0001)           No. stops:           9
-(PID.TID 0000.0001)   Seconds in section "COST_FINAL         [ADJOINT SPIN-DOWN]":
-(PID.TID 0000.0001)           User time:   1.7890930175781250E-003
-(PID.TID 0000.0001)         System time:   2.8324127197265625E-004
-(PID.TID 0000.0001)     Wall clock time:   2.0866394042968750E-003
+(PID.TID 0000.0001)   Seconds in section "COST_FINAL         [THE_MAIN_LOOP]":
+(PID.TID 0000.0001)           User time:   1.1177062988281250E-003
+(PID.TID 0000.0001)         System time:   1.4403462409973145E-004
+(PID.TID 0000.0001)     Wall clock time:   1.2648105621337891E-003
 (PID.TID 0000.0001)          No. starts:           9
 (PID.TID 0000.0001)           No. stops:           9
 (PID.TID 0000.0001) // ======================================================
@@ -4127,9 +4847,9 @@ grad-res -------------------------------
 (PID.TID 0000.0001) //          Total. Y spins =              0
 (PID.TID 0000.0001) //            Avg. Y spins =       0.00E+00
 (PID.TID 0000.0001) // o Thread number: 000001
-(PID.TID 0000.0001) //            No. barriers =          61008
+(PID.TID 0000.0001) //            No. barriers =      704059114
 (PID.TID 0000.0001) //      Max. barrier spins =              1
 (PID.TID 0000.0001) //      Min. barrier spins =              1
-(PID.TID 0000.0001) //     Total barrier spins =          61008
+(PID.TID 0000.0001) //     Total barrier spins =      704059114
 (PID.TID 0000.0001) //      Avg. barrier spins =       1.00E+00
 PROGRAM MAIN: Execution ended Normally

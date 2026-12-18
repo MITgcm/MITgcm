@@ -5,10 +5,10 @@
 (PID.TID 0000.0001) // ======================================================
 (PID.TID 0000.0001) // execution environment starting up...
 (PID.TID 0000.0001) 
-(PID.TID 0000.0001) // MITgcmUV version:  checkpoint69b
-(PID.TID 0000.0001) // Build user:        jm_c
-(PID.TID 0000.0001) // Build host:        villon
-(PID.TID 0000.0001) // Build date:        Wed Nov  6 18:40:23 EST 2024
+(PID.TID 0000.0001) // MITgcmUV version:  checkpoint69r
+(PID.TID 0000.0001) // Build user:        jahn
+(PID.TID 0000.0001) // Build host:        node1628
+(PID.TID 0000.0001) // Build date:        Thu Dec  3 13:16:08 EST 2026
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Execution Environment parameter file "eedata"
@@ -29,10 +29,10 @@
 (PID.TID 0000.0001) // Computational Grid Specification ( see files "SIZE.h" )
 (PID.TID 0000.0001) //                                  ( and "eedata"       )
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001)      nPx =    1 ; /* No. processes in X */
-(PID.TID 0000.0001)      nPy =    1 ; /* No. processes in Y */
-(PID.TID 0000.0001)      nSx =    2 ; /* No. tiles in X per process */
-(PID.TID 0000.0001)      nSy =    2 ; /* No. tiles in Y per process */
+(PID.TID 0000.0001)      nPx =    2 ; /* No. processes in X */
+(PID.TID 0000.0001)      nPy =    2 ; /* No. processes in Y */
+(PID.TID 0000.0001)      nSx =    1 ; /* No. tiles in X per process */
+(PID.TID 0000.0001)      nSy =    1 ; /* No. tiles in Y per process */
 (PID.TID 0000.0001)      sNx =   64 ; /* Tile size in X */
 (PID.TID 0000.0001)      sNy =   32 ; /* Tile size in Y */
 (PID.TID 0000.0001)      OLx =    4 ; /* Tile overlap distance in X */
@@ -42,10 +42,10 @@
 (PID.TID 0000.0001)       Nr =   15 ; /* No. levels in the vertical   */
 (PID.TID 0000.0001)       Nx =  128 ; /* Total domain size in X ( = nPx*nSx*sNx ) */
 (PID.TID 0000.0001)       Ny =   64 ; /* Total domain size in Y ( = nPy*nSy*sNy ) */
-(PID.TID 0000.0001)   nTiles =    4 ; /* Total no. tiles per process ( = nSx*nSy ) */
-(PID.TID 0000.0001)   nProcs =    1 ; /* Total no. processes ( = nPx*nPy ) */
+(PID.TID 0000.0001)   nTiles =    1 ; /* Total no. tiles per process ( = nSx*nSy ) */
+(PID.TID 0000.0001)   nProcs =    4 ; /* Total no. processes ( = nPx*nPy ) */
 (PID.TID 0000.0001) nThreads =    1 ; /* Total no. threads per process ( = nTx*nTy ) */
-(PID.TID 0000.0001) usingMPI =    F ; /* Flag used to control whether MPI is in use */
+(PID.TID 0000.0001) usingMPI =    T ; /* Flag used to control whether MPI is in use */
 (PID.TID 0000.0001)                   /*  note: To execute a program with MPI calls */
 (PID.TID 0000.0001)                   /*  it must be launched appropriately e.g     */
 (PID.TID 0000.0001)                   /*  "mpirun -np 64 ......"                    */
@@ -57,50 +57,31 @@
 (PID.TID 0000.0001) printMapIncludesZeros=    F ; /* print zeros in Std.Output maps */
 (PID.TID 0000.0001) maxLengthPrt1D=   65 /* maxLength of 1D array printed to StdOut */
 (PID.TID 0000.0001) 
+(PID.TID 0000.0001) ======= Starting MPI parallel Run =========
+(PID.TID 0000.0001)  My Processor Name (len:  8 ) = node1628
+(PID.TID 0000.0001)  Located at (  0,  0) on processor grid (0:  1,0:  1)
+(PID.TID 0000.0001)  Origin at  (     1,     1) on global grid (1:   128,1:    64)
+(PID.TID 0000.0001)  North neighbor = processor 0001
+(PID.TID 0000.0001)  South neighbor = processor 0001
+(PID.TID 0000.0001)   East neighbor = processor 0002
+(PID.TID 0000.0001)   West neighbor = processor 0002
 (PID.TID 0000.0001) // ======================================================
 (PID.TID 0000.0001) // Mapping of tiles to threads
 (PID.TID 0000.0001) // ======================================================
-(PID.TID 0000.0001) // -o- Thread   1, tiles (   1:   2,   1:   2)
+(PID.TID 0000.0001) // -o- Thread   1, tiles (   1:   1,   1:   1)
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) // ======================================================
 (PID.TID 0000.0001) // Tile <-> Tile connectvity table
 (PID.TID 0000.0001) // ======================================================
 (PID.TID 0000.0001) // Tile number: 000001 (process no. = 000000)
-(PID.TID 0000.0001) //        WEST: Tile = 000002, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000002, bj = 000001
-(PID.TID 0000.0001) //        EAST: Tile = 000002, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000002, bj = 000001
-(PID.TID 0000.0001) //       SOUTH: Tile = 000003, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000001, bj = 000002
-(PID.TID 0000.0001) //       NORTH: Tile = 000003, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000001, bj = 000002
-(PID.TID 0000.0001) // Tile number: 000002 (process no. = 000000)
-(PID.TID 0000.0001) //        WEST: Tile = 000001, Process = 000000, Comm = put
+(PID.TID 0000.0001) //        WEST: Tile = 000002, Process = 000002, Comm = messages
 (PID.TID 0000.0001) //                bi = 000001, bj = 000001
-(PID.TID 0000.0001) //        EAST: Tile = 000001, Process = 000000, Comm = put
+(PID.TID 0000.0001) //        EAST: Tile = 000002, Process = 000002, Comm = messages
 (PID.TID 0000.0001) //                bi = 000001, bj = 000001
-(PID.TID 0000.0001) //       SOUTH: Tile = 000004, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000002, bj = 000002
-(PID.TID 0000.0001) //       NORTH: Tile = 000004, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000002, bj = 000002
-(PID.TID 0000.0001) // Tile number: 000003 (process no. = 000000)
-(PID.TID 0000.0001) //        WEST: Tile = 000004, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000002, bj = 000002
-(PID.TID 0000.0001) //        EAST: Tile = 000004, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000002, bj = 000002
-(PID.TID 0000.0001) //       SOUTH: Tile = 000001, Process = 000000, Comm = put
+(PID.TID 0000.0001) //       SOUTH: Tile = 000003, Process = 000001, Comm = messages
 (PID.TID 0000.0001) //                bi = 000001, bj = 000001
-(PID.TID 0000.0001) //       NORTH: Tile = 000001, Process = 000000, Comm = put
+(PID.TID 0000.0001) //       NORTH: Tile = 000003, Process = 000001, Comm = messages
 (PID.TID 0000.0001) //                bi = 000001, bj = 000001
-(PID.TID 0000.0001) // Tile number: 000004 (process no. = 000000)
-(PID.TID 0000.0001) //        WEST: Tile = 000003, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000001, bj = 000002
-(PID.TID 0000.0001) //        EAST: Tile = 000003, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000001, bj = 000002
-(PID.TID 0000.0001) //       SOUTH: Tile = 000002, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000002, bj = 000001
-(PID.TID 0000.0001) //       NORTH: Tile = 000002, Process = 000000, Comm = put
-(PID.TID 0000.0001) //                bi = 000002, bj = 000001
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001)  INI_PARMS: opening model parameter file "data"
 (PID.TID 0000.0001)  OPEN_COPY_DATA_FILE: opening file data
@@ -161,7 +142,6 @@
 (PID.TID 0000.0001) > pChkptFreq = 216000.,
 (PID.TID 0000.0001) > chkptFreq  = 216000.,
 (PID.TID 0000.0001) > dumpFreq   = 216000.,
-(PID.TID 0000.0001) ># taveFreq   = 216000.,
 (PID.TID 0000.0001) > monitorFreq= 86400.,
 (PID.TID 0000.0001) > tauThetaClimRelax = 5184000.,
 (PID.TID 0000.0001) > tauSaltClimRelax  = 7776000.,
@@ -191,7 +171,7 @@
 (PID.TID 0000.0001) > meridWindFile=  'tren_tauy.bin',
 (PID.TID 0000.0001) > thetaClimFile=  'lev_monthly_temp.bin',
 (PID.TID 0000.0001) > saltClimFile=   'lev_monthly_salt.bin',
-(PID.TID 0000.0001) > surfQFile=      'shi_qnet.bin',
+(PID.TID 0000.0001) > surfQnetFile=   'shi_qnet.bin',
 (PID.TID 0000.0001) > EmPmRFile=      'shi_empmr_year.bin',
 (PID.TID 0000.0001) > the_run_name=   'Tutorial Biogeo',
 (PID.TID 0000.0001) > /
@@ -226,6 +206,8 @@
 (PID.TID 0000.0001)  PACKAGES_BOOT: On/Off package Summary
  --------  pkgs with a standard "usePKG" On/Off switch in "data.pkg":  --------
  pkg/gmredi               compiled   and   used ( useGMRedi                = T )
+ pkg/cal                  compiled but not used ( useCAL                   = F )
+ pkg/obsfit               compiled but not used ( useOBSFIT                = F )
  pkg/ptracers             compiled   and   used ( usePTRACERS              = T )
  pkg/gchem                compiled   and   used ( useGCHEM                 = T )
  pkg/diagnostics          compiled   and   used ( useDiagnostics           = T )
@@ -381,6 +363,15 @@
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001)  GCHEM_READPARMS: finished reading data.gchem
+(PID.TID 0000.0001) 
+(PID.TID 0000.0001) // ===================================
+(PID.TID 0000.0001) // GCHEM package parameters :
+(PID.TID 0000.0001) // ===================================
+(PID.TID 0000.0001) Using Follows et al. (2006) for pH/pCO2
+(PID.TID 0000.0001) Using Millero (1995)/Mehrbach K1 and K2 coefficients
+(PID.TID 0000.0001) Using Dickson and Riley (1979) KF coefficient
+(PID.TID 0000.0001) Using Uppstrom (1974) BT estimation from salinity
+(PID.TID 0000.0001) Using Riley (1965) FT estimation from salinity
 (PID.TID 0000.0001)  BLING_READPARMS: opening data.bling
 (PID.TID 0000.0001)  OPEN_COPY_DATA_FILE: opening file data.bling
 (PID.TID 0000.0001) // =======================================================
@@ -402,10 +393,6 @@
 (PID.TID 0000.0001) > /
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001)  BLING_READPARMS: finished reading data.BLING
-(PID.TID 0000.0001) Using Millero (1995)/Mehrbach K1 and K2 coefficients
-(PID.TID 0000.0001) Using Dickson and Riley (1979) KF coefficient
-(PID.TID 0000.0001) Using Uppstrom (1974) BT estimation from salinity
-(PID.TID 0000.0001) Using Riley (1965) FT estimation from salinity
 (PID.TID 0000.0001) GCHEM_TR_REGISTER:  Start registering GCHEM tracers
 (PID.TID 0000.0001)  BLING_TR_REGISTER: number of BLING tracers=    8
 (PID.TID 0000.0001)  BLING_TR_REGISTER:   starting at pTrc num =    1
@@ -602,93 +589,53 @@
 (PID.TID 0000.0001) // CINT =          1.907407407407407E+02
 (PID.TID 0000.0001) // SYMBOLS (CMIN->CMAX): -abcdefghijklmnopqrstuvwxyz+
 (PID.TID 0000.0001) //                  0.0: .
-(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:   132:     1)
-(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    68:    -3:    -1)
+(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:    68:     1)
+(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    36:    -3:    -1)
 (PID.TID 0000.0001) // RANGE K (Lo:Hi:Step):(   1:   1:   1)
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) K =   1
-(PID.TID 0000.0001) //                I=6       I=16      I=26      I=36      I=46      I=56      I=66      I=68      I=78      I=88      I=98      I=108     I=118     I=128
-(PID.TID 0000.0001) // |--J--|321012345|789012345|789012345|789012345|789012345|789012345|789012345|781234567|901234567|901234567|901234567|901234567|901234567|901234567|9012
-(PID.TID 0000.0001) //     68 ................................................................................................................................................
-(PID.TID 0000.0001) //     67 ................................................................................................................................................
-(PID.TID 0000.0001) //     66 ................................................................................................................................................
-(PID.TID 0000.0001) //     65 ................................................................................................................................................
-(PID.TID 0000.0001) //     64 ................................................................................................................................................
-(PID.TID 0000.0001) //     63 ................................................................................................................................................
-(PID.TID 0000.0001) //     62 ................................................................................................................................................
-(PID.TID 0000.0001) //     61 +zsnovwy++...+zzzzzz++++...............................................................................................................++zsnovwy
-(PID.TID 0000.0001) //     60 +zrmmnot.....+zzzzzzzzz+.........................................................................................y....................zz+zrmmnot
-(PID.TID 0000.0001) //     59 omjjklnoqyz++zyzzzzzzzz.........................................................................................yxwvvyy..............zzromjjklno
-(PID.TID 0000.0001) //     58 sponmlmoqwzyzzzzzzzz++.............................................................................................wrtxz............zytssponmlmo
-(PID.TID 0000.0001) //     57 rqmmmkmmz............................................................................................................tvz............xwurrqmmmkmm
-(PID.TID 0000.0001) //     56 vqjmmuyz..............................................................................................................yx........yyyyy..zvqjmmuyz
-(PID.TID 0000.0001) //     55 xwrrux..............................................................++......++.......................................+yuu.....wonrwyzzzyxwrrux..
-(PID.TID 0000.0001) //     54 wyz++............................................................ymnz+++.ymnz+++......................................wmkkr..qmmotsqooruwyz++...
-(PID.TID 0000.0001) //     53 v...++.................................................zzzz...omsjjjjm++sjjjjm+++.....zjghl...........................zojjjlkkloronmpvxtv...++..
-(PID.TID 0000.0001) //     52 ....++................................................+xxyy...ggijjljjmpijjljjmpz.++tdeffhjm............................zmjiijlqnljlqtpo....++..
-(PID.TID 0000.0001) //     51 .......................................................xvvx..ddfdhjsqmpqdhjsqmpqdbcddddefghjlz..........................zylgghhikkjhigqy........
-(PID.TID 0000.0001) //     50 z+.....................................................+uutw---aaaa-----aaa------aaaabddefghjnq..........................zvogdefglkgfddpz+......
-(PID.TID 0000.0001) //     49 dg+....................................................roqja--------------------------abddefhmmx..........................+whddehlnjdddddg+.....
-(PID.TID 0000.0001) //     48 oxy.....................................................va------a-------a--------------addefgjlx.....................++nj+wfddfgjnmkgeddoxy.....
-(PID.TID 0000.0001) //     47 t......................................................a------a----------------------aaaddefgiks...................+qfbaaahebddgoqnhfa--t.......
-(PID.TID 0000.0001) //     46 v.....................................................z------d--a-d-----a-d----------------abddg..................lfdda-----bdhksrqhdacev.......
-(PID.TID 0000.0001) //     45 g.....................................................b-----fb---cdhfe---cdhfe-------------aadddk................oeaaddb-abcehlnmkgcabjdg.......
-(PID.TID 0000.0001) //     44 .................................................+.vgs-----ci----aaa-----aaa--------------bddddefu..............xf--ddb---adhlkihjd-bfgi........
-(PID.TID 0000.0001) //     43 ................................................+ywfdng-------------a-a-----a-a--------abddddddefhr............+vd--ab----afkjgccda-deju........
-(PID.TID 0000.0001) //     42 ...............................................+zveddhna-------------dde-----ddedbba----addddddeffh............+vd-------acgifaa-aaadis.........
-(PID.TID 0000.0001) //     41 .........................op.....................qdeeddn---a--a--------dd------ddheddea---abddddeefgizw.......t+++n-------adifd-----dem..........
-(PID.TID 0000.0001) //     40 .........................ljn.................zom----ddil---aac---fkic-df-fkic-dfdddgja------ddddegghjl.......tmv.uq------adifa--bbadfs..........
-(PID.TID 0000.0001) //     39 ........................zhijj.....ppq.......rjmxa---bdfiea----acaigefghfaigefghf---cda-------adefggijjl......jkrvt.vnu--adejfa-aadehjm..........
-(PID.TID 0000.0001) //     38 .......................nhggghr...llmn+.....vngt.g--aadfib---------ea---a--ea---aa---------bbbaddefggjhkjiv.....wphiggrna-agifaa---cljn..........
-(PID.TID 0000.0001) //     37 ....................wttlheefes..+jjkmu+....oggx.x---adig-----addd-------d----------------bbbdddddeefghjkiggh...ojizsjssjbadfhca----bdj..........
-(PID.TID 0000.0001) //     36 ......................qghfdddpq.+hiipoz....rrt...--adiige----gdefd-----cfd-----caebb-dd--abbdddddeeghikjhghhjy.vt......mgddddhfbaa-adh..........
-(PID.TID 0000.0001) //     35 ......................adgieddkos+gghksy....tt....--gdimmnheeddcdfd---a--fd---a--ackfbaabddddddddefffgghkjihhjqt.........+sfeddfhgfefhdd+........
-(PID.TID 0000.0001) //     34 l+owgp+..............laddfiighojeefght........wjlldfdelfedhkigddddd--a--ddd--a---aehdddddddddddddeeggghjjjjlqolm..........zjfedgkhfegdddl+owgp+.
-(PID.TID 0000.0001) //     33 caaddgn.............jcadddfkggoedddged.........zxxifefkeddhnmgddddd-----ddd-------afddeddddddddddefgghijjkmqomkv...........zfeefkkhhddcccaaddgn.
-(PID.TID 0000.0001) //     32 fdaddfl............kdbadddeiigjddddfddd.........yy..zomsrqjqpjdefeda----feda-----aaadddddddddddddeeefghjjjjkqnr..............kjfeffddfgifdaddfl.
-(PID.TID 0000.0001) //     31 heddddes..........vgdddsggfhiidaaddfdddd........xxv.....t.srroljiea-----iea------faaaadddddddddddeeefijiihhhiii................nea--adgkheddddes
-(PID.TID 0000.0001) //     30 hdde--di..........rgdfehqiggjtaaaddfaaa-fx...zxxxxw++....mj.spjhdaad---adaad---adge-aaaadefddddddeefikiggggfffe................zd---adhlhdde--di
-(PID.TID 0000.0001) //     29 heda--aey.........rigfffhyjjjlaaadddaaaa-ailnmxxxx++++.+..qoqqklfdddfffdfdddfffdfhka-acbddifdefgggfikjheeggfeddl...............vb---aehlheda--ae
-(PID.TID 0000.0001) //     36 ......................qghfdddpq.+hiipoz....rrt...--adiige----gdefd-----cfd-----caebb-dd--abbdddddeeghikjhghhjy.vt......mgddddhfbaa-adh..........
-(PID.TID 0000.0001) //     35 ......................adgieddkos+gghksy....tt....--gdimmnheeddcdfd---a--fd---a--ackfbaabddddddddefffgghkjihhjqt.........+sfeddfhgfefhdd+........
-(PID.TID 0000.0001) //     34 l+owgp+..............laddfiighojeefght........wjlldfdelfedhkigddddd--a--ddd--a---aehdddddddddddddeeggghjjjjlqolm..........zjfedgkhfegdddl+owgp+.
-(PID.TID 0000.0001) //     33 caaddgn.............jcadddfkggoedddged.........zxxifefkeddhnmgddddd-----ddd-------afddeddddddddddefgghijjkmqomkv...........zfeefkkhhddcccaaddgn.
-(PID.TID 0000.0001) //     32 fdaddfl............kdbadddeiigjddddfddd.........yy..zomsrqjqpjdefeda----feda-----aaadddddddddddddeeefghjjjjkqnr..............kjfeffddfgifdaddfl.
-(PID.TID 0000.0001) //     31 heddddes..........vgdddsggfhiidaaddfdddd........xxv.....t.srroljiea-----iea------faaaadddddddddddeeefijiihhhiii................nea--adgkheddddes
-(PID.TID 0000.0001) //     30 hdde--di..........rgdfehqiggjtaaaddfaaa-fx...zxxxxw++....mj.spjhdaad---adaad---adge-aaaadefddddddeefikiggggfffe................zd---adhlhdde--di
-(PID.TID 0000.0001) //     29 heda--aey.........rigfffhyjjjlaaadddaaaa-ailnmxxxx++++.+..qoqqklfdddfffdfdddfffdfhka-acbddifdefgggfikjheeggfeddl...............vb---aehlheda--ae
-(PID.TID 0000.0001) //     28 hfd---afy.........+kj.ddfojkhfa-addg--d-c-ddd-jx++.....rjggpmigqkllopidckllopidc-dlaaadddeffffggghijkigefghgfddd..............+ec---ddjjhfd---af
-(PID.TID 0000.0001) //     27 heda--ag..........zm..edfxikiddaaafla-a----dedr+........vvgklgftkllpqqkckllpqqkc--dddefornkfffgghhjkjhgfhhgeddddi.............rdda--dfjkheda--ag
-(PID.TID 0000.0001) //     26 heda---h..........r+..ddjiimieddaadl-a-----dsw+..........yqnlkkjnlnvsqibnlnvsqib--ddddiffkkjgfghhhjkjhgfeefedddgfd............+fdb--afilheda---h
-(PID.TID 0000.0001) //     25 jdd--bkn.........mmz.ndfffimlfddddejda---abfw.............zpvsrsnlljrs--nlljrs---addddddedggggghhijkiggfffffeeggdde...........nfea--adfljdd--bkn
-(PID.TID 0000.0001) //     24 fd---gngu.......zkjx.fddddegkiffdddjd---aajm..............zppsotngdhsp--ngdhsp----bdddddddefhihijjljjhghggggghjedff..........pheb---ddgkfd---gng
-(PID.TID 0000.0001) //     23 fedackddm.......tfejsd---degikiffeefdccfba-m..............+gmtmomidiqi--midiqi-----dddddifeefgghijklmkkjiiihihgffff........zoledcaabdfhkfedackdd
-(PID.TID 0000.0001) //     22 heddhaadjz.....uqbcnnfabdfddffjifffolnljda--+.............zdntmnmngiq---mngiq------ddddddeeeeefghijlmkjihhhihggfeev........ohgfqihdddfilheddhaad
-(PID.TID 0000.0001) //     21 fefgebabgq.....jpabrofdfiddddfilihjleeonb-abn....++.......sdluotmqjll---mqjll------dddddddddeffghhikmjjihhhihggfef+.......shgfflgiddfhkkfefgebab
-(PID.TID 0000.0001) //     20 gggdb--addw.zgegi-allghkdddddegllhhgfeddc--kl+vhddnw......dccotrr.tnd--ar.tnd--aa--------ddddffffhhjmjiiiiihgggfff.......xfbbbdddffggjkjgggdb--a
-(PID.TID 0000.0001) //     19 jjfda--addddgkefdadkknkfd-adeegnkihhhgfddddddda------v...kddadsvv..via-bv..via-bb--d------abddddeegjmjgfgijihggffp......zfa-aaaddddfgklljjfda--a
-(PID.TID 0000.0001) //     18 hgddca-dddaagndddflnkjheb-adefglllllkjhfeeddddba-----df..gddbdfux..olifdx..olifdba-ddd------adddeehkmihfefijihgggy......h------abddfhkljhgddca-d
-(PID.TID 0000.0001) //     17 ggffdddddaabca-dgnomnmjfcbddfgikkklklljhgggedddddddddddn+jddbddr..yxxxqk..yxxxqk--addd------adddfghkljigeeefgikii+...++p---aaa--adddgjkjggffdddd
-(PID.TID 0000.0001) //     16 lifeddfedccb--aglnpqpnmgddfpunjjjjjjjklkjihgffeddddeefdjqgdcbde..tsojdaa.tsojdaa-aadddbaaaaadddefgjlljhgeeeeffhjk....++j---------addfgkllifeddfe
-(PID.TID 0000.0001) //     15 lljhgghgdcddb-dfdefffffedeou.xnmjjgghijjjkkjjhgggghikjgggldddekzxxvvga--xxvvga--aaaabcddddddddeghiklkihfedddddefi....+zsqmb-afaaabddffhjlljhgghg
-(PID.TID 0000.0001) //     14 jnonnkhikkjjhfc-bfmlhfeedddglxytmjdefhhhhhiihgfedghikljifeddfhjxyydba--ayydba--aaabcdddefhfddefhjmljhhfedddddddfgj..+zzsqpnnqjigifffdefhjnonnkhi
-(PID.TID 0000.0001) //     13 ijnomnlgddfeeb---gjfeddddddhgmsrjgddeefgggggedddddefgjlmghgfjgkusaa---aasaa---aabcddghiiijmljihimljhhgeddddaadddfjlllkjihggjkmwvjddfddefijnomnlg
-(PID.TID 0000.0001) //     12 fhifec----bb------------abddlnnrsiddddeedddddddddddddfhjkkiijfd----aaddc---aaddccdegijlnkihjihggggdddddccdddddddddfihggggggkkjkkjjodddeffhifec--
-(PID.TID 0000.0001) //     11 a----------a-----------abbdddgmmqsjeeededddeddeddddddeeghkllnkjecacddeffcacddeffgggikmlkihgeddedbaddaaaaaaaaabbbddeghhgilolvxomnllkefgdaa-------
-(PID.TID 0000.0001) //     10 ----dcaa-aaaaaaaabbdebcbddfghhjjmmjjjkprohiijkhhgggghhhggjjlommnnmijijklnmijijklnmmllkjggeddddaaaaaaaddaaabdddddefgill..zqjkigddddddbaa-----dcaa
-(PID.TID 0000.0001) //      9 adddkhefjfdddddhfdekpy..xpnnpponxxyzz........zyz+y...zzxxwsmmmmmkjjjmmmkkjjjmmmkkhgggfdeeeddddddddddddddddddddeeghpy...yxnhgedddddddbaaaadddkhef
-(PID.TID 0000.0001) //      8 gnlmkmopvtlkklv..............yx.............................zrppmljjjgffmljjjgfffggeeddddddddefhhigghffeddffilloxy....zyxoihgggdddddddddgnlmkmop
-(PID.TID 0000.0001) //      7 .................................................................xsrvshf.xsrvshfeeeeeeeeeeffgjmmnpvwvvwy++yyyyxxz......ywttqmigghggfflyz........
-(PID.TID 0000.0001) //      6 ...............................................................yyyyyyupnyyyyyupnkihhggghvyyy+.........................+yyyyyyyyxxxyy............
-(PID.TID 0000.0001) //      5 ................................................................xxyyxxyyxxyyxxyyyyyzz.................................++zz..zyxy................
-(PID.TID 0000.0001) //      4 ................................................................................................................................................
-(PID.TID 0000.0001) //      3 ................................................................................................................................................
-(PID.TID 0000.0001) //      2 ................................................................................................................................................
-(PID.TID 0000.0001) //      1 ................................................................................................................................................
-(PID.TID 0000.0001) //      0 ................................................................................................................................................
-(PID.TID 0000.0001) //     -1 ................................................................................................................................................
-(PID.TID 0000.0001) //     -2 ................................................................................................................................................
-(PID.TID 0000.0001) //     -3 ................................................................................................................................................
+(PID.TID 0000.0001) //                I=6       I=16      I=26      I=36      I=46      I=56      I=66
+(PID.TID 0000.0001) // |--J--|321012345|789012345|789012345|789012345|789012345|789012345|789012345|78
+(PID.TID 0000.0001) //     36 ......................qghfdddpq.+hiipoz....rrt...--adiige----gdefd-----c
+(PID.TID 0000.0001) //     35 ......................adgieddkos+gghksy....tt....--gdimmnheeddcdfd---a--
+(PID.TID 0000.0001) //     34 l+owgp+..............laddfiighojeefght........wjlldfdelfedhkigddddd--a--
+(PID.TID 0000.0001) //     33 caaddgn.............jcadddfkggoedddged.........zxxifefkeddhnmgddddd-----
+(PID.TID 0000.0001) //     32 fdaddfl............kdbadddeiigjddddfddd.........yy..zomsrqjqpjdefeda----
+(PID.TID 0000.0001) //     31 heddddes..........vgdddsggfhiidaaddfdddd........xxv.....t.srroljiea-----
+(PID.TID 0000.0001) //     30 hdde--di..........rgdfehqiggjtaaaddfaaa-fx...zxxxxw++....mj.spjhdaad---a
+(PID.TID 0000.0001) //     29 heda--aey.........rigfffhyjjjlaaadddaaaa-ailnmxxxx++++.+..qoqqklfdddfffd
+(PID.TID 0000.0001) //     28 hfd---afy.........+kj.ddfojkhfa-addg--d-c-ddd-jx++.....rjggpmigqkllopidc
+(PID.TID 0000.0001) //     27 heda--ag..........zm..edfxikiddaaafla-a----dedr+........vvgklgftkllpqqkc
+(PID.TID 0000.0001) //     26 heda---h..........r+..ddjiimieddaadl-a-----dsw+..........yqnlkkjnlnvsqib
+(PID.TID 0000.0001) //     25 jdd--bkn.........mmz.ndfffimlfddddejda---abfw.............zpvsrsnlljrs--
+(PID.TID 0000.0001) //     24 fd---gngu.......zkjx.fddddegkiffdddjd---aajm..............zppsotngdhsp--
+(PID.TID 0000.0001) //     23 fedackddm.......tfejsd---degikiffeefdccfba-m..............+gmtmomidiqi--
+(PID.TID 0000.0001) //     22 heddhaadjz.....uqbcnnfabdfddffjifffolnljda--+.............zdntmnmngiq---
+(PID.TID 0000.0001) //     21 fefgebabgq.....jpabrofdfiddddfilihjleeonb-abn....++.......sdluotmqjll---
+(PID.TID 0000.0001) //     20 gggdb--addw.zgegi-allghkdddddegllhhgfeddc--kl+vhddnw......dccotrr.tnd--a
+(PID.TID 0000.0001) //     19 jjfda--addddgkefdadkknkfd-adeegnkihhhgfddddddda------v...kddadsvv..via-b
+(PID.TID 0000.0001) //     18 hgddca-dddaagndddflnkjheb-adefglllllkjhfeeddddba-----df..gddbdfux..olifd
+(PID.TID 0000.0001) //     17 ggffdddddaabca-dgnomnmjfcbddfgikkklklljhgggedddddddddddn+jddbddr..yxxxqk
+(PID.TID 0000.0001) //     16 lifeddfedccb--aglnpqpnmgddfpunjjjjjjjklkjihgffeddddeefdjqgdcbde..tsojdaa
+(PID.TID 0000.0001) //     15 lljhgghgdcddb-dfdefffffedeou.xnmjjgghijjjkkjjhgggghikjgggldddekzxxvvga--
+(PID.TID 0000.0001) //     14 jnonnkhikkjjhfc-bfmlhfeedddglxytmjdefhhhhhiihgfedghikljifeddfhjxyydba--a
+(PID.TID 0000.0001) //     13 ijnomnlgddfeeb---gjfeddddddhgmsrjgddeefgggggedddddefgjlmghgfjgkusaa---aa
+(PID.TID 0000.0001) //     12 fhifec----bb------------abddlnnrsiddddeedddddddddddddfhjkkiijfd----aaddc
+(PID.TID 0000.0001) //     11 a----------a-----------abbdddgmmqsjeeededddeddeddddddeeghkllnkjecacddeff
+(PID.TID 0000.0001) //     10 ----dcaa-aaaaaaaabbdebcbddfghhjjmmjjjkprohiijkhhgggghhhggjjlommnnmijijkl
+(PID.TID 0000.0001) //      9 adddkhefjfdddddhfdekpy..xpnnpponxxyzz........zyz+y...zzxxwsmmmmmkjjjmmmk
+(PID.TID 0000.0001) //      8 gnlmkmopvtlkklv..............yx.............................zrppmljjjgff
+(PID.TID 0000.0001) //      7 .................................................................xsrvshf
+(PID.TID 0000.0001) //      6 ...............................................................yyyyyyupn
+(PID.TID 0000.0001) //      5 ................................................................xxyyxxyy
+(PID.TID 0000.0001) //      4 ........................................................................
+(PID.TID 0000.0001) //      3 ........................................................................
+(PID.TID 0000.0001) //      2 ........................................................................
+(PID.TID 0000.0001) //      1 ........................................................................
+(PID.TID 0000.0001) //      0 ........................................................................
+(PID.TID 0000.0001) //     -1 ........................................................................
+(PID.TID 0000.0001) //     -2 ........................................................................
+(PID.TID 0000.0001) //     -3 ........................................................................
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // END OF FIELD                                          =
 (PID.TID 0000.0001) // =======================================================
@@ -700,8 +647,8 @@
 (PID.TID 0000.0001) // CINT =          0.000000000000000E+00
 (PID.TID 0000.0001) // SYMBOLS (CMIN->CMAX): -abcdefghijklmnopqrstuvwxyz+
 (PID.TID 0000.0001) //                  0.0: .
-(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:   132:     1)
-(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    68:    -3:    -1)
+(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:    68:     1)
+(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    36:    -3:    -1)
 (PID.TID 0000.0001) // RANGE K (Lo:Hi:Step):(   1:   1:   1)
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // =======================================================
@@ -715,8 +662,8 @@
 (PID.TID 0000.0001) // CINT =          0.000000000000000E+00
 (PID.TID 0000.0001) // SYMBOLS (CMIN->CMAX): -abcdefghijklmnopqrstuvwxyz+
 (PID.TID 0000.0001) //                  0.0: .
-(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:   132:     1)
-(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    68:    -3:    -1)
+(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:    68:     1)
+(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    36:    -3:    -1)
 (PID.TID 0000.0001) // RANGE K (Lo:Hi:Step):(   1:   1:   1)
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // =======================================================
@@ -730,8 +677,8 @@
 (PID.TID 0000.0001) // CINT =          0.000000000000000E+00
 (PID.TID 0000.0001) // SYMBOLS (CMIN->CMAX): -abcdefghijklmnopqrstuvwxyz+
 (PID.TID 0000.0001) //                  0.0: .
-(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:   132:     1)
-(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    68:    -3:    -1)
+(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:    68:     1)
+(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    36:    -3:    -1)
 (PID.TID 0000.0001) // RANGE K (Lo:Hi:Step):(   1:   1:   1)
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // =======================================================
@@ -745,8 +692,8 @@
 (PID.TID 0000.0001) // CINT =          0.000000000000000E+00
 (PID.TID 0000.0001) // SYMBOLS (CMIN->CMAX): -abcdefghijklmnopqrstuvwxyz+
 (PID.TID 0000.0001) //                  0.0: .
-(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:   132:     1)
-(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    68:    -3:    -1)
+(PID.TID 0000.0001) // RANGE I (Lo:Hi:Step):(    -3:    68:     1)
+(PID.TID 0000.0001) // RANGE J (Lo:Hi:Step):(    36:    -3:    -1)
 (PID.TID 0000.0001) // RANGE K (Lo:Hi:Step):(   1:   1:   1)
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // =======================================================
@@ -798,17 +745,17 @@
 (PID.TID 0000.0001) PTRACERS_INIT_FIXED: updated GAD_OlMinSize=  2  0  1
 (PID.TID 0000.0001) ------------------------------------------------------------
 (PID.TID 0000.0001) DIAGNOSTICS_SET_LEVELS: done
-(PID.TID 0000.0001)  Total Nb of available Diagnostics: ndiagt=   424
+(PID.TID 0000.0001)  Total Nb of available Diagnostics: ndiagt=   428
 (PID.TID 0000.0001)  write list of available Diagnostics to file: available_diagnostics.log
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   217 TRAC01
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   231 TRAC02
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   245 TRAC03
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   259 TRAC04
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   273 TRAC05
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   287 TRAC06
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   301 TRAC07
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   315 TRAC08
-(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   109 CSound
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   221 TRAC01
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   235 TRAC02
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   249 TRAC03
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   263 TRAC04
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   277 TRAC05
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   291 TRAC06
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   305 TRAC07
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   319 TRAC08
+(PID.TID 0000.0001) SETDIAG: Allocate 15 x  1 Levels for Diagnostic #   111 CSound
 (PID.TID 0000.0001)   space allocated for all diagnostics:     135 levels
 (PID.TID 0000.0001) DIAGNOSTICS_SET_POINTERS: Set levels for Outp.Stream: blingTracDiag
 (PID.TID 0000.0001)  Levels:       1.   2.   3.   4.   5.   6.   7.   8.   9.  10.  11.  12.  13.  14.  15.
@@ -1057,7 +1004,7 @@
 (PID.TID 0000.0001) hFacMinDr = /* minimum partial cell thickness ( m) */
 (PID.TID 0000.0001)                 5.000000000000000E+01
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) exactConserv =  /* Exact Volume Conservation on/off flag */
+(PID.TID 0000.0001) exactConserv = /* Update etaN from continuity Eq on/off flag */
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) linFSConserveTr = /* Tracer correction for Lin Free Surface on/off flag */
@@ -1140,18 +1087,15 @@
 (PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)     0= Expl. ; 1= Impl. on provis. Vel ; 2= Fully Impl (with surf.P)
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) selectMetricTerms= /* Metric-Terms on/off flag (=0/1) */
+(PID.TID 0000.0001) selectMetricTerms= /* Scheme selector for Horizontal Metric Terms */
 (PID.TID 0000.0001)                       1
+(PID.TID 0000.0001)    = 0 : Off (ignore Spherical/Cylindrical Metric Terms)
+(PID.TID 0000.0001)    = 1 : original discretization
+(PID.TID 0000.0001)    = 2 : using (Spherical) grid-spacing
+(PID.TID 0000.0001)    = 3 : as 2 but gU-Metric inside Advection
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) useNHMTerms = /* Non-Hydrostatic Metric-Terms on/off */
 (PID.TID 0000.0001)                   F
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) selectCoriMap = /* Coriolis Map options (0,1,2,3)*/
-(PID.TID 0000.0001)                       2
-(PID.TID 0000.0001)     0= f-Plane ; 1= Beta-Plane ; 2= Spherical ; 3= read from file
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) select3dCoriScheme= /* 3-D Coriolis on/off flag (=0/1) */
-(PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) useCoriolis =  /* Coriolis on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1159,12 +1103,23 @@
 (PID.TID 0000.0001) useCDscheme =  /* CD scheme on/off flag */
 (PID.TID 0000.0001)                   T
 (PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) selectCoriMap = /* Coriolis Map options (0,1,2,3)*/
+(PID.TID 0000.0001)                       2
+(PID.TID 0000.0001)     0= f-Plane ; 1= Beta-Plane ; 2= Spherical ; 3= read from file
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) select3dCoriScheme= /* Scheme selector for 3-D Coriolis-Term */
+(PID.TID 0000.0001)                       0
+(PID.TID 0000.0001)    = 0 : Off (ignore 3-D Coriolis Terms in Omega.Cos(Lat) )
+(PID.TID 0000.0001)    = 1 : original discretization ; = 2 : using averaged Transport
+(PID.TID 0000.0001)    = 3 : same as 2 with hFac in gW_Cor
+(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) selectCoriScheme= /* Scheme selector for Coriolis-Term */
 (PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)    = 0 : original discretization (simple averaging, no hFac)
 (PID.TID 0000.0001)    = 1 : Wet-point averaging (Jamar & Ozer 1986)
 (PID.TID 0000.0001)    = 2 : energy conserving scheme (no hFac weight)
 (PID.TID 0000.0001)    = 3 : energy conserving scheme using Wet-point averaging
+(PID.TID 0000.0001)    = 4 : hFac weighted average (Angular Mom. conserving)
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) momForcing =  /* Momentum forcing on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1204,6 +1159,9 @@
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) tempForcing  =  /* Temperature forcing on/off flag */
 (PID.TID 0000.0001)                   T
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) selectPenetratingSW = /* short wave penetration selector */
+(PID.TID 0000.0001)                       0
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) doThetaClimRelax = /* apply SST relaxation on/off flag */
 (PID.TID 0000.0001)                   T
@@ -1291,7 +1249,7 @@
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) printResidualFreq = /* Freq. for printing CG residual */
-(PID.TID 0000.0001)                       0
+(PID.TID 0000.0001)                      -1
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) //
 (PID.TID 0000.0001) // Time stepping paramters ( PARM03 in namelist )
@@ -1527,31 +1485,67 @@
 (PID.TID 0000.0001)                 1.406250000000000E+00,      /* I =  1 */
 (PID.TID 0000.0001)                 4.218750000000000E+00,      /* I =  2 */
 (PID.TID 0000.0001)                 7.031250000000000E+00,      /* I =  3 */
-(PID.TID 0000.0001)      . . .
+(PID.TID 0000.0001)                 9.843750000000000E+00,      /* I =  4 */
+(PID.TID 0000.0001)                 1.265625000000000E+01,      /* I =  5 */
+(PID.TID 0000.0001)                 1.546875000000000E+01,      /* I =  6 */
+(PID.TID 0000.0001)                 1.828125000000000E+01,      /* I =  7 */
+(PID.TID 0000.0001)                 2.109375000000000E+01,      /* I =  8 */
+(PID.TID 0000.0001)                 2.390625000000000E+01,      /* I =  9 */
+(PID.TID 0000.0001)                 2.671875000000000E+01,      /* I = 10 */
+(PID.TID 0000.0001)                 2.953125000000000E+01,      /* I = 11 */
+(PID.TID 0000.0001)                 3.234375000000000E+01,      /* I = 12 */
+(PID.TID 0000.0001)                 3.515625000000000E+01,      /* I = 13 */
+(PID.TID 0000.0001)                 3.796875000000000E+01,      /* I = 14 */
+(PID.TID 0000.0001)                 4.078125000000000E+01,      /* I = 15 */
+(PID.TID 0000.0001)                 4.359375000000000E+01,      /* I = 16 */
+(PID.TID 0000.0001)                 4.640625000000000E+01,      /* I = 17 */
+(PID.TID 0000.0001)                 4.921875000000000E+01,      /* I = 18 */
+(PID.TID 0000.0001)                 5.203125000000000E+01,      /* I = 19 */
+(PID.TID 0000.0001)                 5.484375000000000E+01,      /* I = 20 */
+(PID.TID 0000.0001)                 5.765625000000000E+01,      /* I = 21 */
+(PID.TID 0000.0001)                 6.046875000000000E+01,      /* I = 22 */
+(PID.TID 0000.0001)                 6.328125000000000E+01,      /* I = 23 */
+(PID.TID 0000.0001)                 6.609375000000000E+01,      /* I = 24 */
+(PID.TID 0000.0001)                 6.890625000000000E+01,      /* I = 25 */
+(PID.TID 0000.0001)                 7.171875000000000E+01,      /* I = 26 */
+(PID.TID 0000.0001)                 7.453125000000000E+01,      /* I = 27 */
+(PID.TID 0000.0001)                 7.734375000000000E+01,      /* I = 28 */
+(PID.TID 0000.0001)                 8.015625000000000E+01,      /* I = 29 */
 (PID.TID 0000.0001)                 8.296875000000000E+01,      /* I = 30 */
 (PID.TID 0000.0001)                 8.578125000000000E+01,      /* I = 31 */
 (PID.TID 0000.0001)                 8.859375000000000E+01,      /* I = 32 */
 (PID.TID 0000.0001)                 9.140625000000000E+01,      /* I = 33 */
 (PID.TID 0000.0001)                 9.421875000000000E+01,      /* I = 34 */
 (PID.TID 0000.0001)                 9.703125000000000E+01,      /* I = 35 */
-(PID.TID 0000.0001)      . . .
+(PID.TID 0000.0001)                 9.984375000000000E+01,      /* I = 36 */
+(PID.TID 0000.0001)                 1.026562500000000E+02,      /* I = 37 */
+(PID.TID 0000.0001)                 1.054687500000000E+02,      /* I = 38 */
+(PID.TID 0000.0001)                 1.082812500000000E+02,      /* I = 39 */
+(PID.TID 0000.0001)                 1.110937500000000E+02,      /* I = 40 */
+(PID.TID 0000.0001)                 1.139062500000000E+02,      /* I = 41 */
+(PID.TID 0000.0001)                 1.167187500000000E+02,      /* I = 42 */
+(PID.TID 0000.0001)                 1.195312500000000E+02,      /* I = 43 */
+(PID.TID 0000.0001)                 1.223437500000000E+02,      /* I = 44 */
+(PID.TID 0000.0001)                 1.251562500000000E+02,      /* I = 45 */
+(PID.TID 0000.0001)                 1.279687500000000E+02,      /* I = 46 */
+(PID.TID 0000.0001)                 1.307812500000000E+02,      /* I = 47 */
+(PID.TID 0000.0001)                 1.335937500000000E+02,      /* I = 48 */
+(PID.TID 0000.0001)                 1.364062500000000E+02,      /* I = 49 */
+(PID.TID 0000.0001)                 1.392187500000000E+02,      /* I = 50 */
+(PID.TID 0000.0001)                 1.420312500000000E+02,      /* I = 51 */
+(PID.TID 0000.0001)                 1.448437500000000E+02,      /* I = 52 */
+(PID.TID 0000.0001)                 1.476562500000000E+02,      /* I = 53 */
+(PID.TID 0000.0001)                 1.504687500000000E+02,      /* I = 54 */
+(PID.TID 0000.0001)                 1.532812500000000E+02,      /* I = 55 */
+(PID.TID 0000.0001)                 1.560937500000000E+02,      /* I = 56 */
+(PID.TID 0000.0001)                 1.589062500000000E+02,      /* I = 57 */
+(PID.TID 0000.0001)                 1.617187500000000E+02,      /* I = 58 */
+(PID.TID 0000.0001)                 1.645312500000000E+02,      /* I = 59 */
+(PID.TID 0000.0001)                 1.673437500000000E+02,      /* I = 60 */
+(PID.TID 0000.0001)                 1.701562500000000E+02,      /* I = 61 */
 (PID.TID 0000.0001)                 1.729687500000000E+02,      /* I = 62 */
 (PID.TID 0000.0001)                 1.757812500000000E+02,      /* I = 63 */
-(PID.TID 0000.0001)                 1.785937500000000E+02,      /* I = 64 */
-(PID.TID 0000.0001)                 1.814062500000000E+02,      /* I = 65 */
-(PID.TID 0000.0001)                 1.842187500000000E+02,      /* I = 66 */
-(PID.TID 0000.0001)                 1.870312500000000E+02,      /* I = 67 */
-(PID.TID 0000.0001)      . . .
-(PID.TID 0000.0001)                 2.629687500000000E+02,      /* I = 94 */
-(PID.TID 0000.0001)                 2.657812500000000E+02,      /* I = 95 */
-(PID.TID 0000.0001)                 2.685937500000000E+02,      /* I = 96 */
-(PID.TID 0000.0001)                 2.714062500000000E+02,      /* I = 97 */
-(PID.TID 0000.0001)                 2.742187500000000E+02,      /* I = 98 */
-(PID.TID 0000.0001)                 2.770312500000000E+02,      /* I = 99 */
-(PID.TID 0000.0001)      . . .
-(PID.TID 0000.0001)                 3.529687500000000E+02,      /* I =126 */
-(PID.TID 0000.0001)                 3.557812500000000E+02,      /* I =127 */
-(PID.TID 0000.0001)                 3.585937500000000E+02       /* I =128 */
+(PID.TID 0000.0001)                 1.785937500000000E+02       /* I = 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) yC =  /* yC(1,:,1,:) : P-point Y coord ( deg. or m if cartesian) */
 (PID.TID 0000.0001)                -8.859375000000000E+01,      /* J =  1 */
@@ -1585,39 +1579,7 @@
 (PID.TID 0000.0001)                -9.843750000000000E+00,      /* J = 29 */
 (PID.TID 0000.0001)                -7.031250000000000E+00,      /* J = 30 */
 (PID.TID 0000.0001)                -4.218750000000000E+00,      /* J = 31 */
-(PID.TID 0000.0001)                -1.406250000000000E+00,      /* J = 32 */
-(PID.TID 0000.0001)                 1.406250000000000E+00,      /* J = 33 */
-(PID.TID 0000.0001)                 4.218750000000000E+00,      /* J = 34 */
-(PID.TID 0000.0001)                 7.031250000000000E+00,      /* J = 35 */
-(PID.TID 0000.0001)                 9.843750000000000E+00,      /* J = 36 */
-(PID.TID 0000.0001)                 1.265625000000000E+01,      /* J = 37 */
-(PID.TID 0000.0001)                 1.546875000000000E+01,      /* J = 38 */
-(PID.TID 0000.0001)                 1.828125000000000E+01,      /* J = 39 */
-(PID.TID 0000.0001)                 2.109375000000000E+01,      /* J = 40 */
-(PID.TID 0000.0001)                 2.390625000000000E+01,      /* J = 41 */
-(PID.TID 0000.0001)                 2.671875000000000E+01,      /* J = 42 */
-(PID.TID 0000.0001)                 2.953125000000000E+01,      /* J = 43 */
-(PID.TID 0000.0001)                 3.234375000000000E+01,      /* J = 44 */
-(PID.TID 0000.0001)                 3.515625000000000E+01,      /* J = 45 */
-(PID.TID 0000.0001)                 3.796875000000000E+01,      /* J = 46 */
-(PID.TID 0000.0001)                 4.078125000000000E+01,      /* J = 47 */
-(PID.TID 0000.0001)                 4.359375000000000E+01,      /* J = 48 */
-(PID.TID 0000.0001)                 4.640625000000000E+01,      /* J = 49 */
-(PID.TID 0000.0001)                 4.921875000000000E+01,      /* J = 50 */
-(PID.TID 0000.0001)                 5.203125000000000E+01,      /* J = 51 */
-(PID.TID 0000.0001)                 5.484375000000000E+01,      /* J = 52 */
-(PID.TID 0000.0001)                 5.765625000000000E+01,      /* J = 53 */
-(PID.TID 0000.0001)                 6.046875000000000E+01,      /* J = 54 */
-(PID.TID 0000.0001)                 6.328125000000000E+01,      /* J = 55 */
-(PID.TID 0000.0001)                 6.609375000000000E+01,      /* J = 56 */
-(PID.TID 0000.0001)                 6.890625000000000E+01,      /* J = 57 */
-(PID.TID 0000.0001)                 7.171875000000000E+01,      /* J = 58 */
-(PID.TID 0000.0001)                 7.453125000000000E+01,      /* J = 59 */
-(PID.TID 0000.0001)                 7.734375000000000E+01,      /* J = 60 */
-(PID.TID 0000.0001)                 8.015625000000000E+01,      /* J = 61 */
-(PID.TID 0000.0001)                 8.296875000000000E+01,      /* J = 62 */
-(PID.TID 0000.0001)                 8.578125000000000E+01,      /* J = 63 */
-(PID.TID 0000.0001)                 8.859375000000000E+01       /* J = 64 */
+(PID.TID 0000.0001)                -1.406250000000000E+00       /* J = 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) rcoord = /* P-point R coordinate (  units of r ) */
 (PID.TID 0000.0001)                -2.500000000000000E+01,      /* K =  1 */
@@ -1673,7 +1635,7 @@
 (PID.TID 0000.0001)                 0.000000000000000E+00
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dxF =  /* dxF(:,1,:,1) ( units: m ) */
-(PID.TID 0000.0001)   128 @  7.673714381622299E+03              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  7.673714381622299E+03              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dxF =  /* dxF(1,:,1,:) ( units: m ) */
 (PID.TID 0000.0001)                 7.673714381622299E+03,      /* J =  1 */
@@ -1707,47 +1669,16 @@
 (PID.TID 0000.0001)                 3.080831592123453E+05,      /* J = 29 */
 (PID.TID 0000.0001)                 3.103350947164461E+05,      /* J = 30 */
 (PID.TID 0000.0001)                 3.118394057952309E+05,      /* J = 31 */
-(PID.TID 0000.0001)     2 @  3.125924684315491E+05,             /* J = 32: 33 */
-(PID.TID 0000.0001)                 3.118394057952309E+05,      /* J = 34 */
-(PID.TID 0000.0001)                 3.103350947164461E+05,      /* J = 35 */
-(PID.TID 0000.0001)                 3.080831592123453E+05,      /* J = 36 */
-(PID.TID 0000.0001)                 3.050890243928043E+05,      /* J = 37 */
-(PID.TID 0000.0001)                 3.013599033908587E+05,      /* J = 38 */
-(PID.TID 0000.0001)                 2.969047799856344E+05,      /* J = 39 */
-(PID.TID 0000.0001)                 2.917343869596373E+05,      /* J = 40 */
-(PID.TID 0000.0001)                 2.858611802425402E+05,      /* J = 41 */
-(PID.TID 0000.0001)                 2.792993089037565E+05,      /* J = 42 */
-(PID.TID 0000.0001)                 2.720645810660936E+05,      /* J = 43 */
-(PID.TID 0000.0001)                 2.641744258225996E+05,      /* J = 44 */
-(PID.TID 0000.0001)                 2.556478512483520E+05,      /* J = 45 */
-(PID.TID 0000.0001)                 2.465053986083400E+05,      /* J = 46 */
-(PID.TID 0000.0001)                 2.367690928717577E+05,      /* J = 47 */
-(PID.TID 0000.0001)                 2.264623896519241E+05,      /* J = 48 */
-(PID.TID 0000.0001)                 2.156101186996563E+05,      /* J = 49 */
-(PID.TID 0000.0001)                 2.042384240862251E+05,      /* J = 50 */
-(PID.TID 0000.0001)                 1.923747012199971E+05,      /* J = 51 */
-(PID.TID 0000.0001)                 1.800475308484964E+05,      /* J = 52 */
-(PID.TID 0000.0001)                 1.672866102048804E+05,      /* J = 53 */
-(PID.TID 0000.0001)                 1.541226814647045E+05,      /* J = 54 */
-(PID.TID 0000.0001)                 1.405874576853274E+05,      /* J = 55 */
-(PID.TID 0000.0001)                 1.267135464063795E+05,      /* J = 56 */
-(PID.TID 0000.0001)                 1.125343710953429E+05,      /* J = 57 */
-(PID.TID 0000.0001)                 9.808409062749070E+04,      /* J = 58 */
-(PID.TID 0000.0001)                 8.339751699416524E+04,      /* J = 59 */
-(PID.TID 0000.0001)                 6.851003143764105E+04,      /* J = 60 */
-(PID.TID 0000.0001)                 5.345749921461356E+04,      /* J = 61 */
-(PID.TID 0000.0001)                 3.827618319365421E+04,      /* J = 62 */
-(PID.TID 0000.0001)                 2.300265649478360E+04,      /* J = 63 */
-(PID.TID 0000.0001)                 7.673714381622299E+03       /* J = 64 */
+(PID.TID 0000.0001)                 3.125924684315491E+05       /* J = 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dyF =  /* dyF(:,1,:,1) ( units: m ) */
-(PID.TID 0000.0001)   128 @  3.126866438026091E+05              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  3.126866438026091E+05              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dyF =  /* dyF(1,:,1,:) ( units: m ) */
-(PID.TID 0000.0001)    64 @  3.126866438026091E+05              /* J =  1: 64 */
+(PID.TID 0000.0001)    32 @  3.126866438026091E+05              /* J =  1: 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dxG =  /* dxG(:,1,:,1) ( units: m ) */
-(PID.TID 0000.0001)   128 @  0.000000000000000E+00              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  0.000000000000000E+00              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dxG =  /* dxG(1,:,1,:) ( units: m ) */
 (PID.TID 0000.0001)                 0.000000000000000E+00,      /* J =  1 */
@@ -1781,48 +1712,16 @@
 (PID.TID 0000.0001)                 3.066784576202870E+05,      /* J = 29 */
 (PID.TID 0000.0001)                 3.093022830292655E+05,      /* J = 30 */
 (PID.TID 0000.0001)                 3.111809721467461E+05,      /* J = 31 */
-(PID.TID 0000.0001)                 3.123099990460912E+05,      /* J = 32 */
-(PID.TID 0000.0001)                 3.126866438026091E+05,      /* J = 33 */
-(PID.TID 0000.0001)                 3.123099990460912E+05,      /* J = 34 */
-(PID.TID 0000.0001)                 3.111809721467461E+05,      /* J = 35 */
-(PID.TID 0000.0001)                 3.093022830292655E+05,      /* J = 36 */
-(PID.TID 0000.0001)                 3.066784576202870E+05,      /* J = 37 */
-(PID.TID 0000.0001)                 3.033158169450409E+05,      /* J = 38 */
-(PID.TID 0000.0001)                 2.992224618994463E+05,      /* J = 39 */
-(PID.TID 0000.0001)                 2.944082537343438E+05,      /* J = 40 */
-(PID.TID 0000.0001)                 2.888847902988777E+05,      /* J = 41 */
-(PID.TID 0000.0001)                 2.826653781002625E+05,      /* J = 42 */
-(PID.TID 0000.0001)                 2.757650002472408E+05,      /* J = 43 */
-(PID.TID 0000.0001)                 2.682002803544621E+05,      /* J = 44 */
-(PID.TID 0000.0001)                 2.599894424947394E+05,      /* J = 45 */
-(PID.TID 0000.0001)                 2.511522672956614E+05,      /* J = 46 */
-(PID.TID 0000.0001)                 2.417100442863276E+05,      /* J = 47 */
-(PID.TID 0000.0001)                 2.316855206090085E+05,      /* J = 48 */
-(PID.TID 0000.0001)                 2.211028462192875E+05,      /* J = 49 */
-(PID.TID 0000.0001)                 2.099875157067021E+05,      /* J = 50 */
-(PID.TID 0000.0001)                 1.983663068760452E+05,      /* J = 51 */
-(PID.TID 0000.0001)                 1.862672162372875E+05,      /* J = 52 */
-(PID.TID 0000.0001)                 1.737193915595329E+05,      /* J = 53 */
-(PID.TID 0000.0001)                 1.607530616514898E+05,      /* J = 54 */
-(PID.TID 0000.0001)                 1.473994635376230E+05,      /* J = 55 */
-(PID.TID 0000.0001)                 1.336907672054259E+05,      /* J = 56 */
-(PID.TID 0000.0001)                 1.196599981051027E+05,      /* J = 57 */
-(PID.TID 0000.0001)                 1.053409575883663E+05,      /* J = 58 */
-(PID.TID 0000.0001)                 9.076814147802141E+04,      /* J = 59 */
-(PID.TID 0000.0001)                 7.597665696450579E+04,      /* J = 60 */
-(PID.TID 0000.0001)                 6.100213802959342E+04,      /* J = 61 */
-(PID.TID 0000.0001)                 4.588065960101153E+04,      /* J = 62 */
-(PID.TID 0000.0001)                 3.064865064477965E+04,      /* J = 63 */
-(PID.TID 0000.0001)                 1.534280640463982E+04       /* J = 64 */
+(PID.TID 0000.0001)                 3.123099990460912E+05       /* J = 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dyG =  /* dyG(:,1,:,1) ( units: m ) */
-(PID.TID 0000.0001)   128 @  3.126866438026091E+05              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  3.126866438026091E+05              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dyG =  /* dyG(1,:,1,:) ( units: m ) */
-(PID.TID 0000.0001)    64 @  3.126866438026091E+05              /* J =  1: 64 */
+(PID.TID 0000.0001)    32 @  3.126866438026091E+05              /* J =  1: 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dxC =  /* dxC(:,1,:,1) ( units: m ) */
-(PID.TID 0000.0001)   128 @  7.673714381622299E+03              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  7.673714381622299E+03              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dxC =  /* dxC(1,:,1,:) ( units: m ) */
 (PID.TID 0000.0001)                 7.673714381622299E+03,      /* J =  1 */
@@ -1856,47 +1755,16 @@
 (PID.TID 0000.0001)                 3.080831592123453E+05,      /* J = 29 */
 (PID.TID 0000.0001)                 3.103350947164461E+05,      /* J = 30 */
 (PID.TID 0000.0001)                 3.118394057952309E+05,      /* J = 31 */
-(PID.TID 0000.0001)     2 @  3.125924684315491E+05,             /* J = 32: 33 */
-(PID.TID 0000.0001)                 3.118394057952309E+05,      /* J = 34 */
-(PID.TID 0000.0001)                 3.103350947164461E+05,      /* J = 35 */
-(PID.TID 0000.0001)                 3.080831592123453E+05,      /* J = 36 */
-(PID.TID 0000.0001)                 3.050890243928043E+05,      /* J = 37 */
-(PID.TID 0000.0001)                 3.013599033908587E+05,      /* J = 38 */
-(PID.TID 0000.0001)                 2.969047799856344E+05,      /* J = 39 */
-(PID.TID 0000.0001)                 2.917343869596373E+05,      /* J = 40 */
-(PID.TID 0000.0001)                 2.858611802425402E+05,      /* J = 41 */
-(PID.TID 0000.0001)                 2.792993089037565E+05,      /* J = 42 */
-(PID.TID 0000.0001)                 2.720645810660936E+05,      /* J = 43 */
-(PID.TID 0000.0001)                 2.641744258225996E+05,      /* J = 44 */
-(PID.TID 0000.0001)                 2.556478512483520E+05,      /* J = 45 */
-(PID.TID 0000.0001)                 2.465053986083400E+05,      /* J = 46 */
-(PID.TID 0000.0001)                 2.367690928717577E+05,      /* J = 47 */
-(PID.TID 0000.0001)                 2.264623896519241E+05,      /* J = 48 */
-(PID.TID 0000.0001)                 2.156101186996563E+05,      /* J = 49 */
-(PID.TID 0000.0001)                 2.042384240862251E+05,      /* J = 50 */
-(PID.TID 0000.0001)                 1.923747012199971E+05,      /* J = 51 */
-(PID.TID 0000.0001)                 1.800475308484964E+05,      /* J = 52 */
-(PID.TID 0000.0001)                 1.672866102048804E+05,      /* J = 53 */
-(PID.TID 0000.0001)                 1.541226814647045E+05,      /* J = 54 */
-(PID.TID 0000.0001)                 1.405874576853274E+05,      /* J = 55 */
-(PID.TID 0000.0001)                 1.267135464063795E+05,      /* J = 56 */
-(PID.TID 0000.0001)                 1.125343710953429E+05,      /* J = 57 */
-(PID.TID 0000.0001)                 9.808409062749070E+04,      /* J = 58 */
-(PID.TID 0000.0001)                 8.339751699416524E+04,      /* J = 59 */
-(PID.TID 0000.0001)                 6.851003143764105E+04,      /* J = 60 */
-(PID.TID 0000.0001)                 5.345749921461356E+04,      /* J = 61 */
-(PID.TID 0000.0001)                 3.827618319365421E+04,      /* J = 62 */
-(PID.TID 0000.0001)                 2.300265649478360E+04,      /* J = 63 */
-(PID.TID 0000.0001)                 7.673714381622299E+03       /* J = 64 */
+(PID.TID 0000.0001)                 3.125924684315491E+05       /* J = 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dyC =  /* dyC(:,1,:,1) ( units: m ) */
-(PID.TID 0000.0001)   128 @  3.126866438026091E+05              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  3.126866438026091E+05              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dyC =  /* dyC(1,:,1,:) ( units: m ) */
-(PID.TID 0000.0001)    64 @  3.126866438026091E+05              /* J =  1: 64 */
+(PID.TID 0000.0001)    32 @  3.126866438026091E+05              /* J =  1: 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dxV =  /* dxV(:,1,:,1) ( units: m ) */
-(PID.TID 0000.0001)   128 @  0.000000000000000E+00              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  0.000000000000000E+00              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dxV =  /* dxV(1,:,1,:) ( units: m ) */
 (PID.TID 0000.0001)                 0.000000000000000E+00,      /* J =  1 */
@@ -1930,48 +1798,16 @@
 (PID.TID 0000.0001)                 3.066784576202870E+05,      /* J = 29 */
 (PID.TID 0000.0001)                 3.093022830292655E+05,      /* J = 30 */
 (PID.TID 0000.0001)                 3.111809721467461E+05,      /* J = 31 */
-(PID.TID 0000.0001)                 3.123099990460912E+05,      /* J = 32 */
-(PID.TID 0000.0001)                 3.126866438026091E+05,      /* J = 33 */
-(PID.TID 0000.0001)                 3.123099990460912E+05,      /* J = 34 */
-(PID.TID 0000.0001)                 3.111809721467461E+05,      /* J = 35 */
-(PID.TID 0000.0001)                 3.093022830292655E+05,      /* J = 36 */
-(PID.TID 0000.0001)                 3.066784576202870E+05,      /* J = 37 */
-(PID.TID 0000.0001)                 3.033158169450409E+05,      /* J = 38 */
-(PID.TID 0000.0001)                 2.992224618994463E+05,      /* J = 39 */
-(PID.TID 0000.0001)                 2.944082537343438E+05,      /* J = 40 */
-(PID.TID 0000.0001)                 2.888847902988777E+05,      /* J = 41 */
-(PID.TID 0000.0001)                 2.826653781002625E+05,      /* J = 42 */
-(PID.TID 0000.0001)                 2.757650002472408E+05,      /* J = 43 */
-(PID.TID 0000.0001)                 2.682002803544621E+05,      /* J = 44 */
-(PID.TID 0000.0001)                 2.599894424947394E+05,      /* J = 45 */
-(PID.TID 0000.0001)                 2.511522672956614E+05,      /* J = 46 */
-(PID.TID 0000.0001)                 2.417100442863276E+05,      /* J = 47 */
-(PID.TID 0000.0001)                 2.316855206090085E+05,      /* J = 48 */
-(PID.TID 0000.0001)                 2.211028462192875E+05,      /* J = 49 */
-(PID.TID 0000.0001)                 2.099875157067021E+05,      /* J = 50 */
-(PID.TID 0000.0001)                 1.983663068760452E+05,      /* J = 51 */
-(PID.TID 0000.0001)                 1.862672162372875E+05,      /* J = 52 */
-(PID.TID 0000.0001)                 1.737193915595329E+05,      /* J = 53 */
-(PID.TID 0000.0001)                 1.607530616514898E+05,      /* J = 54 */
-(PID.TID 0000.0001)                 1.473994635376230E+05,      /* J = 55 */
-(PID.TID 0000.0001)                 1.336907672054259E+05,      /* J = 56 */
-(PID.TID 0000.0001)                 1.196599981051027E+05,      /* J = 57 */
-(PID.TID 0000.0001)                 1.053409575883663E+05,      /* J = 58 */
-(PID.TID 0000.0001)                 9.076814147802141E+04,      /* J = 59 */
-(PID.TID 0000.0001)                 7.597665696450579E+04,      /* J = 60 */
-(PID.TID 0000.0001)                 6.100213802959342E+04,      /* J = 61 */
-(PID.TID 0000.0001)                 4.588065960101153E+04,      /* J = 62 */
-(PID.TID 0000.0001)                 3.064865064477965E+04,      /* J = 63 */
-(PID.TID 0000.0001)                 1.534280640463982E+04       /* J = 64 */
+(PID.TID 0000.0001)                 3.123099990460912E+05       /* J = 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dyU =  /* dyU(:,1,:,1) ( units: m ) */
-(PID.TID 0000.0001)   128 @  3.126866438026091E+05              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  3.126866438026091E+05              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) dyU =  /* dyU(1,:,1,:) ( units: m ) */
-(PID.TID 0000.0001)    64 @  3.126866438026091E+05              /* J =  1: 64 */
+(PID.TID 0000.0001)    32 @  3.126866438026091E+05              /* J =  1: 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) rA  =  /* rA (:,1,:,1) ( units: m^2 ) */
-(PID.TID 0000.0001)   128 @  2.399227099019018E+09              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  2.399227099019018E+09              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) rA  =  /* rA (1,:,1,:) ( units: m^2 ) */
 (PID.TID 0000.0001)                 2.399227099019018E+09,      /* J =  1 */
@@ -2005,41 +1841,10 @@
 (PID.TID 0000.0001)                 9.632381759006650E+10,      /* J = 29 */
 (PID.TID 0000.0001)                 9.702789705119698E+10,      /* J = 30 */
 (PID.TID 0000.0001)                 9.749822780969106E+10,      /* J = 31 */
-(PID.TID 0000.0001)     2 @  9.773367679755542E+10,             /* J = 32: 33 */
-(PID.TID 0000.0001)                 9.749822780969106E+10,      /* J = 34 */
-(PID.TID 0000.0001)                 9.702789705119698E+10,      /* J = 35 */
-(PID.TID 0000.0001)                 9.632381759006650E+10,      /* J = 36 */
-(PID.TID 0000.0001)                 9.538768561539165E+10,      /* J = 37 */
-(PID.TID 0000.0001)                 9.422175635109474E+10,      /* J = 38 */
-(PID.TID 0000.0001)                 9.282883862289705E+10,      /* J = 39 */
-(PID.TID 0000.0001)                 9.121228809161066E+10,      /* J = 40 */
-(PID.TID 0000.0001)                 8.937599916905872E+10,      /* J = 41 */
-(PID.TID 0000.0001)                 8.732439563609566E+10,      /* J = 42 */
-(PID.TID 0000.0001)                 8.506241998533159E+10,      /* J = 43 */
-(PID.TID 0000.0001)                 8.259552151423444E+10,      /* J = 44 */
-(PID.TID 0000.0001)                 7.992964319729683E+10,      /* J = 45 */
-(PID.TID 0000.0001)                 7.707120736888658E+10,      /* J = 46 */
-(PID.TID 0000.0001)                 7.402710025128452E+10,      /* J = 47 */
-(PID.TID 0000.0001)                 7.080465536516846E+10,      /* J = 48 */
-(PID.TID 0000.0001)                 6.741163586252303E+10,      /* J = 49 */
-(PID.TID 0000.0001)                 6.385621582452237E+10,      /* J = 50 */
-(PID.TID 0000.0001)                 6.014696056945659E+10,      /* J = 51 */
-(PID.TID 0000.0001)                 5.629280601812741E+10,      /* J = 52 */
-(PID.TID 0000.0001)                 5.230303716643333E+10,      /* J = 53 */
-(PID.TID 0000.0001)                 4.818726571700000E+10,      /* J = 54 */
-(PID.TID 0000.0001)                 4.395540692374860E+10,      /* J = 55 */
-(PID.TID 0000.0001)                 3.961765570517892E+10,      /* J = 56 */
-(PID.TID 0000.0001)                 3.518446208391881E+10,      /* J = 57 */
-(PID.TID 0000.0001)                 3.066650601170349E+10,      /* J = 58 */
-(PID.TID 0000.0001)                 2.607467164043704E+10,      /* J = 59 */
-(PID.TID 0000.0001)                 2.142002110131771E+10,      /* J = 60 */
-(PID.TID 0000.0001)                 1.671376785519299E+10,      /* J = 61 */
-(PID.TID 0000.0001)                 1.196724967835171E+10,      /* J = 62 */
-(PID.TID 0000.0001)                 7.191901348828056E+09,      /* J = 63 */
-(PID.TID 0000.0001)                 2.399227099019018E+09       /* J = 64 */
+(PID.TID 0000.0001)                 9.773367679755542E+10       /* J = 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) rAw =  /* rAw(:,1,:,1) ( units: m^2 ) */
-(PID.TID 0000.0001)   128 @  2.399227099019018E+09              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  2.399227099019018E+09              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) rAw =  /* rAw(1,:,1,:) ( units: m^2 ) */
 (PID.TID 0000.0001)                 2.399227099019018E+09,      /* J =  1 */
@@ -2073,41 +1878,10 @@
 (PID.TID 0000.0001)                 9.632381759006650E+10,      /* J = 29 */
 (PID.TID 0000.0001)                 9.702789705119698E+10,      /* J = 30 */
 (PID.TID 0000.0001)                 9.749822780969106E+10,      /* J = 31 */
-(PID.TID 0000.0001)     2 @  9.773367679755542E+10,             /* J = 32: 33 */
-(PID.TID 0000.0001)                 9.749822780969106E+10,      /* J = 34 */
-(PID.TID 0000.0001)                 9.702789705119698E+10,      /* J = 35 */
-(PID.TID 0000.0001)                 9.632381759006650E+10,      /* J = 36 */
-(PID.TID 0000.0001)                 9.538768561539165E+10,      /* J = 37 */
-(PID.TID 0000.0001)                 9.422175635109474E+10,      /* J = 38 */
-(PID.TID 0000.0001)                 9.282883862289705E+10,      /* J = 39 */
-(PID.TID 0000.0001)                 9.121228809161066E+10,      /* J = 40 */
-(PID.TID 0000.0001)                 8.937599916905872E+10,      /* J = 41 */
-(PID.TID 0000.0001)                 8.732439563609566E+10,      /* J = 42 */
-(PID.TID 0000.0001)                 8.506241998533159E+10,      /* J = 43 */
-(PID.TID 0000.0001)                 8.259552151423444E+10,      /* J = 44 */
-(PID.TID 0000.0001)                 7.992964319729683E+10,      /* J = 45 */
-(PID.TID 0000.0001)                 7.707120736888658E+10,      /* J = 46 */
-(PID.TID 0000.0001)                 7.402710025128452E+10,      /* J = 47 */
-(PID.TID 0000.0001)                 7.080465536516846E+10,      /* J = 48 */
-(PID.TID 0000.0001)                 6.741163586252303E+10,      /* J = 49 */
-(PID.TID 0000.0001)                 6.385621582452237E+10,      /* J = 50 */
-(PID.TID 0000.0001)                 6.014696056945659E+10,      /* J = 51 */
-(PID.TID 0000.0001)                 5.629280601812741E+10,      /* J = 52 */
-(PID.TID 0000.0001)                 5.230303716643333E+10,      /* J = 53 */
-(PID.TID 0000.0001)                 4.818726571700000E+10,      /* J = 54 */
-(PID.TID 0000.0001)                 4.395540692374860E+10,      /* J = 55 */
-(PID.TID 0000.0001)                 3.961765570517892E+10,      /* J = 56 */
-(PID.TID 0000.0001)                 3.518446208391881E+10,      /* J = 57 */
-(PID.TID 0000.0001)                 3.066650601170349E+10,      /* J = 58 */
-(PID.TID 0000.0001)                 2.607467164043704E+10,      /* J = 59 */
-(PID.TID 0000.0001)                 2.142002110131771E+10,      /* J = 60 */
-(PID.TID 0000.0001)                 1.671376785519299E+10,      /* J = 61 */
-(PID.TID 0000.0001)                 1.196724967835171E+10,      /* J = 62 */
-(PID.TID 0000.0001)                 7.191901348828056E+09,      /* J = 63 */
-(PID.TID 0000.0001)                 2.399227099019018E+09       /* J = 64 */
+(PID.TID 0000.0001)                 9.773367679755542E+10       /* J = 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) rAs =  /* rAs(:,1,:,1) ( units: m^2 ) */
-(PID.TID 0000.0001)   128 @  0.000000000000000E+00              /* I =  1:128 */
+(PID.TID 0000.0001)    64 @  0.000000000000000E+00              /* I =  1: 64 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) rAs =  /* rAs(1,:,1,:) ( units: m^2 ) */
 (PID.TID 0000.0001)                 0.000000000000000E+00,      /* J =  1 */
@@ -2141,42 +1915,19 @@
 (PID.TID 0000.0001)                 9.588463026068500E+10,      /* J = 29 */
 (PID.TID 0000.0001)                 9.670498305351135E+10,      /* J = 30 */
 (PID.TID 0000.0001)                 9.729236507180571E+10,      /* J = 31 */
-(PID.TID 0000.0001)                 9.764536126083739E+10,      /* J = 32 */
-(PID.TID 0000.0001)                 9.776312122186816E+10,      /* J = 33 */
-(PID.TID 0000.0001)                 9.764536126083739E+10,      /* J = 34 */
-(PID.TID 0000.0001)                 9.729236507180571E+10,      /* J = 35 */
-(PID.TID 0000.0001)                 9.670498305351135E+10,      /* J = 36 */
-(PID.TID 0000.0001)                 9.588463026068500E+10,      /* J = 37 */
-(PID.TID 0000.0001)                 9.483328299505896E+10,      /* J = 38 */
-(PID.TID 0000.0001)                 9.355347404428317E+10,      /* J = 39 */
-(PID.TID 0000.0001)                 9.204828658021815E+10,      /* J = 40 */
-(PID.TID 0000.0001)                 9.032134673130376E+10,      /* J = 41 */
-(PID.TID 0000.0001)                 8.837681484689812E+10,      /* J = 42 */
-(PID.TID 0000.0001)                 8.621937547463148E+10,      /* J = 43 */
-(PID.TID 0000.0001)                 8.385422607492096E+10,      /* J = 44 */
-(PID.TID 0000.0001)                 8.128706449983365E+10,      /* J = 45 */
-(PID.TID 0000.0001)                 7.852407526645966E+10,      /* J = 46 */
-(PID.TID 0000.0001)                 7.557191465787256E+10,      /* J = 47 */
-(PID.TID 0000.0001)                 7.243769468755632E+10,      /* J = 48 */
-(PID.TID 0000.0001)                 6.912896596594559E+10,      /* J = 49 */
-(PID.TID 0000.0001)                 6.565369951034003E+10,      /* J = 50 */
-(PID.TID 0000.0001)                 6.202026754202965E+10,      /* J = 51 */
-(PID.TID 0000.0001)                 5.823742331687641E+10,      /* J = 52 */
-(PID.TID 0000.0001)                 5.431428003795675E+10,      /* J = 53 */
-(PID.TID 0000.0001)                 5.026028890105701E+10,      /* J = 54 */
-(PID.TID 0000.0001)                 4.608521632591324E+10,      /* J = 55 */
-(PID.TID 0000.0001)                 4.179912042805190E+10,      /* J = 56 */
-(PID.TID 0000.0001)                 3.741232678790870E+10,      /* J = 57 */
-(PID.TID 0000.0001)                 3.293540357560110E+10,      /* J = 58 */
-(PID.TID 0000.0001)                 2.837913609127881E+10,      /* J = 59 */
-(PID.TID 0000.0001)                 2.375450078239423E+10,      /* J = 60 */
-(PID.TID 0000.0001)                 1.907263880047594E+10,      /* J = 61 */
-(PID.TID 0000.0001)                 1.434482916112175E+10,      /* J = 62 */
-(PID.TID 0000.0001)                 9.582461571859739E+09,      /* J = 63 */
-(PID.TID 0000.0001)                 4.797008993346594E+09       /* J = 64 */
+(PID.TID 0000.0001)                 9.764536126083739E+10       /* J = 32 */
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) globalArea = /* Integrated horizontal Area (m^2) */
 (PID.TID 0000.0001)                 3.303322488638320E+14
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) rAc_3dMean = /* 3-D Averaged grid-cell Area (m^2) */
+(PID.TID 0000.0001)                 7.602653622583694E+10
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) n2dWetPts = /* Number of wet surface points (-) */
+(PID.TID 0000.0001)                 4.447000000000000E+03
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) n3dWetPts = /* Number of wet grid points (-) */
+(PID.TID 0000.0001)                 5.567300000000000E+04
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) the_run_name = /* Name of this simulation */
 (PID.TID 0000.0001)               'Tutorial Biogeo'
@@ -2297,13 +2048,7 @@
 (PID.TID 0000.0001) PTRACERS_dumpFreq = /* Frequency^-1 for snapshot output (s) */
 (PID.TID 0000.0001)                 2.160000000000000E+05
 (PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) PTRACERS_taveFreq = /* Frequency^-1 for time-Aver. output (s) */
-(PID.TID 0000.0001)                 0.000000000000000E+00
-(PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) PTRACERS_useRecords = /* all tracers in 1 file */
-(PID.TID 0000.0001)                   F
-(PID.TID 0000.0001)     ;
-(PID.TID 0000.0001) PTRACERS_timeave_mnc = /* use MNC for Tave output */
 (PID.TID 0000.0001)                   F
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001) PTRACERS_snapshot_mnc = /* use MNC for snapshot output */
@@ -2741,6 +2486,41 @@
 (PID.TID 0000.0001)     ;
 (PID.TID 0000.0001)  -----------------------------------
 (PID.TID 0000.0001) GCHEM_CHECK  --> Starts to check GCHEM set-up
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // pkg/gchem configuration
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) //
+(PID.TID 0000.0001) useCFC = /* use pkg/cfc */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useDIC =  /* use pkg/dic */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useBLING = /* use pkg/bling */
+(PID.TID 0000.0001)                   T
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useSPOIL = /* use pkg/spoil */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) useDARWIN = /* use pkg/darwin */
+(PID.TID 0000.0001)                   F
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) nsubtime = /* number of sub-timesteps withing bgc-module */
+(PID.TID 0000.0001)                       1
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_ForcingPeriod = /* gchem forcing period (s) */
+(PID.TID 0000.0001)                 2.592000000000000E+06
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_ForcingCycle = /* period of gchem forcing cycle (s) */
+(PID.TID 0000.0001)                 3.110400000000000E+07
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) gchem_secondsPerYear = /* second in a year for light computations */
+(PID.TID 0000.0001)                 3.110400000000000E+07
+(PID.TID 0000.0001)     ;
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) // End of pkg/gchem config. summary
+(PID.TID 0000.0001) // =======================================================
+(PID.TID 0000.0001) 
 (PID.TID 0000.0001) GCHEM_CHECK  <-- Ends Normally
 (PID.TID 0000.0001) 
 (PID.TID 0000.0001) GAD_CHECK: #define ALLOW_GENERIC_ADVDIFF
@@ -2770,21 +2550,21 @@ listId=    1 ; file name: blingTracDiag
     8  |    8  |    432000.000000         0.000000 |  15
  levels:   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
  diag# | name   |   ipt  |  iMate | kLev|   count |   mate.C|           
-   217 |TRAC01  |      1 |      0 |  15 |       0 |
-   231 |TRAC02  |     16 |      0 |  15 |       0 |
-   245 |TRAC03  |     31 |      0 |  15 |       0 |
-   259 |TRAC04  |     46 |      0 |  15 |       0 |
-   273 |TRAC05  |     61 |      0 |  15 |       0 |
-   287 |TRAC06  |     76 |      0 |  15 |       0 |
-   301 |TRAC07  |     91 |      0 |  15 |       0 |
-   315 |TRAC08  |    106 |      0 |  15 |       0 |
+   221 |TRAC01  |      1 |      0 |  15 |       0 |
+   235 |TRAC02  |     16 |      0 |  15 |       0 |
+   249 |TRAC03  |     31 |      0 |  15 |       0 |
+   263 |TRAC04  |     46 |      0 |  15 |       0 |
+   277 |TRAC05  |     61 |      0 |  15 |       0 |
+   291 |TRAC06  |     76 |      0 |  15 |       0 |
+   305 |TRAC07  |     91 |      0 |  15 |       0 |
+   319 |TRAC08  |    106 |      0 |  15 |       0 |
 ------------------------------------------------------------------------
 listId=    2 ; file name: soundSpeedDiag
  nFlds, nActive,       freq     &     phase        , nLev               
     1  |    1  |     86400.000000         0.000000 |  15
  levels:   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15
  diag# | name   |   ipt  |  iMate | kLev|   count |   mate.C|           
-   109 |CSound  |    121 |      0 |  15 |       0 |
+   111 |CSound  |    121 |      0 |  15 |       0 |
 ------------------------------------------------------------------------
 Global & Regional Statistics diagnostics: Number of lists:     0
 ------------------------------------------------------------------------
@@ -2838,6 +2618,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) %MON dynstat_salt_mean            =   3.4716565199218E+01
 (PID.TID 0000.0001) %MON dynstat_salt_sd              =   2.9642246219911E-01
 (PID.TID 0000.0001) %MON dynstat_salt_del2            =   3.3126046363364E-04
+(PID.TID 0000.0001) %MON dynstat_sst_max              =   2.9350790023804E+01
+(PID.TID 0000.0001) %MON dynstat_sst_min              =  -1.6212055683136E+00
+(PID.TID 0000.0001) %MON dynstat_sst_mean             =   1.8559175438177E+01
+(PID.TID 0000.0001) %MON dynstat_sst_sd               =   9.1899404547793E+00
+(PID.TID 0000.0001) %MON dynstat_sst_del2             =   9.1996891134198E-03
+(PID.TID 0000.0001) %MON dynstat_sss_max              =   3.7393074035645E+01
+(PID.TID 0000.0001) %MON dynstat_sss_min              =   3.1641572952271E+01
+(PID.TID 0000.0001) %MON dynstat_sss_mean             =   3.4851082566264E+01
+(PID.TID 0000.0001) %MON dynstat_sss_sd               =   9.2790008905552E-01
+(PID.TID 0000.0001) %MON dynstat_sss_del2             =   2.5602844444273E-03
 (PID.TID 0000.0001) %MON forcing_qnet_max             =   4.4937911987305E+02
 (PID.TID 0000.0001) %MON forcing_qnet_min             =  -2.0417861938477E+02
 (PID.TID 0000.0001) %MON forcing_qnet_mean            =  -1.7498601459148E+01
@@ -2995,6 +2785,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) %MON dynstat_salt_mean            =   3.4716566202085E+01
 (PID.TID 0000.0001) %MON dynstat_salt_sd              =   2.9642750462648E-01
 (PID.TID 0000.0001) %MON dynstat_salt_del2            =   3.3103153553062E-04
+(PID.TID 0000.0001) %MON dynstat_sst_max              =   2.9359258671915E+01
+(PID.TID 0000.0001) %MON dynstat_sst_min              =  -1.6211126693975E+00
+(PID.TID 0000.0001) %MON dynstat_sst_mean             =   1.8560454880779E+01
+(PID.TID 0000.0001) %MON dynstat_sst_sd               =   9.1851914429531E+00
+(PID.TID 0000.0001) %MON dynstat_sst_del2             =   9.1678264970860E-03
+(PID.TID 0000.0001) %MON dynstat_sss_max              =   3.7393922636485E+01
+(PID.TID 0000.0001) %MON dynstat_sss_min              =   3.1640979745081E+01
+(PID.TID 0000.0001) %MON dynstat_sss_mean             =   3.4851250209240E+01
+(PID.TID 0000.0001) %MON dynstat_sss_sd               =   9.2822485799023E-01
+(PID.TID 0000.0001) %MON dynstat_sss_del2             =   2.5567093611345E-03
 (PID.TID 0000.0001) %MON forcing_qnet_max             =   4.5173381042480E+02
 (PID.TID 0000.0001) %MON forcing_qnet_min             =  -2.1320401000977E+02
 (PID.TID 0000.0001) %MON forcing_qnet_mean            =  -1.7651133920904E+01
@@ -3045,16 +2845,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3452019435188E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8059981243109E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008868443654E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6961215660236E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2676181195332E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3452019435160E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8059981080791E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008868434063E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6961218213736E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2676180805394E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3977542344670E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1285853512064E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062095518702E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1743570617453E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3428146758385E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1743570617802E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3428146758940E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7859394822342E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7116587973888E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7341138705396E-01
@@ -3129,6 +2929,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) %MON dynstat_salt_mean            =   3.4716514199315E+01
 (PID.TID 0000.0001) %MON dynstat_salt_sd              =   2.9645303725905E-01
 (PID.TID 0000.0001) %MON dynstat_salt_del2            =   3.2965869839244E-04
+(PID.TID 0000.0001) %MON dynstat_sst_max              =   2.9364002886513E+01
+(PID.TID 0000.0001) %MON dynstat_sst_min              =  -1.6208698870564E+00
+(PID.TID 0000.0001) %MON dynstat_sst_mean             =   1.8563282556248E+01
+(PID.TID 0000.0001) %MON dynstat_sst_sd               =   9.1785443860704E+00
+(PID.TID 0000.0001) %MON dynstat_sst_del2             =   8.9978800691348E-03
+(PID.TID 0000.0001) %MON dynstat_sss_max              =   3.7394530396254E+01
+(PID.TID 0000.0001) %MON dynstat_sss_min              =   3.1640255947005E+01
+(PID.TID 0000.0001) %MON dynstat_sss_mean             =   3.4851323191040E+01
+(PID.TID 0000.0001) %MON dynstat_sss_sd               =   9.2876341983791E-01
+(PID.TID 0000.0001) %MON dynstat_sss_del2             =   2.5445407522056E-03
 (PID.TID 0000.0001) %MON forcing_qnet_max             =   4.5165532073975E+02
 (PID.TID 0000.0001) %MON forcing_qnet_min             =  -2.1277729593913E+02
 (PID.TID 0000.0001) %MON forcing_qnet_mean            =  -1.7646049505512E+01
@@ -3179,16 +2989,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3451681593768E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058670045904E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008886600880E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6960282909183E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2428903227863E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3451681593716E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058669633700E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008886576360E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6960289437653E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2428902303572E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3977321596290E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1286454619499E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062086790593E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1743736847008E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3393304399967E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1743736847817E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3393304398482E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7817461289283E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7108251651298E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7341337572894E-01
@@ -3222,7 +3032,7 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // End MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
- Computing Diagnostic #   109 "CSound  " (list#  2) Parms "SMR     MR      ", Count=       2
+ Computing Diagnostic #   111 "CSound  " (list#  2) Parms "SMR     MR      ", Count=       2
  EXTERNAL_FIELDS_LOAD,         2 : iP,iLd,i0,i1=   12    1   12    1 ; Wght=  0.4666666667  0.5333333333
  BLING_FIELDS_LOAD,         2 : iP,iLd,i0,i1=   12    1   12    1 ; Wght=  0.4666666667  0.5333333333
  cg2d: Sum(rhs),rhsMax =  -2.27373675443232E-13  3.24238547970697E+00
@@ -3264,6 +3074,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) %MON dynstat_salt_mean            =   3.4716433143726E+01
 (PID.TID 0000.0001) %MON dynstat_salt_sd              =   2.9649122753174E-01
 (PID.TID 0000.0001) %MON dynstat_salt_del2            =   3.2856573304784E-04
+(PID.TID 0000.0001) %MON dynstat_sst_max              =   2.9368173830855E+01
+(PID.TID 0000.0001) %MON dynstat_sst_min              =  -1.6205558099839E+00
+(PID.TID 0000.0001) %MON dynstat_sst_mean             =   1.8565956819526E+01
+(PID.TID 0000.0001) %MON dynstat_sst_sd               =   9.1706090443471E+00
+(PID.TID 0000.0001) %MON dynstat_sst_del2             =   8.8675069513933E-03
+(PID.TID 0000.0001) %MON dynstat_sss_max              =   3.7395105998715E+01
+(PID.TID 0000.0001) %MON dynstat_sss_min              =   3.1639469095623E+01
+(PID.TID 0000.0001) %MON dynstat_sss_mean             =   3.4851336124149E+01
+(PID.TID 0000.0001) %MON dynstat_sss_sd               =   9.2942409547975E-01
+(PID.TID 0000.0001) %MON dynstat_sss_del2             =   2.5353134650865E-03
 (PID.TID 0000.0001) %MON forcing_qnet_max             =   4.5157683105469E+02
 (PID.TID 0000.0001) %MON forcing_qnet_min             =  -2.1235058186849E+02
 (PID.TID 0000.0001) %MON forcing_qnet_mean            =  -1.7640965090120E+01
@@ -3314,16 +3134,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3451337852242E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058069249345E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008926501541E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6952740592422E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2112343093538E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3451337852169E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058068573743E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008926461220E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6952751324532E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.2112341725536E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3976888037187E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1284622379484E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062067594252E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1745226324532E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3335510724756E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1745226325754E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3335510722354E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7777455295446E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7112364008100E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7341693244005E-01
@@ -3398,6 +3218,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) %MON dynstat_salt_mean            =   3.4716328149143E+01
 (PID.TID 0000.0001) %MON dynstat_salt_sd              =   2.9653849419305E-01
 (PID.TID 0000.0001) %MON dynstat_salt_del2            =   3.2792537317928E-04
+(PID.TID 0000.0001) %MON dynstat_sst_max              =   2.9373204423828E+01
+(PID.TID 0000.0001) %MON dynstat_sst_min              =  -1.6292814520187E+00
+(PID.TID 0000.0001) %MON dynstat_sst_mean             =   1.8567921438694E+01
+(PID.TID 0000.0001) %MON dynstat_sst_sd               =   9.1613280737978E+00
+(PID.TID 0000.0001) %MON dynstat_sst_del2             =   8.7965172537257E-03
+(PID.TID 0000.0001) %MON dynstat_sss_max              =   3.7395702184324E+01
+(PID.TID 0000.0001) %MON dynstat_sss_min              =   3.1638633358095E+01
+(PID.TID 0000.0001) %MON dynstat_sss_mean             =   3.4851297879879E+01
+(PID.TID 0000.0001) %MON dynstat_sss_sd               =   9.3017710834421E-01
+(PID.TID 0000.0001) %MON dynstat_sss_del2             =   2.5310005828209E-03
 (PID.TID 0000.0001) %MON forcing_qnet_max             =   4.5149834136963E+02
 (PID.TID 0000.0001) %MON forcing_qnet_min             =  -2.1192386779785E+02
 (PID.TID 0000.0001) %MON forcing_qnet_mean            =  -1.7635880674728E+01
@@ -3448,16 +3278,16 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // Begin MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
-(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3450950152470E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058275380499E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008983856261E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6940455317271E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.1839992303961E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer01_max        =   2.3450950152376E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_min        =   1.8058274440564E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_mean       =   2.2008983799990E+00
+(PID.TID 0000.0001) %MON trcstat_ptracer01_sd         =   7.6940470285418E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer01_del2       =   4.1839990540069E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer02_max        =   2.3976496794389E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_min        =   2.1282479300592E+00
 (PID.TID 0000.0001) %MON trcstat_ptracer02_mean       =   2.3062039786166E+00
-(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1747782214815E-02
-(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3275219595436E-05
+(PID.TID 0000.0001) %MON trcstat_ptracer02_sd         =   4.1747782216421E-02
+(PID.TID 0000.0001) %MON trcstat_ptracer02_del2       =   2.3275219593297E-05
 (PID.TID 0000.0001) %MON trcstat_ptracer03_max        =   4.7739130298064E-01
 (PID.TID 0000.0001) %MON trcstat_ptracer03_min        =   1.7105372116531E-03
 (PID.TID 0000.0001) %MON trcstat_ptracer03_mean       =   1.7342194072077E-01
@@ -3491,150 +3321,150 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) // =======================================================
 (PID.TID 0000.0001) // End MONITOR ptracer field statistics
 (PID.TID 0000.0001) // =======================================================
- Computing Diagnostic #   109 "CSound  " (list#  2) Parms "SMR     MR      ", Count=       2
+ Computing Diagnostic #   111 "CSound  " (list#  2) Parms "SMR     MR      ", Count=       2
 (PID.TID 0000.0001) %CHECKPOINT         4 ckptA
 (PID.TID 0000.0001)   Seconds in section "ALL                    [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:   15.724800353869796
-(PID.TID 0000.0001)         System time:  0.76682398468255997
-(PID.TID 0000.0001)     Wall clock time:   16.785887956619263
+(PID.TID 0000.0001)           User time:   1.9663368836045265
+(PID.TID 0000.0001)         System time:   3.4100003540515900E-002
+(PID.TID 0000.0001)     Wall clock time:   2.1289029121398926
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "INITIALISE_FIXED       [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:  0.22280899714678526
-(PID.TID 0000.0001)         System time:   1.9404999446123838E-002
-(PID.TID 0000.0001)     Wall clock time:  0.26756310462951660
+(PID.TID 0000.0001)           User time:   2.9552001506090164E-002
+(PID.TID 0000.0001)         System time:   5.3490027785301208E-003
+(PID.TID 0000.0001)     Wall clock time:   8.4197998046875000E-002
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "THE_MAIN_LOOP          [THE_MODEL_MAIN]":
-(PID.TID 0000.0001)           User time:   15.501927718520164
-(PID.TID 0000.0001)         System time:  0.74740297161042690
-(PID.TID 0000.0001)     Wall clock time:   16.518265962600708
+(PID.TID 0000.0001)           User time:   1.9367760717868805
+(PID.TID 0000.0001)         System time:   2.8741002082824707E-002
+(PID.TID 0000.0001)     Wall clock time:   2.0446908473968506
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "INITIALISE_VARIA    [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:  0.95989803969860077
-(PID.TID 0000.0001)         System time:  0.20406000688672066
-(PID.TID 0000.0001)     Wall clock time:   1.3858199119567871
+(PID.TID 0000.0001)           User time:  0.14321099966764450
+(PID.TID 0000.0001)         System time:   8.5559934377670288E-003
+(PID.TID 0000.0001)     Wall clock time:  0.17161393165588379
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "MAIN LOOP           [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:   14.542002081871033
-(PID.TID 0000.0001)         System time:  0.54333996772766113
-(PID.TID 0000.0001)     Wall clock time:   15.132416009902954
+(PID.TID 0000.0001)           User time:   1.7935510128736496
+(PID.TID 0000.0001)         System time:   2.0179003477096558E-002
+(PID.TID 0000.0001)     Wall clock time:   1.8730518817901611
 (PID.TID 0000.0001)          No. starts:           1
 (PID.TID 0000.0001)           No. stops:           1
 (PID.TID 0000.0001)   Seconds in section "MAIN_DO_LOOP        [THE_MAIN_LOOP]":
-(PID.TID 0000.0001)           User time:   14.541962146759033
-(PID.TID 0000.0001)         System time:  0.54333797097206116
-(PID.TID 0000.0001)     Wall clock time:   15.132371902465820
+(PID.TID 0000.0001)           User time:   1.7935300320386887
+(PID.TID 0000.0001)         System time:   2.0176000893115997E-002
+(PID.TID 0000.0001)     Wall clock time:   1.8730292320251465
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "FORWARD_STEP        [MAIN_DO_LOOP]":
-(PID.TID 0000.0001)           User time:   14.541891336441040
-(PID.TID 0000.0001)         System time:  0.54333405196666718
-(PID.TID 0000.0001)     Wall clock time:   15.132298946380615
+(PID.TID 0000.0001)           User time:   1.7934950143098831
+(PID.TID 0000.0001)         System time:   2.0175002515316010E-002
+(PID.TID 0000.0001)     Wall clock time:   1.8729939460754395
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_STATEVARS_DIAGS  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   5.3872823715209961E-002
-(PID.TID 0000.0001)         System time:   1.1790946125984192E-002
-(PID.TID 0000.0001)     Wall clock time:   6.5691947937011719E-002
+(PID.TID 0000.0001)           User time:   6.9801956415176392E-003
+(PID.TID 0000.0001)         System time:   1.6994774341583252E-005
+(PID.TID 0000.0001)     Wall clock time:   7.0378780364990234E-003
 (PID.TID 0000.0001)          No. starts:           8
 (PID.TID 0000.0001)           No. stops:           8
 (PID.TID 0000.0001)   Seconds in section "LOAD_FIELDS_DRIVER  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   1.4948248863220215E-002
-(PID.TID 0000.0001)         System time:   1.1006996035575867E-002
-(PID.TID 0000.0001)     Wall clock time:   5.8367013931274414E-002
+(PID.TID 0000.0001)           User time:   2.8750896453857422E-003
+(PID.TID 0000.0001)         System time:   1.8720030784606934E-003
+(PID.TID 0000.0001)     Wall clock time:   5.2003860473632812E-003
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "EXTERNAL_FLDS_LOAD [LOAD_FLDS_DRIVER]":
-(PID.TID 0000.0001)           User time:   1.0598063468933105E-002
-(PID.TID 0000.0001)         System time:   3.7699788808822632E-003
-(PID.TID 0000.0001)     Wall clock time:   3.1095504760742188E-002
+(PID.TID 0000.0001)           User time:   1.5138685703277588E-003
+(PID.TID 0000.0001)         System time:   9.0699642896652222E-004
+(PID.TID 0000.0001)     Wall clock time:   2.5017261505126953E-003
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_ATMOSPHERIC_PHYS [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   3.4093856811523438E-005
-(PID.TID 0000.0001)         System time:   2.0116567611694336E-006
-(PID.TID 0000.0001)     Wall clock time:   3.8146972656250000E-005
+(PID.TID 0000.0001)           User time:   1.9952654838562012E-005
+(PID.TID 0000.0001)         System time:   3.0025839805603027E-006
+(PID.TID 0000.0001)     Wall clock time:   2.0980834960937500E-005
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_OCEANIC_PHYS     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.60956907272338867
-(PID.TID 0000.0001)         System time:   1.2374013662338257E-002
-(PID.TID 0000.0001)     Wall clock time:  0.62272191047668457
+(PID.TID 0000.0001)           User time:   8.3641037344932556E-002
+(PID.TID 0000.0001)         System time:   9.9099427461624146E-004
+(PID.TID 0000.0001)     Wall clock time:   8.5121154785156250E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "THERMODYNAMICS      [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   8.3146992921829224
-(PID.TID 0000.0001)         System time:  0.18791204690933228
-(PID.TID 0000.0001)     Wall clock time:   8.5129053592681885
+(PID.TID 0000.0001)           User time:   1.0414900630712509
+(PID.TID 0000.0001)         System time:   3.2280012965202332E-003
+(PID.TID 0000.0001)     Wall clock time:   1.0496160984039307
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DYNAMICS            [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   1.9941539764404297
-(PID.TID 0000.0001)         System time:   8.0086082220077515E-002
-(PID.TID 0000.0001)     Wall clock time:   2.0762689113616943
+(PID.TID 0000.0001)           User time:  0.24191802740097046
+(PID.TID 0000.0001)         System time:   2.0400434732437134E-004
+(PID.TID 0000.0001)     Wall clock time:  0.24326276779174805
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "SOLVE_FOR_PRESSURE  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.28816032409667969
-(PID.TID 0000.0001)         System time:   1.1003017425537109E-004
-(PID.TID 0000.0001)     Wall clock time:  0.28833007812500000
+(PID.TID 0000.0001)           User time:   3.6630213260650635E-002
+(PID.TID 0000.0001)         System time:   9.9299848079681396E-004
+(PID.TID 0000.0001)     Wall clock time:   3.7786960601806641E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "MOM_CORRECTION_STEP [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   5.0355195999145508E-002
-(PID.TID 0000.0001)         System time:   1.5300512313842773E-004
-(PID.TID 0000.0001)     Wall clock time:   5.0515174865722656E-002
+(PID.TID 0000.0001)           User time:   6.5169930458068848E-003
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   6.5550804138183594E-003
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "INTEGR_CONTINUITY   [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   5.7181119918823242E-002
-(PID.TID 0000.0001)         System time:   4.0269494056701660E-003
-(PID.TID 0000.0001)     Wall clock time:   6.1214208602905273E-002
+(PID.TID 0000.0001)           User time:   6.5429210662841797E-003
+(PID.TID 0000.0001)         System time:   9.3996524810791016E-005
+(PID.TID 0000.0001)     Wall clock time:   6.6640377044677734E-003
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "TRC_CORRECTION_STEP [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   3.8146972656250000E-005
-(PID.TID 0000.0001)         System time:   1.0132789611816406E-006
-(PID.TID 0000.0001)     Wall clock time:   3.7193298339843750E-005
+(PID.TID 0000.0001)           User time:   1.6033649444580078E-005
+(PID.TID 0000.0001)         System time:   1.9967555999755859E-006
+(PID.TID 0000.0001)     Wall clock time:   1.9073486328125000E-005
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "GCHEM_FORCING_SEP  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   1.9271049499511719
-(PID.TID 0000.0001)         System time:   9.5773071050643921E-002
-(PID.TID 0000.0001)     Wall clock time:   2.0236961841583252
+(PID.TID 0000.0001)           User time:  0.18791401386260986
+(PID.TID 0000.0001)         System time:   9.4699859619140625E-004
+(PID.TID 0000.0001)     Wall clock time:  0.18976807594299316
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "BLOCKING_EXCHANGES  [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.10857105255126953
-(PID.TID 0000.0001)         System time:   4.2249858379364014E-003
-(PID.TID 0000.0001)     Wall clock time:  0.11281061172485352
+(PID.TID 0000.0001)           User time:   4.4183135032653809E-002
+(PID.TID 0000.0001)         System time:   1.9006431102752686E-005
+(PID.TID 0000.0001)     Wall clock time:   4.4398069381713867E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "MONITOR             [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.54029703140258789
-(PID.TID 0000.0001)         System time:   7.7690482139587402E-003
-(PID.TID 0000.0001)     Wall clock time:  0.54883217811584473
+(PID.TID 0000.0001)           User time:   5.9851884841918945E-002
+(PID.TID 0000.0001)         System time:   1.4998018741607666E-005
+(PID.TID 0000.0001)     Wall clock time:   6.0147762298583984E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_THE_MODEL_IO     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.46396970748901367
-(PID.TID 0000.0001)         System time:   5.2009999752044678E-002
-(PID.TID 0000.0001)     Wall clock time:  0.51599001884460449
+(PID.TID 0000.0001)           User time:   6.1834096908569336E-002
+(PID.TID 0000.0001)         System time:   1.8709972500801086E-003
+(PID.TID 0000.0001)     Wall clock time:   9.1675281524658203E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "PTRACERS_RESET      [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:   4.7206878662109375E-005
-(PID.TID 0000.0001)         System time:   2.0265579223632812E-006
-(PID.TID 0000.0001)     Wall clock time:   5.0306320190429688E-005
+(PID.TID 0000.0001)           User time:   2.0027160644531250E-005
+(PID.TID 0000.0001)         System time:   0.0000000000000000
+(PID.TID 0000.0001)     Wall clock time:   1.9073486328125000E-005
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001)   Seconds in section "DO_WRITE_PICKUP     [FORWARD_STEP]":
-(PID.TID 0000.0001)           User time:  0.11787557601928711
-(PID.TID 0000.0001)         System time:   7.6048016548156738E-002
-(PID.TID 0000.0001)     Wall clock time:  0.19393420219421387
+(PID.TID 0000.0001)           User time:   1.2661099433898926E-002
+(PID.TID 0000.0001)         System time:   9.8930001258850098E-003
+(PID.TID 0000.0001)     Wall clock time:   4.5341730117797852E-002
 (PID.TID 0000.0001)          No. starts:           4
 (PID.TID 0000.0001)           No. stops:           4
 (PID.TID 0000.0001) // ======================================================
@@ -3651,43 +3481,10 @@ Global & Regional Statistics diagnostics: Number of lists:     0
 (PID.TID 0000.0001) //            Min. Y spins =     1000000000
 (PID.TID 0000.0001) //          Total. Y spins =              0
 (PID.TID 0000.0001) //            Avg. Y spins =       0.00E+00
-(PID.TID 0000.0001) // o Tile number: 000002
-(PID.TID 0000.0001) //         No. X exchanges =              0
-(PID.TID 0000.0001) //            Max. X spins =              0
-(PID.TID 0000.0001) //            Min. X spins =     1000000000
-(PID.TID 0000.0001) //          Total. X spins =              0
-(PID.TID 0000.0001) //            Avg. X spins =       0.00E+00
-(PID.TID 0000.0001) //         No. Y exchanges =              0
-(PID.TID 0000.0001) //            Max. Y spins =              0
-(PID.TID 0000.0001) //            Min. Y spins =     1000000000
-(PID.TID 0000.0001) //          Total. Y spins =              0
-(PID.TID 0000.0001) //            Avg. Y spins =       0.00E+00
-(PID.TID 0000.0001) // o Tile number: 000003
-(PID.TID 0000.0001) //         No. X exchanges =              0
-(PID.TID 0000.0001) //            Max. X spins =              0
-(PID.TID 0000.0001) //            Min. X spins =     1000000000
-(PID.TID 0000.0001) //          Total. X spins =              0
-(PID.TID 0000.0001) //            Avg. X spins =       0.00E+00
-(PID.TID 0000.0001) //         No. Y exchanges =              0
-(PID.TID 0000.0001) //            Max. Y spins =              0
-(PID.TID 0000.0001) //            Min. Y spins =     1000000000
-(PID.TID 0000.0001) //          Total. Y spins =              0
-(PID.TID 0000.0001) //            Avg. Y spins =       0.00E+00
-(PID.TID 0000.0001) // o Tile number: 000004
-(PID.TID 0000.0001) //         No. X exchanges =              0
-(PID.TID 0000.0001) //            Max. X spins =              0
-(PID.TID 0000.0001) //            Min. X spins =     1000000000
-(PID.TID 0000.0001) //          Total. X spins =              0
-(PID.TID 0000.0001) //            Avg. X spins =       0.00E+00
-(PID.TID 0000.0001) //         No. Y exchanges =              0
-(PID.TID 0000.0001) //            Max. Y spins =              0
-(PID.TID 0000.0001) //            Min. Y spins =     1000000000
-(PID.TID 0000.0001) //          Total. Y spins =              0
-(PID.TID 0000.0001) //            Avg. Y spins =       0.00E+00
 (PID.TID 0000.0001) // o Thread number: 000001
-(PID.TID 0000.0001) //            No. barriers =           2864
+(PID.TID 0000.0001) //            No. barriers =           3010
 (PID.TID 0000.0001) //      Max. barrier spins =              1
 (PID.TID 0000.0001) //      Min. barrier spins =              1
-(PID.TID 0000.0001) //     Total barrier spins =           2864
+(PID.TID 0000.0001) //     Total barrier spins =           3010
 (PID.TID 0000.0001) //      Avg. barrier spins =       1.00E+00
 PROGRAM MAIN: Execution ended Normally
