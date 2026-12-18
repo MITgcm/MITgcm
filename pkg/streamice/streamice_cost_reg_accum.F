@@ -76,26 +76,26 @@ C--   Calculate cost function on tile of this instance
              bglenval = B_glen(i,j,bi,bj)
 
              cfricvalp1 = C_basal_friction(i+1,j,bi,bj)
-             dCdx = (Cfricvalp1-cfricval)/
-     &              (dxC(i+1,j,bi,bj))
+             dCdx = (Cfricvalp1-cfricval) *
+     &              recip_dxC(i+1,j,bi,bj)
              cfricvalp1 = C_basal_friction(i,j+1,bi,bj)
-             dCdy = (Cfricvalp1-cfricval)/
-     &              (dxC(i,j+1,bi,bj))
+             dCdy = (Cfricvalp1-cfricval) *
+     &              recip_dyC(i,j+1,bi,bj)
 
              bglenvalp1 = B_glen(i+1,j,bi,bj)
              dBdx = (bglenvalp1-
-     &               bglenval) /
-     &              (dxC(i+1,j,bi,bj))
+     &               bglenval) *
+     &               recip_dxC(i+1,j,bi,bj)
              bglenvalp1 = B_glen(i,j+1,bi,bj)
              dBdy = (bglenvalp1-
-     &               bglenval) /
-     &               (dyC(i,j+1,bi,bj))
+     &               bglenval) *
+     &               recip_dyC(i,j+1,bi,bj)
              dMdx = (streamice_bdot_maxmelt_v(i+1,j,bi,bj)-
-     &               streamice_bdot_maxmelt_v(i,j,bi,bj)) /
-     &              (dxC(i+1,j,bi,bj))
+     &               streamice_bdot_maxmelt_v(i,j,bi,bj)) *
+     &               recip_dxC(i+1,j,bi,bj)
              dMdy = (streamice_bdot_maxmelt_v(i,j+1,bi,bj)-
-     &               streamice_bdot_maxmelt_v(i,j,bi,bj)) /
-     &              (dyC(i+1,j,bi,bj))
+     &               streamice_bdot_maxmelt_v(i,j,bi,bj)) *
+     &               recip_dyC(i,j+1,bi,bj)
 
              if (streamice_hmask(i,j,bi,bj).eq.1.0) then
 

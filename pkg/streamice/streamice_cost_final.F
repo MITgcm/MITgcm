@@ -142,27 +142,27 @@ C--   Calculate cost function on tile of this instance
               bglenval = B_glen(i,j,bi,bj)
 
               cfricvalp1 = C_basal_friction(i+1,j,bi,bj)
-              dCdx = (Cfricvalp1-cfricval)/
-     &              (dxC(i+1,j,bi,bj))
+              dCdx = (Cfricvalp1-cfricval) *
+     &               recip_dxC(i+1,j,bi,bj)
               cfricvalp1 = C_basal_friction(i,j+1,bi,bj)
-              dCdy = (Cfricvalp1-cfricval)/
-     &              (dxC(i,j+1,bi,bj))
+              dCdy = (Cfricvalp1-cfricval) *
+     &               recip_dyC(i,j+1,bi,bj)
 
               bglenvalp1 = B_glen(i+1,j,bi,bj)
               dBdx = (bglenvalp1-
-     &               bglenval) /
-     &              (dxC(i+1,j,bi,bj))
+     &               bglenval) *
+     &               recip_dxC(i+1,j,bi,bj)
               bglenvalp1 = B_glen(i,j+1,bi,bj)
               dBdy = (bglenvalp1-
-     &               bglenval) /
-     &               (dyC(i,j+1,bi,bj))
+     &               bglenval) *
+     &               recip_dyC(i,j+1,bi,bj)
 
               dRdx = (R_low_si(i+1,j,bi,bj)-
-     &               R_low_si(i,j,bi,bj)) /
-     &              (dxC(i+1,j,bi,bj))
+     &               R_low_si(i,j,bi,bj)) *
+     &               recip_dxC(i+1,j,bi,bj)
               dRdy = (R_low_si(i,j+1,bi,bj)-
-     &               R_low_si(i,j,bi,bj)) /
-     &               (dyC(i,j+1,bi,bj))
+     &               R_low_si(i,j,bi,bj)) *
+     &               recip_dyC(i,j+1,bi,bj)
 
 #ifdef ALLOW_STREAMICE_TC_COST
              endif
