@@ -3,6 +3,9 @@
 #ifdef ALLOW_AUTODIFF
 # include "AUTODIFF_OPTIONS.h"
 #endif
+#ifdef ALLOW_TAPENADE
+# include "TAPENADE_OPTIONS.h"
+#endif
 #ifdef ALLOW_GENERIC_ADVDIFF
 # include "GAD_OPTIONS.h"
 #endif
@@ -612,6 +615,12 @@ C--         choice of the 3-tupel ( nchklev_1, nchklev_2, nchklev_3 ).
 
 # else /* ALLOW_TAMC_CHECKPOINTING  undefined */
 C++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#  ifdef ALLOW_TAPENADE_BINOMIAL_CKP
+C--   Tapenade directive (must immediately precede the time-stepping loop):
+C     binomial checkpointing with: sequence length + 1, max number of
+C     snapshots, index of first iteration.
+C$AD BINOMIAL-CKP nTimeSteps+1 TAP_BINOMIAL_NSNAP 1
+#  endif
       DO iloop = 1, nTimeSteps
 # endif /* ALLOW_TAMC_CHECKPOINTING */
 #else /* ALLOW_AUTODIFF undefined */
