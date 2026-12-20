@@ -1461,6 +1461,8 @@ AUTODIFF_PKG_USED=f
 AD_OPTFILE=
 TAPENADE=
 TAPENADECMD=tapenade
+TAP_INCLUDE_SRC=
+TAP_INCLUDE_DIR=
 TAPENADE_FLAGS=
 TAP_EXTRA=
 CAT_SRC_FOR_TAF=1
@@ -2845,6 +2847,7 @@ fi
 rm -f $TMP.links/foo
 
 if test "x$TAPENADE" != x ; then
+    #  for Tapenade only, find unique "dontTransform" file of exclusion
     TAP_DONT_TRANSFORM="/dev/null"
     TAPTOOLS="$TOOLSDIR/TAP_support"
     echo "  looking for dontTransform file:  "
@@ -2856,6 +2859,11 @@ if test "x$TAPENADE" != x ; then
 	fi
     done
     echo "   TAPENADE exceptions:  "
+    #  for Tapenade only, add TAP_INCLUDE_DIR to INCLUDEDIRS list:
+    if test "x$TAP_INCLUDE_DIR" != x -a "x$TAP_INCLUDE_SRC" != x ; then
+	INCLUDEDIRS="$INCLUDEDIRS $TAP_INCLUDE_DIR"
+	INCLUDEDIRSMK="$INCLUDEDIRSMK $TAP_INCLUDE_DIR"
+    fi
 fi
 
 echo "# This section creates symbolic links" > $TMP.srclinks
@@ -2874,11 +2882,12 @@ for d in $alldirs ; do
     dmk=${alldirsmk[${nd}]}
     nd=$((${nd}+1))
     deplist=
-    sfiles=`( cd $d; echo *.[h,c,F] *.flow )`
-    sfiles=`( echo $sfiles; cd $d; echo *.F90 )`
-#   if test "x$TAPENADE" != x ; then
-#	sfiles=`( echo $sfiles | grep -v _cb2m\. )`
-#   fi
+    if test "x$TAPENADE" != x -a $d = $TAP_INCLUDE_DIR ; then
+	sfiles=`( cd $d; ls $TAP_INCLUDE_SRC 2> /dev/null )`
+    else
+	sfiles=`( cd $d; echo *.[h,c,F] *.flow )`
+	sfiles=`( echo $sfiles; cd $d; echo *.F90 )`
+    fi
     for sf in $sfiles ; do
 	if test ! -r "$TMP.links/$sf" ; then
 	    if test -f "$d/$sf" ; then
