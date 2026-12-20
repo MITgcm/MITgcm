@@ -1,0 +1,21 @@
+output was generated using the default test/verification run, with the following data.dic:
+# DIC parameters 
+ &ABIOTIC_PARMS
+ &
+
+ &BIOTIC_PARMS
+  alphaUniform = 0.97e-10,
+  rainRatioUniform = 5.e-2,
+  KRemin = 0.95,
+ &
+
+ &DIC_FORCING
+  dic_int1 = 1,
+  dic_pco2 = 0.00027799999224953353,
+  DIC_iceFile='fice.bin',
+  DIC_windFile='tren_speed.bin',
+  DIC_silicaFile='sillev1.bin',
+ &
+
+dic_pCO2 is set to the 32-bit round off value for the 64-bit number 278.e-6 since exf_iprec = 32 and the internal dic_pCO2 and atmospco2 variables are both 64-bit. Setting an EXF file with 278.e-6 therefore fails (read in as 32-bit and compared to a 64-bit output), but comparing against a run with dic_pco2 = 0.00027799999224953353 passes (both 32-bit input and 64-bit internals have the same value)
+
