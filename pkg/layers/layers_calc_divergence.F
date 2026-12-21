@@ -25,6 +25,9 @@ C     == Global variables ===
 #include "FFIELDS.h"
 #include "LAYERS_SIZE.h"
 #include "LAYERS.h"
+#ifdef ALLOW_SHELFICE
+# include "SHELFICE.h"
+#endif
 
 C !INPUT PARAMETERS:
 C     myThid    :: my Thread Id number
@@ -38,6 +41,8 @@ C     bi, bj   :: tile indices
 C     i,j      :: horizontal indices
 C     k        :: vertical index for model grid
 C     kp1      :: vertical index plus one
+C     ksrf     :: vertical index of surface
+C     iTracer  :: tracer index (currently 1 or 2)
 C     maskKp1  :: mask for kp1 level
 C     fluxFac  :: scaling factor for converting surface flux to tendency
 C     locVar   :: local 2-D array for horizontal (1-D) flux divergence
@@ -45,32 +50,35 @@ C     recVol   :: local 2-D array for volume reciprocal
 
       INTEGER bi, bj
       INTEGER i, j
-      INTEGER k, kp1, iTracer
+      INTEGER k, kp1, ksrf, iTracer
       _RL fluxFac(2), maskKp1
       _RL locVar(1-OLx:sNx+OLx,1-OLy:sNy+OLy)
       _RL recVol(1-OLx:sNx+OLx,1-OLy:sNy+OLy)
 c     CHARACTER*(MAX_LEN_MBUF) msgBuf
 
-C --  These factors convert the units of TFLUX and SFLUX diagnostics
-C --  back to surfaceForcingT and surfaceForcingS units
+C--   These factors convert the units of TFLUX and SFLUX diagnostics
+C--   back to surfaceForcingT and surfaceForcingS units
       fluxFac(1) = mass2rUnit/HeatCapacity_Cp
       fluxFac(2) = mass2rUnit
+
+      ksrf = 1
+      IF ( usingPcoords ) ksrf = Nr
 
       DO bj = myByLo(myThid), myByHi(myThid)
        DO bi = myBxLo(myThid), myBxHi(myThid)
         DO iTracer = 1,2
 
-          k = 1
-C    <==  THIS BELOW LOOKS WRONG for Ocean in P-Pcoords case (surface not at k=1)
-C --      Loop for surface fluxes
+C--   Loop for surface fluxes
 #ifdef SHORTWAVE_HEATING
-C --      Have to remove the shortwave from the surface flux because it is added later
+C--   Have to remove the shortwave from the surface flux because it is
+C--   added later
+C     third dimension of layers_surfflux has the length of 1
           IF ( selectPenetratingSW.GT.0 .AND. iTracer.EQ.1 ) THEN
            DO j=1-OLy,sNy+OLy
             DO i=1-OLx,sNx+OLx
-              layers_surfflux(i,j,k,iTracer,bi,bj) =
-     &           layers_surfflux(i,j,k,iTracer,bi,bj)
-C --      Sign convention for Qsw means we have to add it to subtract it
+              layers_surfflux(i,j,1,iTracer,bi,bj) =
+     &           layers_surfflux(i,j,1,iTracer,bi,bj)
+C--   Sign convention for Qsw means we have to add it to subtract it
      &         + Qsw(i,j,bi,bj)
             ENDDO
            ENDDO
@@ -78,9 +86,16 @@ C --      Sign convention for Qsw means we have to add it to subtract it
 #endif /* SHORTWAVE_HEATING */
           DO j=1-OLy,sNy+OLy
            DO i=1-OLx,sNx+OLx
-             layers_surfflux(i,j,k,iTracer,bi,bj) =
-     &       layers_surfflux(i,j,k,iTracer,bi,bj)
-     &       *recip_drF(1)*_recip_hFacC(i,j,1,bi,bj)
+#ifdef ALLOW_SHELFICE
+             IF ( useShelfice) THEN
+              ksrf = MAX(1,kTopC(i,j,bi,bj))
+C     not yet implemented
+C             IF ( usingPcoords ) ksrf = MIN(Nr,kTopC(i,j,bi,bj))
+             ENDIF
+#endif
+             layers_surfflux(i,j,1,iTracer,bi,bj) =
+     &       layers_surfflux(i,j,1,iTracer,bi,bj)
+     &       *recip_drF(ksrf)*_recip_hFacC(i,j,ksrf,bi,bj)
      &       *fluxFac(iTracer)
            ENDDO
           ENDDO
