@@ -2,6 +2,44 @@
 
 #  This file contains settings for TAPENADE
 
+#- Need these src-code files from Tapenade distribution:
+TAP_INCLUDE_SRC='adComplex.h adBinomial.h adBinomial.c adFixedPoint.h adFixedPoint.c adStack.h adStack.c'
+
+#- set where to find TAP_INCLUDE_SRC files: a) in TAPENADE_INC_DIR (if this Env-Var is set);
+#   or b) in '../ADFirstAidKit', relative to where tapenade executable-script is ;
+#   or c) in 'tools/TAP_support/ADFirstAidKit' :
+if test "x$TAP_INCLUDE_DIR" = x ; then
+  if test "x$TAPENADE_INC_DIR" = x ; then
+    srcDir='ADFirstAidKit'
+    tapDir=`which tapenade | sed 's/\/bin\/tapenade//'`
+    if test -d ${tapDir}/$srcDir ; then
+      TAP_INCLUDE_DIR=${tapDir}/$srcDir
+      echo "    --> set TAP_INCLUDE_DIR='$TAP_INCLUDE_DIR'"
+    else
+      echo "    -- '$srcDir' not found in Dir='$tapDir'"
+    fi
+  elif test -d $TAPENADE_INC_DIR ; then
+    TAP_INCLUDE_DIR=$TAPENADE_INC_DIR
+    echo "    --> set TAP_INCLUDE_DIR='$TAP_INCLUDE_DIR'"
+  fi
+fi
+
+#TAP_INCLUDE_DIR=
+if test "x$TAP_INCLUDE_DIR" = x ; then
+  if test "x$ROOTDIR" != x ; then
+   #echo "        inside 'adjoint_tap' : ROOTDIR='$ROOTDIR'"
+    srcDir='tools/TAP_support/ADFirstAidKit'
+    if test -d $ROOTDIR/$srcDir ; then
+      TAP_INCLUDE_DIR=$ROOTDIR/$srcDir
+      echo "    --> set TAP_INCLUDE_DIR='$TAP_INCLUDE_DIR'"
+    else
+      echo "    -- '$srcDir' not found in Dir='$ROOTDIR'"
+    fi
+  else
+    echo "        inside 'adjoint_tap' : ROOTDIR is unset"
+  fi
+fi
+
 DEFINES="$DEFINES -DDEFAULT_R8"
 
 # Note: in Makefile, we want TAPENADE_FLAGS to use Makefile variable $(TOOLSDIR)
