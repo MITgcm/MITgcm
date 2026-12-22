@@ -205,9 +205,8 @@ C
          dzfac = dZZf(kk) * hFacW(i,j,kci,bi,bj)
 
 C ------ Augment the bin values
-         UH(i,j,kloc,bi,bj) =
-     &    UH(i,j,kloc,bi,bj) +
-     &    dzfac * uVel(i,j,kci,bi,bj)
+         UH(i,j,kloc,bi,bj) = UH(i,j,kloc,bi,bj)
+     &        + dzfac * uVel(i,j,kci,bi,bj)
 
 #ifdef ALLOW_GMREDI
          IF ( layers_bolus(iLa)  ) THEN
@@ -227,8 +226,8 @@ C ------ Augment the bin values
 #endif
            ENDIF
            UH(i,j,kloc,bi,bj) = UH(i,j,kloc,bi,bj)
-     &      + delPsi*recip_drF(kci)*_recip_hFacW(i,j,kci,bi,bj)
-     &      * dzfac
+     &      - delPsi*recip_drF(kci)*_recip_hFacW(i,j,kci,bi,bj)
+     &      * dzfac * gravitySign
          ENDIF
 #endif /* ALLOW_GMREDI */
 
@@ -295,8 +294,8 @@ C     &                         SQUEEZE_RIGHT, myThid )
 C         ENDIF
 
 C ------ Augment the bin values
-         VH(i,j,kloc,bi,bj) =
-     &    VH(i,j,kloc,bi,bj) + dzfac * vVel(i,j,kci,bi,bj)
+         VH(i,j,kloc,bi,bj) = VH(i,j,kloc,bi,bj)
+     &        + dzfac * vVel(i,j,kci,bi,bj)
 
 #ifdef ALLOW_GMREDI
          IF ( layers_bolus(iLa) ) THEN
@@ -316,8 +315,8 @@ C ------ Augment the bin values
 #endif
            ENDIF
            VH(i,j,kloc,bi,bj) = VH(i,j,kloc,bi,bj)
-     &      + delPsi*recip_drF(kci)*_recip_hFacS(i,j,kci,bi,bj)
-     &      * dzfac
+     &      - delPsi*recip_drF(kci)*_recip_hFacS(i,j,kci,bi,bj)
+     &      * dzfac * gravitySign
          ENDIF
 #endif /* ALLOW_GMREDI */
 
