@@ -77,8 +77,6 @@ C      iLa  :: layer coordinate index
       INTEGER iLa
 CEOP
 
-#ifdef ALLOW_LAYERS
-
 C !LOCAL VARIABLES:
 C     bi, bj   :: tile indices
 C     i,j      :: horizontal indices

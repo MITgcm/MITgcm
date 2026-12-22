@@ -109,7 +109,5 @@ C     that should have covered all the options
       ENDDO
 #endif /* TARGET_NEC_SX */
 
-#endif /* ALLOW_LAYERS */
-
       RETURN
       END

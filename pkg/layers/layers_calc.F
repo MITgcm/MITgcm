@@ -1,7 +1,4 @@
 #include "LAYERS_OPTIONS.h"
-#ifdef ALLOW_GMREDI
-#include "GMREDI_OPTIONS.h"
-#endif
 
 CBOP 0
 C !ROUTINE: LAYERS_CALC
@@ -26,9 +23,6 @@ C !USES:
 #include "DYNVARS.h"
 #include "LAYERS_SIZE.h"
 #include "LAYERS.h"
-#ifdef ALLOW_GMREDI
-# include "GMREDI.h"
-#endif
 
 C !INPUT PARAMETERS:
 C     myTime :: Current time in simulation
