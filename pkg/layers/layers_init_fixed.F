@@ -33,6 +33,7 @@ C     msgBuf    :: Informational/error message buffer
       _RL     Zc(Nr)
       _RL     ZZf(FineGridMax+1)
       _RL     ZZc(FineGridMax)
+      _RL     rFac
 
       CHARACTER*11   tmpName
       CHARACTER*(MAX_LEN_MBUF) msgBuf
@@ -47,6 +48,9 @@ C     Functions ::
       ENDIF
 #endif
 
+C     Just for debugging we use this to scale the vertical cell thickness and depth
+      rFac = 1.
+      IF ( usingPcoords ) rFac = 1./(gravity*rhoConst)
 C  Set up the vertical grid
 
 C     for now, just use up the entire available array for ZZ
@@ -94,9 +98,9 @@ C       see if ZZc point is greater than the bottom Zc point
         ELSEIF ( (ZZc(kk) .GE. Zc(Nr)) .OR. (k .EQ. Nr) ) THEN
           MapIndex(kk) = Nr - 1
           MapFact(kk) = 0.0 _d 0
-C       Otherwise we are somewhere in between and need to do interpolation)
+C       Otherwise we are somewhere in between and need to do interpolation
         ELSEIF ( (ZZc(kk) .GE. Zc(k))
-     &   .AND. (ZZc(kk) .LT. Zc(Nr)) ) THEN
+     &   .AND.   (ZZc(kk) .LT. Zc(Nr)) ) THEN
 C         Find the proper k value
           DO WHILE (ZZc(kk) .GE. Zc(k+1))
             k = k + 1
@@ -126,7 +130,7 @@ C       See which grid box the point lies in
      &             standardMessageUnit, SQUEEZE_RIGHT, myThid )
         DO kk=1,NZZ
           WRITE(msgBuf,'(A,1F6.1,A,I3,A,I3,A,I3,A,1F6.4,A,I3,A,I3)')
-     &     '// ZZc=', ZZc(kk),
+     &     '// ZZc=', ZZc(kk)*rFac,
      &     ', MapIndex(',kk,')=',MapIndex(kk),
      &     ', MapFact(',kk,')=',MapFact(kk),
      &     ', CellIndex(',kk,')=',CellIndex(kk)
