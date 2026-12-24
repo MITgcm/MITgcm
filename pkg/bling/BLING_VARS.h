@@ -118,7 +118,22 @@ C carbon and oxygen
       _RL  sca1,sca2,sca3,sca4
       _RL  sox1,sox2,sox3,sox4
 
-C--    COMMON /BLING_INPUTS/
+C---- Forcing and Input parameters:
+
+      COMMON /BLING_PARAMS_L/
+     &        bling_useEXF, bling_useYearlyFields
+       LOGICAL bling_useEXF
+       LOGICAL bling_useYearlyFields
+
+C     bling_forcingPrec :: precision of binary forcing file (read-in with exf)
+C     bling_debugLevel  :: =0 (default) no extra prints; =1 print
+C                         warnings from carbon chemistry and MLD
+      COMMON /BLING_PARAMS_I/
+     &        bling_forcingPrec, bling_debugLevel
+      INTEGER bling_forcingPrec
+      INTEGER bling_debugLevel
+
+C--    COMMON /BLING_INPUT_C/
 C      bling_windFile      :: file name of wind speeds
 C      bling_apressFile    :: file name of atmospheric pressure
 C      bling_iceFile       :: file name of sea ice fraction
@@ -127,31 +142,19 @@ C      bling_silicaFile    :: file name of surface silica
 C      bling_psmFile       :: file name of init small phyto biomass
 C      bling_plgFile       :: file name of init lg phyto biomass
 C      bling_pdiazFile     :: file name of init diaz biomass
-C      bling_forcingPeriod :: period of forcing for biogeochemistry (seconds)
-C      bling_forcingCycle  :: periodic forcing parameter for biogeochemistry
-C      bling_pCO2          :: Atmospheric pCO2 to be read in data.bling
-C      river_conc_trac     :: River concentration, bgc tracers
-C      bling_apco2       :: Atmospheric pCO2 to be read in
-C                             with exf pkg
-       COMMON /BLING_INPUT/
+C      bling_apco2File     :: Atmospheric pCO2 to be read in with exf pkg
+       COMMON /BLING_INPUT_C/
      &        bling_windFile, bling_apressFile, bling_iceFile,
      &        bling_ironFile, bling_silicaFile,
      &        bling_psmFile, bling_plgFile, bling_pdiazFile,
-     &        bling_forcingPeriod, bling_forcingCycle,
-     &        bling_pCO2,
-     &        river_conc_po4, river_dom_to_nut,
      &        bling_Pc_2dFile, bling_Pc_2d_diazFile,
      &        bling_k0_2dFile,
      &        bling_alpha_photo2dFile,bling_phi_DOM2dFile,
      &        bling_k_Fe2dFile, bling_k_Fe_diaz2dFile,
      &        bling_gamma_POM2dFile, bling_wsink0_2dFile,
      &        bling_phi_lg2dFile, bling_phi_sm2dFile,
-     &        bling_apco2File, bling_useEXF
+     &        bling_apco2File
 
-C     bling_debugLevel :: =0 (default) no extra prints; =1 print
-C                         warnings from carbon chemistry and MLD
-      COMMON /BLING_PARAMS_I/ bling_debugLevel
-      INTEGER bling_debugLevel
       CHARACTER*(MAX_LEN_FNAM) bling_windFile
       CHARACTER*(MAX_LEN_FNAM) bling_apressFile
       CHARACTER*(MAX_LEN_FNAM) bling_iceFile
@@ -172,16 +175,20 @@ C                         warnings from carbon chemistry and MLD
       CHARACTER*(MAX_LEN_FNAM) bling_phi_lg2dFile
       CHARACTER*(MAX_LEN_FNAM) bling_phi_sm2dFile
       CHARACTER*(MAX_LEN_FNAM) bling_apco2File
-      _RL     bling_forcingPeriod
-      _RL     bling_forcingCycle
-      _RL     bling_pCO2
-      _RL     river_conc_po4
-      _RL     river_dom_to_nut
-      LOGICAL bling_useEXF
 
-      COMMON /BLING_FIELDS_CONST/
+C      bling_forcingPeriod :: period of forcing for biogeochemistry (seconds)
+C      bling_forcingCycle  :: periodic forcing parameter for biogeochemistry
+C      river_conc_trac     :: River concentration, bgc tracers
+       COMMON /BLING_INPUT_R/
+     &        bling_forcingPeriod, bling_forcingCycle,
+     &        river_conc_po4, river_dom_to_nut,
      &     bling_silicaConst, bling_ironConst, bling_windConst,
      &     bling_apco2Const, bling_apressConst, bling_iceConst
+
+      _RL     bling_forcingPeriod
+      _RL     bling_forcingCycle
+      _RL     river_conc_po4
+      _RL     river_dom_to_nut
       _RL bling_windConst
       _RL bling_apressConst
       _RL bling_iceConst

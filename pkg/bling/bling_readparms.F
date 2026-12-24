@@ -41,14 +41,15 @@ C     iUnit     :: Work variable for IO unit number
       CHARACTER*(MAX_LEN_MBUF) msgBuf
       INTEGER errCount
       INTEGER iUnit
+C     bling_pCO2  :: Atmospheric pCO2 to be read in data.bling
+      _RL     bling_pCO2
       _RL secperday
 #ifdef ALLOW_EXF
 C     Local helper parameters that can be set in case we want to use
 C       pkg/exf machinery for bling fields with bling_useEXF=T but useEXF=F
 C.      (physical model not using pkg/exf)
-      INTEGER bling_exf_iprec, bling_exf_debugLev
-      LOGICAL bling_useExfYearlyFields, bling_twoDigitYear
-      LOGICAL bling_exf_output_interp
+      INTEGER bling_exf_debugLev
+      LOGICAL bling_exf_twoDigitYear, bling_exf_output_interp
 # ifdef USE_EXF_INTERPOLATION
       INTEGER j
 # endif
@@ -207,10 +208,9 @@ C ==========================================================
      &          bling_k_Fe2dFile, bling_k_Fe_diaz2dFile,
      &          bling_gamma_POM2dFile, bling_wsink0_2dFile,
      &          bling_phi_sm2dFile,bling_phi_lg2dFile,
-     &          bling_pCO2,
-     &          river_conc_po4, river_dom_to_nut
+     &          river_conc_po4, river_dom_to_nut,
 #ifdef ALLOW_EXF
-     &   , bling_apco2File, bling_apco2Const, bling_apco2StartTime,
+     &     bling_apco2File, bling_apco2Const, bling_apco2StartTime,
      &     bling_apco2StartDate1, bling_apco2StartDate2,
      &     bling_apco2RepCycle, bling_apco2Period,
      &     bling_inscal_apco2, bling_apco2_subtract,
@@ -256,10 +256,11 @@ C ==========================================================
      &     bling_apress_nlon, bling_apress_nlat,
      &     bling_apress_interpMethod,
 #endif /* USE_EXF_INTERPOLATION */
-     &     bling_exf_iprec,
-     &     bling_useExfYearlyFields, bling_twoDigitYear,
-     &     bling_exf_debugLev, bling_exf_output_interp
+     &     bling_forcingPrec,
+     &     bling_useYearlyFields, bling_exf_twoDigitYear,
+     &     bling_exf_debugLev, bling_exf_output_interp,
 #endif /* ALLOW_EXF */
+     &     bling_pCO2
 
 C ==========================================================
 C   secperday        :: Seconds in a day = 24*60*60
@@ -488,7 +489,6 @@ C     Default values
       bling_phi_sm2dFile     = ' '
       bling_phi_lg2dFile     = ' '
 
-      bling_pCO2             = 278. _d -6
       river_conc_po4         = 0.007 _d 0
       river_dom_to_nut       = 0. _d 0
 
@@ -496,9 +496,10 @@ C     some sensible defaults
       bling_iceConst        = 0.     _d 0
       bling_apressConst     = 1.     _d 0
       bling_silicaConst     = 7.6838 _d -3
-C     bling_apco2Const defaults to bling_pCO2, but bling_pCO2 is itself
-C     read from the BLING_FORCING namelist below: leave it unset here and
-C     resolve the default after the namelist has been read.
+C     Deprecated "bling_pCO2", replaced by "bling_apco2Const": leave both unset
+C     to allow (backward-compatibility) to keep bling_pCO2 in namelist.
+C     Will be set to meaningful default after reading namelist.
+      bling_pCO2            = UNSET_RL
       bling_apco2Const      = UNSET_RL
       bling_windConst       = 5.      _d 0
       bling_ironConst       = 1.      _d -11
@@ -512,62 +513,66 @@ C     just to set default interpolation grid (already been done if useEXF=T)
       IF ( .NOT.useEXF ) CALL EXF_INIT_INTERP( myThid )
 #endif /* USE_EXF_INTERPOLATION */
 
-#ifdef ALLOW_EXF
 C     If useEXF=F, s/r exf_readparms is not called and exf-parameters
 C     are not initialiased properly. The following few exf-related
 C     parameters need to have a defined value to be used in s/r
 C     exf_set_fld.
-       bling_exf_iprec          = 32
-       bling_useExfYearlyFields = .FALSE.
-       bling_twoDigitYear       = .FALSE.
+       bling_forcingPrec        = 32
+       bling_useYearlyFields    = .FALSE.
+       bling_exf_twoDigitYear   = .FALSE.
        bling_exf_debugLev       = debugLevel
        bling_exf_output_interp  = .FALSE.
+#ifdef ALLOW_EXF
+      IF ( useEXF ) THEN
+       bling_forcingPrec        = exf_iPrec
+       bling_useYearlyFields    = useExfYearlyFields
+       bling_exf_twoDigitYear   = twoDigitYear
+       bling_exf_debugLev       = exf_debugLev
 #ifdef USE_EXF_INTERPOLATION
-       IF ( useEXF ) bling_exf_output_interp = exf_output_interp
+       bling_exf_output_interp  = exf_output_interp
 #endif
-C     repeatPeriod is needed now as default for bling_*RepCycle
-       IF ( .NOT. useEXF ) repeatPeriod = bling_forcingCycle
+      ENDIF
 
       bling_apco2StartDate1   = 0
       bling_apco2StartDate2   = 0
       bling_apco2StartTime    = UNSET_RL
       bling_apco2Period       = 0.0 _d 0
-      bling_apco2RepCycle     = repeatPeriod
+      bling_apco2RepCycle     = UNSET_RL
       bling_apco2_subtract    = 0.0 _d 0
       bling_inscal_apco2      =  1. _d 0
       bling_silicaStartDate1  = 0
       bling_silicaStartDate2  = 0
       bling_silicaStartTime   = UNSET_RL
       bling_silicaPeriod      = 0.0 _d 0
-      bling_silicaRepCycle    = repeatPeriod
+      bling_silicaRepCycle    = UNSET_RL
       bling_silica_subtract   = 0.0 _d 0
       bling_inscal_silica     =  1. _d 0
       bling_ironStartDate1    = 0
       bling_ironStartDate2    = 0
       bling_ironStartTime     = UNSET_RL
       bling_ironPeriod        = 0.0 _d 0
-      bling_ironRepCycle      = repeatPeriod
+      bling_ironRepCycle      = UNSET_RL
       bling_iron_subtract     = 0.0 _d 0
       bling_inscal_iron       =  1. _d 0
       bling_apressStartDate1  = 0
       bling_apressStartDate2  = 0
       bling_apressStartTime   = UNSET_RL
       bling_apressPeriod      = 0.0 _d 0
-      bling_apressRepCycle    = repeatPeriod
+      bling_apressRepCycle    = UNSET_RL
       bling_apress_subtract   = 0.0 _d 0
       bling_inscal_apress     =  1. _d 0
       bling_windStartDate1    = 0
       bling_windStartDate2    = 0
       bling_windStartTime     = UNSET_RL
       bling_windPeriod        = 0.0 _d 0
-      bling_windRepCycle      = repeatPeriod
+      bling_windRepCycle      = UNSET_RL
       bling_wind_subtract     = 0.0 _d 0
       bling_inscal_wind       =  1. _d 0
       bling_iceStartDate1     = 0
       bling_iceStartDate2     = 0
       bling_iceStartTime      = UNSET_RL
       bling_icePeriod         = 0.0 _d 0
-      bling_iceRepCycle       = repeatPeriod
+      bling_iceRepCycle       = UNSET_RL
       bling_ice_subtract      = 0.0 _d 0
       bling_inscal_ice        =  1. _d 0
 
@@ -653,34 +658,86 @@ C--   Close the open data file
 #endif /* SINGLE_DISK_IO */
 
 C--   Set other parameters:
-      IF ( bling_apco2Const .EQ. UNSET_RL )
-     &     bling_apco2Const = bling_pCO2
+      IF ( bling_pCO2.EQ.UNSET_RL ) THEN
+        IF ( bling_apco2Const.EQ.UNSET_RL )
+     &     bling_apco2Const = 278. _d -6
+      ELSE
+C--    warning: deprecated bling_pCO2 , replaced by bling_apco2Const
+        IF ( bling_apco2Const.EQ.UNSET_RL ) THEN
+          bling_apco2Const = bling_pCO2
+        ELSEIF ( bling_apco2Const.NE.bling_pCO2 ) THEN
+          WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &     'cannot specify both bling_apco2Const AND bling_pCO2'
+          CALL PRINT_ERROR( msgBuf, myThid )
+          errCount = errCount + 1
+        ENDIF
+      ENDIF
+
+C     Set default bling_*RepCycle to bling_forcingCycle
+      IF ( bling_apco2RepCycle .EQ.UNSET_RL )
+     &     bling_apco2RepCycle  = bling_forcingCycle
+      IF ( bling_silicaRepCycle.EQ.UNSET_RL )
+     &     bling_silicaRepCycle = bling_forcingCycle
+      IF ( bling_ironRepCycle  .EQ.UNSET_RL )
+     &     bling_ironRepCycle   = bling_forcingCycle
+      IF ( bling_apressRepCycle.EQ.UNSET_RL )
+     &     bling_apressRepCycle = bling_forcingCycle
+      IF ( bling_windRepCycle  .EQ.UNSET_RL )
+     &     bling_windRepCycle   = bling_forcingCycle
+      IF ( bling_iceRepCycle   .EQ.UNSET_RL )
+     &     bling_iceRepCycle    = bling_forcingCycle
 
       IF ( bling_useEXF ) THEN
 #ifdef ALLOW_EXF
 C     pass the exf-related parameters read from data.bling to pkg/exf
 C     (only if pkg/exf is not used; otherwise set in data.exf)
-        IF ( .NOT. useEXF ) THEN
-          exf_iprec          = bling_exf_iprec
-          useExfYearlyFields = bling_useExfYearlyFields
-          twoDigitYear       = bling_twoDigitYear
-          exf_debugLev       = bling_exf_debugLev
-        ENDIF
+       IF ( .NOT. useEXF ) THEN
+         exf_iprec          = bling_forcingPrec
+         useExfYearlyFields = bling_useYearlyFields
+         twoDigitYear       = bling_exf_twoDigitYear
+         exf_debugLev       = bling_exf_debugLev
 # ifdef USE_EXF_INTERPOLATION
-        IF ( .NOT. useEXF ) THEN
-          exf_output_interp  = bling_exf_output_interp
-        ELSEIF ( exf_output_interp .NEQV. bling_exf_output_interp ) THEN
+         exf_output_interp  = bling_exf_output_interp
+# endif
+       ELSE
+         IF ( bling_forcingPrec      .NE.  exf_iPrec ) THEN
+          WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &     'bling_forcingPrec cannot overwite exf_iPrec'
+          CALL PRINT_ERROR( msgBuf, myThid )
+          errCount = errCount + 1
+         ENDIF
+         IF ( bling_useYearlyFields .NEQV. useExfYearlyFields ) THEN
+          WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &     'bling_useYearlyFields cannot overwite useExfYearlyFields'
+          CALL PRINT_ERROR( msgBuf, myThid )
+          errCount = errCount + 1
+         ENDIF
+         IF ( bling_exf_twoDigitYear.NEQV. twoDigitYear ) THEN
+          WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &     'bling_exf_twoDigitYear cannot overwite twoDigitYear'
+          CALL PRINT_ERROR( msgBuf, myThid )
+          errCount = errCount + 1
+         ENDIF
+         IF ( bling_exf_debugLev     .NE.  exf_debugLev ) THEN
+          WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
+     &     'bling_exf_debugLev cannot overwite exf_debugLev'
+          CALL PRINT_ERROR( msgBuf, myThid )
+          errCount = errCount + 1
+         ENDIF
+# ifdef USE_EXF_INTERPOLATION
+         IF ( exf_output_interp .NEQV. bling_exf_output_interp ) THEN
           WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
      &     'bling_exf_output_interp cannot overwite exf_output_interp'
           CALL PRINT_ERROR( msgBuf, myThid )
           errCount = errCount + 1
-        ENDIF
+         ENDIF
 # endif
+       ENDIF
 #else /* ALLOW_EXF */
-        WRITE(msgBuf,'(2A)') 'BLING_READPARMS: ',
-     &   'bling_useEXF=.TRUE. requires pkg/exf (ALLOW_EXF undefined)'
-        CALL PRINT_ERROR( msgBuf, myThid )
-        errCount = errCount + 1
+       WRITE(msgBuf,'(3A)') 'BLING_READPARMS: ',
+     &   'bling_useEXF=.TRUE. requires pkg/exf (exf in packages.conf)'
+       CALL PRINT_ERROR( msgBuf, myThid )
+       errCount = errCount + 1
 #endif /* ALLOW_EXF */
       ENDIF
 
@@ -707,12 +764,12 @@ C---+----1----+----2----+----3----+----4----+----5----+----6----+----7-|--+----|
 #endif
 
 #ifdef ALLOW_EXF
-C     bling_useEXF and bling_useExfYearlyFields
-      IF ( bling_useEXF .AND. bling_useExfYearlyFields ) THEN
+C     bling_useEXF and bling_useYearlyFields
+      IF ( bling_useEXF .AND. bling_useYearlyFields ) THEN
        IF ( bling_ironFile.NE.' ' .AND.
      &      bling_ironRepCycle.NE.0. ) THEN
         WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
-     &   'bling_useExfYearlyFields AND bling_ironRepCycle ',
+     &   'bling_useYearlyFields AND bling_ironRepCycle ',
      &   'is not implemented'
         CALL PRINT_ERROR( msgBuf, myThid )
         errCount = errCount + 1
@@ -720,7 +777,7 @@ C     bling_useEXF and bling_useExfYearlyFields
        IF ( bling_silicaFile.NE.' ' .AND.
      &      bling_silicaRepCycle.NE.0. ) THEN
         WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
-     &   'bling_useExfYearlyFields AND bling_silicaRepCycle ',
+     &   'bling_useYearlyFields AND bling_silicaRepCycle ',
      &   'is not implemented'
         CALL PRINT_ERROR( msgBuf, myThid )
         errCount = errCount + 1
@@ -728,7 +785,7 @@ C     bling_useEXF and bling_useExfYearlyFields
        IF ( bling_apco2File.NE.' ' .AND.
      &      bling_apco2RepCycle.NE.0. ) THEN
         WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
-     &   'bling_useExfYearlyFields AND bling_apco2RepCycle ',
+     &   'bling_useYearlyFields AND bling_apco2RepCycle ',
      &   'is not implemented'
         CALL PRINT_ERROR( msgBuf, myThid )
         errCount = errCount + 1
@@ -736,7 +793,7 @@ C     bling_useEXF and bling_useExfYearlyFields
        IF ( bling_windFile.NE.' ' .AND.
      &      bling_windRepCycle.NE.0. ) THEN
         WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
-     &   'bling_useExfYearlyFields AND bling_windRepCycle ',
+     &   'bling_useYearlyFields AND bling_windRepCycle ',
      &   'is not implemented'
         CALL PRINT_ERROR( msgBuf, myThid )
         errCount = errCount + 1
@@ -744,7 +801,7 @@ C     bling_useEXF and bling_useExfYearlyFields
        IF ( bling_iceFile.NE.' ' .AND.
      &      bling_iceRepCycle.NE.0. ) THEN
         WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
-     &   'bling_useExfYearlyFields AND bling_iceRepCycle ',
+     &   'bling_useYearlyFields AND bling_iceRepCycle ',
      &   'is not implemented'
         CALL PRINT_ERROR( msgBuf, myThid )
         errCount = errCount + 1
@@ -752,7 +809,7 @@ C     bling_useEXF and bling_useExfYearlyFields
        IF ( bling_apressFile.NE.' ' .AND.
      &      bling_apressRepCycle.NE.0. ) THEN
         WRITE(msgBuf,'(3A)') 'BLING_READPARMS: The use of ',
-     &   'bling_useExfYearlyFields AND bling_apressRepCycle ',
+     &   'bling_useYearlyFields AND bling_apressRepCycle ',
      &   'is not implemented'
         CALL PRINT_ERROR( msgBuf, myThid )
         errCount = errCount + 1

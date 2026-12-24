@@ -24,7 +24,6 @@ C     === Global variables ===
 #include "PARAMS.h"
 #include "BLING_VARS.h"
 #ifdef ALLOW_EXF
-# include "EXF_PARAM.h"
 # include "EXF_INTERP_SIZE.h"
 # include "BLING_EXF.h"
 #endif /* ALLOW_EXF */
@@ -44,11 +43,7 @@ C     iUnit     :: Work variable for IO unit number
       INTEGER errCount
       INTEGER iUnit
 #ifdef ALLOW_EXF
-C     Local helper parameters that can be set in case we want to use
-C       pkg/exf machinery for bling fields with bling_useEXF=T but useEXF=F
-C.      (physical model not using pkg/exf)
       LOGICAL addBlkLn
-      LOGICAL bling_useExfYearlyFields
 #endif
 
       _BEGIN_MASTER(myThid)
@@ -157,7 +152,6 @@ C OCMIP2 Coefficients from S/R CARBON_COEFFS in CARBON_CHEM.F
 
 #ifdef ALLOW_EXF
       IF ( bling_useEXF ) THEN
-        bling_useExfYearlyFields = useExfYearlyFields
 C--   Print general parameters:
         WRITE(msgBuf,'(A)') ' bling_useEXF general parameters:'
         CALL PRINT_MESSAGE( msgBuf, iUnit, SQUEEZE_RIGHT, myThid )
@@ -180,7 +174,7 @@ C--   bling wind speed
           CALL EXF_FLD_SUMMARY( 'wind speed',
      I             bling_windFile, bling_windRepCycle,
      I             bling_windPeriod, bling_windStartTime,
-     I             bling_useExfYearlyFields, addBlkLn, myThid )
+     I             bling_useYearlyFields, addBlkLn, myThid )
 # ifdef USE_EXF_INTERPOLATION
           CALL EXF_PRINT_INTERP( 'blingWind',
      I             bling_wind_lon0, bling_wind_lon_inc,
@@ -195,7 +189,7 @@ C--   bling atmospheric pressure
           CALL EXF_FLD_SUMMARY( 'atmospheric pressure',
      I             bling_apressFile, bling_apressRepCycle,
      I             bling_apressPeriod, bling_apressStartTime,
-     I             bling_useExfYearlyFields, addBlkLn, myThid )
+     I             bling_useYearlyFields, addBlkLn, myThid )
 # ifdef USE_EXF_INTERPOLATION
           CALL EXF_PRINT_INTERP( 'blingApress',
      I             bling_apress_lon0, bling_apress_lon_inc,
@@ -210,7 +204,7 @@ C--   bling surface silica
           CALL EXF_FLD_SUMMARY( 'surface silica',
      I             bling_silicaFile, bling_silicaRepCycle,
      I             bling_silicaPeriod, bling_silicaStartTime,
-     I             bling_useExfYearlyFields, addBlkLn, myThid )
+     I             bling_useYearlyFields, addBlkLn, myThid )
 # ifdef USE_EXF_INTERPOLATION
           CALL EXF_PRINT_INTERP( 'blingSilica',
      I             bling_silica_lon0, bling_silica_lon_inc,
@@ -225,7 +219,7 @@ C--   bling iron forcing
           CALL EXF_FLD_SUMMARY( 'aeolian iron flux',
      I             bling_ironFile, bling_ironRepCycle,
      I             bling_ironPeriod, bling_ironStartTime,
-     I             bling_useExfYearlyFields, addBlkLn, myThid )
+     I             bling_useYearlyFields, addBlkLn, myThid )
 # ifdef USE_EXF_INTERPOLATION
           CALL EXF_PRINT_INTERP( 'InputFe',
      I             bling_iron_lon0, bling_iron_lon_inc,
@@ -240,7 +234,7 @@ C--   bling atmospheric CO2 forcing
           CALL EXF_FLD_SUMMARY( 'atmospheric CO2',
      I             bling_apco2File, bling_apco2RepCycle,
      I             bling_apco2Period, bling_apco2StartTime,
-     I             bling_useExfYearlyFields, addBlkLn, myThid)
+     I             bling_useYearlyFields, addBlkLn, myThid)
 # ifdef USE_EXF_INTERPOLATION
           CALL EXF_PRINT_INTERP( 'blingAtmosCO2',
      I             bling_apco2_lon0, bling_apco2_lon_inc,
@@ -255,7 +249,7 @@ C--  bling sea ice forcing
           CALL EXF_FLD_SUMMARY( 'sea ice fraction',
      I             bling_iceFile, bling_iceRepCycle,
      I             bling_icePeriod, bling_iceStartTime,
-     I             bling_useExfYearlyFields, addBlkLn, myThid )
+     I             bling_useYearlyFields, addBlkLn, myThid )
 # ifdef USE_EXF_INTERPOLATION
           CALL EXF_PRINT_INTERP( 'blingIce',
      I             bling_ice_lon0, bling_ice_lon_inc,

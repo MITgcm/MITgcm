@@ -20,7 +20,6 @@ C     === Global variables ===
 #include "GRID.h"
 #include "BLING_VARS.h"
 #ifdef ALLOW_EXF
-# include "EXF_PARAM.h"
 # include "EXF_INTERP_SIZE.h"
 # include "BLING_EXF.h"
 #endif
@@ -82,7 +81,7 @@ C coefficients for determining saturation O2
        IF (debugMode) CALL DEBUG_CALL('GETFFIELD_START pCO2',
      &  myThid)
 # endif
-       CALL EXF_GETFFIELD_START( useExfYearlyFields,
+       CALL EXF_GETFFIELD_START( bling_useYearlyFields,
      I                         'bling', 'apco2', bling_apco2Period,
      I                         bling_apco2StartDate1,
      I                         bling_apco2StartDate2,
@@ -95,7 +94,7 @@ C coefficients for determining saturation O2
        IF (debugMode) CALL DEBUG_CALL('GETFFIELD_START iron',
      &  myThid)
 # endif
-       CALL EXF_GETFFIELD_START( useExfYearlyFields,
+       CALL EXF_GETFFIELD_START( bling_useYearlyFields,
      I                         'bling', 'InputFe', bling_ironPeriod,
      I                         bling_ironStartDate1,
      I                         bling_ironStartDate2,
@@ -108,7 +107,7 @@ C coefficients for determining saturation O2
        IF (debugMode) CALL DEBUG_CALL('GETFFIELD_START silica',
      &  myThid)
 # endif
-       CALL EXF_GETFFIELD_START( useExfYearlyFields,
+       CALL EXF_GETFFIELD_START( bling_useYearlyFields,
      I                         'bling', 'silica', bling_silicaPeriod,
      I                         bling_silicaStartDate1,
      I                         bling_silicaStartDate2,
@@ -121,7 +120,7 @@ C coefficients for determining saturation O2
        IF (debugMode) CALL DEBUG_CALL('GETFFIELD_START apress',
      &  myThid)
 # endif
-       CALL EXF_GETFFIELD_START( useExfYearlyFields,
+       CALL EXF_GETFFIELD_START( bling_useYearlyFields,
      I                         'bling', 'AtmosP', bling_apressPeriod,
      I                         bling_apressStartDate1,
      I                         bling_apressStartDate2,
@@ -134,7 +133,7 @@ C coefficients for determining saturation O2
        IF (debugMode) CALL DEBUG_CALL('GETFFIELD_START wind',
      &  myThid)
 # endif
-       CALL EXF_GETFFIELD_START( useExfYearlyFields,
+       CALL EXF_GETFFIELD_START( bling_useYearlyFields,
      I                         'bling', 'wind', bling_windPeriod,
      I                         bling_windStartDate1,
      I                         bling_windStartDate2,
@@ -147,7 +146,7 @@ C coefficients for determining saturation O2
        IF (debugMode) CALL DEBUG_CALL('GETFFIELD_START ice',
      &  myThid)
 # endif
-       CALL EXF_GETFFIELD_START( useExfYearlyFields,
+       CALL EXF_GETFFIELD_START( bling_useYearlyFields,
      I                         'bling', 'fIce', bling_icePeriod,
      I                         bling_iceStartDate1,
      I                         bling_iceStartDate2,
