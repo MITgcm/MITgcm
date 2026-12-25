@@ -44,15 +44,13 @@ C     iUnit     :: Work variable for IO unit number
 C     bling_pCO2  :: Atmospheric pCO2 to be read in data.bling
       _RL     bling_pCO2
       _RL secperday
-#ifdef ALLOW_EXF
 C     Local helper parameters that can be set in case we want to use
 C       pkg/exf machinery for bling fields with bling_useEXF=T but useEXF=F
 C.      (physical model not using pkg/exf)
       INTEGER bling_exf_debugLev
       LOGICAL bling_exf_twoDigitYear, bling_exf_output_interp
-# ifdef USE_EXF_INTERPOLATION
+#ifdef USE_EXF_INTERPOLATION
       INTEGER j
-# endif
 #endif
 
 C ==========================================================
@@ -674,6 +672,7 @@ C--    warning: deprecated bling_pCO2 , replaced by bling_apco2Const
       ENDIF
 
 C     Set default bling_*RepCycle to bling_forcingCycle
+#ifdef ALLOW_EXF
       IF ( bling_apco2RepCycle .EQ.UNSET_RL )
      &     bling_apco2RepCycle  = bling_forcingCycle
       IF ( bling_silicaRepCycle.EQ.UNSET_RL )
@@ -686,6 +685,7 @@ C     Set default bling_*RepCycle to bling_forcingCycle
      &     bling_windRepCycle   = bling_forcingCycle
       IF ( bling_iceRepCycle   .EQ.UNSET_RL )
      &     bling_iceRepCycle    = bling_forcingCycle
+#endif /* ALLOW_EXF */
 
       IF ( bling_useEXF ) THEN
 #ifdef ALLOW_EXF
