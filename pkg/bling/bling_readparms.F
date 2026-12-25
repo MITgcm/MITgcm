@@ -195,64 +195,65 @@ C ==========================================================
      &                     river_dom_to_nut
 
       NAMELIST /BLING_FORCING/
-     &          bling_useEXF,
-     &          bling_windFile, bling_apressFile, bling_iceFile,
-     &          bling_ironFile, bling_silicaFile,
-     &          bling_psmFile, bling_plgFile, bling_PdiazFile,
-     &          bling_forcingPeriod, bling_forcingCycle,
-     &          bling_Pc_2dFile, bling_Pc_2d_diazFile,
-     &          bling_k0_2dFile,
-     &          bling_alpha_photo2dFile,bling_phi_DOM2dFile,
-     &          bling_k_Fe2dFile, bling_k_Fe_diaz2dFile,
-     &          bling_gamma_POM2dFile, bling_wsink0_2dFile,
-     &          bling_phi_sm2dFile,bling_phi_lg2dFile,
-     &          river_conc_po4, river_dom_to_nut,
+     &     bling_useEXF,
+     &     bling_forcingPeriod, bling_forcingCycle,
+     &     bling_windFile, bling_apressFile, bling_iceFile,
+     &     bling_ironFile, bling_silicaFile, bling_apco2File,
+     &     bling_psmFile, bling_plgFile, bling_PdiazFile,
+     &     bling_Pc_2dFile, bling_Pc_2d_diazFile, bling_k0_2dFile,
+     &     bling_alpha_photo2dFile, bling_phi_DOM2dFile,
+     &     bling_k_Fe2dFile, bling_k_Fe_diaz2dFile,
+     &     bling_gamma_POM2dFile, bling_wsink0_2dFile,
+     &     bling_phi_sm2dFile, bling_phi_lg2dFile,
+     &     river_conc_po4, river_dom_to_nut,
+     &     bling_windConst, bling_apressConst, bling_iceConst,
+     &     bling_ironConst, bling_silicaConst, bling_apco2Const,
 #ifdef ALLOW_EXF
-     &     bling_apco2File, bling_apco2Const, bling_apco2StartTime,
-     &     bling_apco2StartDate1, bling_apco2StartDate2,
-     &     bling_apco2RepCycle, bling_apco2Period,
-     &     bling_inscal_apco2, bling_apco2_subtract,
-     &     bling_silicaConst, bling_silicaStartTime,
-     &     bling_silicaStartDate1, bling_silicaStartDate2,
-     &     bling_silicaRepCycle, bling_silicaPeriod,
-     &     bling_inscal_silica, bling_silica_subtract,
-     &     bling_ironConst, bling_ironStartTime,
-     &     bling_ironStartDate1, bling_ironStartDate2,
-     &     bling_ironRepCycle, bling_ironPeriod,
-     &     bling_inscal_iron, bling_iron_subtract,
-     &     bling_windConst, bling_windStartTime,
+     &     bling_windStartTime,
      &     bling_windStartDate1, bling_windStartDate2,
      &     bling_windRepCycle, bling_windPeriod,
      &     bling_inscal_wind, bling_wind_subtract,
-     &     bling_iceConst, bling_iceStartTime,
-     &     bling_iceStartDate1, bling_iceStartDate2,
-     &     bling_iceRepCycle, bling_icePeriod,
-     &     bling_inscal_ice, bling_ice_subtract,
-     &     bling_apressConst, bling_apressStartTime,
+     &     bling_apressStartTime,
      &     bling_apressStartDate1, bling_apressStartDate2,
      &     bling_apressRepCycle, bling_apressPeriod,
      &     bling_inscal_apress, bling_apress_subtract,
+     &     bling_iceStartTime,
+     &     bling_iceStartDate1, bling_iceStartDate2,
+     &     bling_iceRepCycle, bling_icePeriod,
+     &     bling_inscal_ice, bling_ice_subtract,
+     &     bling_ironStartTime,
+     &     bling_ironStartDate1, bling_ironStartDate2,
+     &     bling_ironRepCycle, bling_ironPeriod,
+     &     bling_inscal_iron, bling_iron_subtract,
+     &     bling_silicaStartTime,
+     &     bling_silicaStartDate1, bling_silicaStartDate2,
+     &     bling_silicaRepCycle, bling_silicaPeriod,
+     &     bling_inscal_silica, bling_silica_subtract,
+     &     bling_apco2StartTime,
+     &     bling_apco2StartDate1, bling_apco2StartDate2,
+     &     bling_apco2RepCycle, bling_apco2Period,
+     &     bling_inscal_apco2, bling_apco2_subtract,
 #ifdef USE_EXF_INTERPOLATION
-     &     bling_apco2_lon0, bling_apco2_lon_inc,
-     &     bling_apco2_lat0, bling_apco2_lat_inc,
-     &     bling_apco2_nlon, bling_apco2_nlat, bling_apco2_interpMethod,
-     &     bling_silica_lon0, bling_silica_lon_inc,
-     &     bling_silica_lat0, bling_silica_lat_inc,
-     &     bling_silica_nlon, bling_silica_nlat,
-     &     bling_silica_interpMethod,
-     &     bling_iron_lon0, bling_iron_lon_inc,
-     &     bling_iron_lat0, bling_iron_lat_inc,
-     &     bling_iron_nlon, bling_iron_nlat, bling_iron_interpMethod,
      &     bling_wind_lon0, bling_wind_lon_inc,
      &     bling_wind_lat0, bling_wind_lat_inc,
      &     bling_wind_nlon, bling_wind_nlat, bling_wind_interpMethod,
-     &     bling_ice_lon0, bling_ice_lon_inc,
-     &     bling_ice_lat0, bling_ice_lat_inc,
-     &     bling_ice_nlon, bling_ice_nlat, bling_ice_interpMethod,
      &     bling_apress_lon0, bling_apress_lon_inc,
      &     bling_apress_lat0, bling_apress_lat_inc,
      &     bling_apress_nlon, bling_apress_nlat,
      &     bling_apress_interpMethod,
+     &     bling_ice_lon0, bling_ice_lon_inc,
+     &     bling_ice_lat0, bling_ice_lat_inc,
+     &     bling_ice_nlon, bling_ice_nlat, bling_ice_interpMethod,
+     &     bling_iron_lon0, bling_iron_lon_inc,
+     &     bling_iron_lat0, bling_iron_lat_inc,
+     &     bling_iron_nlon, bling_iron_nlat, bling_iron_interpMethod,
+     &     bling_silica_lon0, bling_silica_lon_inc,
+     &     bling_silica_lat0, bling_silica_lat_inc,
+     &     bling_silica_nlon, bling_silica_nlat,
+     &     bling_silica_interpMethod,
+     &     bling_apco2_lon0, bling_apco2_lon_inc,
+     &     bling_apco2_lat0, bling_apco2_lat_inc,
+     &     bling_apco2_nlon, bling_apco2_nlat, bling_apco2_interpMethod,
 #endif /* USE_EXF_INTERPOLATION */
      &     bling_forcingPrec,
      &     bling_useYearlyFields, bling_exf_twoDigitYear,
@@ -466,12 +467,12 @@ C     Default values
 
       bling_debugLevel       = 0
       bling_useEXF           = .FALSE.
-      bling_apco2File        = ' '
       bling_windFile         = ' '
       bling_apressFile       = ' '
       bling_iceFile          = ' '
       bling_ironFile         = ' '
       bling_silicaFile       = ' '
+      bling_apco2File        = ' '
       bling_psmFile          = ' '
       bling_plgFile          = ' '
       bling_pdiazFile        = ' '
@@ -491,16 +492,16 @@ C     Default values
       river_dom_to_nut       = 0. _d 0
 
 C     some sensible defaults
-      bling_iceConst        = 0.     _d 0
+      bling_windConst       = 5.     _d 0
       bling_apressConst     = 1.     _d 0
+      bling_iceConst        = 0.     _d 0
+      bling_ironConst       = 1.     _d -11
       bling_silicaConst     = 7.6838 _d -3
 C     Deprecated "bling_pCO2", replaced by "bling_apco2Const": leave both unset
 C     to allow (backward-compatibility) to keep bling_pCO2 in namelist.
 C     Will be set to meaningful default after reading namelist.
       bling_pCO2            = UNSET_RL
       bling_apco2Const      = UNSET_RL
-      bling_windConst       = 5.      _d 0
-      bling_ironConst       = 1.      _d -11
 
 C     default periodic forcing to same as for physics
       bling_forcingPeriod = externForcingPeriod
@@ -531,34 +532,6 @@ C     exf_set_fld.
 #endif
       ENDIF
 
-      bling_apco2StartDate1   = 0
-      bling_apco2StartDate2   = 0
-      bling_apco2StartTime    = UNSET_RL
-      bling_apco2Period       = 0.0 _d 0
-      bling_apco2RepCycle     = UNSET_RL
-      bling_apco2_subtract    = 0.0 _d 0
-      bling_inscal_apco2      =  1. _d 0
-      bling_silicaStartDate1  = 0
-      bling_silicaStartDate2  = 0
-      bling_silicaStartTime   = UNSET_RL
-      bling_silicaPeriod      = 0.0 _d 0
-      bling_silicaRepCycle    = UNSET_RL
-      bling_silica_subtract   = 0.0 _d 0
-      bling_inscal_silica     =  1. _d 0
-      bling_ironStartDate1    = 0
-      bling_ironStartDate2    = 0
-      bling_ironStartTime     = UNSET_RL
-      bling_ironPeriod        = 0.0 _d 0
-      bling_ironRepCycle      = UNSET_RL
-      bling_iron_subtract     = 0.0 _d 0
-      bling_inscal_iron       =  1. _d 0
-      bling_apressStartDate1  = 0
-      bling_apressStartDate2  = 0
-      bling_apressStartTime   = UNSET_RL
-      bling_apressPeriod      = 0.0 _d 0
-      bling_apressRepCycle    = UNSET_RL
-      bling_apress_subtract   = 0.0 _d 0
-      bling_inscal_apress     =  1. _d 0
       bling_windStartDate1    = 0
       bling_windStartDate2    = 0
       bling_windStartTime     = UNSET_RL
@@ -566,6 +539,13 @@ C     exf_set_fld.
       bling_windRepCycle      = UNSET_RL
       bling_wind_subtract     = 0.0 _d 0
       bling_inscal_wind       =  1. _d 0
+      bling_apressStartDate1  = 0
+      bling_apressStartDate2  = 0
+      bling_apressStartTime   = UNSET_RL
+      bling_apressPeriod      = 0.0 _d 0
+      bling_apressRepCycle    = UNSET_RL
+      bling_apress_subtract   = 0.0 _d 0
+      bling_inscal_apress     =  1. _d 0
       bling_iceStartDate1     = 0
       bling_iceStartDate2     = 0
       bling_iceStartTime      = UNSET_RL
@@ -574,26 +554,30 @@ C     exf_set_fld.
       bling_ice_subtract      = 0.0 _d 0
       bling_inscal_ice        =  1. _d 0
 
+      bling_ironStartDate1    = 0
+      bling_ironStartDate2    = 0
+      bling_ironStartTime     = UNSET_RL
+      bling_ironPeriod        = 0.0 _d 0
+      bling_ironRepCycle      = UNSET_RL
+      bling_iron_subtract     = 0.0 _d 0
+      bling_inscal_iron       =  1. _d 0
+      bling_silicaStartDate1  = 0
+      bling_silicaStartDate2  = 0
+      bling_silicaStartTime   = UNSET_RL
+      bling_silicaPeriod      = 0.0 _d 0
+      bling_silicaRepCycle    = UNSET_RL
+      bling_silica_subtract   = 0.0 _d 0
+      bling_inscal_silica     =  1. _d 0
+      bling_apco2StartDate1   = 0
+      bling_apco2StartDate2   = 0
+      bling_apco2StartTime    = UNSET_RL
+      bling_apco2Period       = 0.0 _d 0
+      bling_apco2RepCycle     = UNSET_RL
+      bling_apco2_subtract    = 0.0 _d 0
+      bling_inscal_apco2      =  1. _d 0
+
 #ifdef USE_EXF_INTERPOLATION
 
-      bling_apco2_lon0          = inp_lon0
-      bling_apco2_lat0          = inp_lat0
-      bling_apco2_nlon          = inp_gNx
-      bling_apco2_nlat          = inp_gNy
-      bling_apco2_lon_inc       = inp_dLon
-      bling_apco2_interpMethod  = 1
-      bling_silica_lon0         = inp_lon0
-      bling_silica_lat0         = inp_lat0
-      bling_silica_nlon         = inp_gNx
-      bling_silica_nlat         = inp_gNy
-      bling_silica_lon_inc      = inp_dLon
-      bling_silica_interpMethod = 1
-      bling_iron_lon0           = inp_lon0
-      bling_iron_lat0           = inp_lat0
-      bling_iron_nlon           = inp_gNx
-      bling_iron_nlat           = inp_gNy
-      bling_iron_lon_inc        = inp_dLon
-      bling_iron_interpMethod   = 1
       bling_wind_lon0           = inp_lon0
       bling_wind_lat0           = inp_lat0
       bling_wind_nlon           = inp_gNx
@@ -613,13 +597,32 @@ C     exf_set_fld.
       bling_ice_lon_inc         = inp_dLon
       bling_ice_interpMethod    = 1
 
+      bling_iron_lon0           = inp_lon0
+      bling_iron_lat0           = inp_lat0
+      bling_iron_nlon           = inp_gNx
+      bling_iron_nlat           = inp_gNy
+      bling_iron_lon_inc        = inp_dLon
+      bling_iron_interpMethod   = 1
+      bling_silica_lon0         = inp_lon0
+      bling_silica_lat0         = inp_lat0
+      bling_silica_nlon         = inp_gNx
+      bling_silica_nlat         = inp_gNy
+      bling_silica_lon_inc      = inp_dLon
+      bling_silica_interpMethod = 1
+      bling_apco2_lon0          = inp_lon0
+      bling_apco2_lat0          = inp_lat0
+      bling_apco2_nlon          = inp_gNx
+      bling_apco2_nlat          = inp_gNy
+      bling_apco2_lon_inc       = inp_dLon
+      bling_apco2_interpMethod  = 1
+
       DO j=1,MAX_LAT_INC
-        bling_apco2_lat_inc(j)  = inp_dLat(j)
-        bling_silica_lat_inc(j) = inp_dLat(j)
-        bling_iron_lat_inc(j)   = inp_dLat(j)
-        bling_apress_lat_inc(j) = inp_dLat(j)
         bling_wind_lat_inc(j)   = inp_dLat(j)
+        bling_apress_lat_inc(j) = inp_dLat(j)
         bling_ice_lat_inc(j)    = inp_dLat(j)
+        bling_iron_lat_inc(j)   = inp_dLat(j)
+        bling_silica_lat_inc(j) = inp_dLat(j)
+        bling_apco2_lat_inc(j)  = inp_dLat(j)
       ENDDO
 
 #endif /* USE_EXF_INTERPOLATION */
@@ -673,18 +676,18 @@ C--    warning: deprecated bling_pCO2 , replaced by bling_apco2Const
 
 C     Set default bling_*RepCycle to bling_forcingCycle
 #ifdef ALLOW_EXF
-      IF ( bling_apco2RepCycle .EQ.UNSET_RL )
-     &     bling_apco2RepCycle  = bling_forcingCycle
-      IF ( bling_silicaRepCycle.EQ.UNSET_RL )
-     &     bling_silicaRepCycle = bling_forcingCycle
-      IF ( bling_ironRepCycle  .EQ.UNSET_RL )
-     &     bling_ironRepCycle   = bling_forcingCycle
-      IF ( bling_apressRepCycle.EQ.UNSET_RL )
-     &     bling_apressRepCycle = bling_forcingCycle
       IF ( bling_windRepCycle  .EQ.UNSET_RL )
      &     bling_windRepCycle   = bling_forcingCycle
+      IF ( bling_apressRepCycle.EQ.UNSET_RL )
+     &     bling_apressRepCycle = bling_forcingCycle
       IF ( bling_iceRepCycle   .EQ.UNSET_RL )
      &     bling_iceRepCycle    = bling_forcingCycle
+      IF ( bling_ironRepCycle  .EQ.UNSET_RL )
+     &     bling_ironRepCycle   = bling_forcingCycle
+      IF ( bling_silicaRepCycle.EQ.UNSET_RL )
+     &     bling_silicaRepCycle = bling_forcingCycle
+      IF ( bling_apco2RepCycle .EQ.UNSET_RL )
+     &     bling_apco2RepCycle  = bling_forcingCycle
 #endif /* ALLOW_EXF */
 
       IF ( bling_useEXF ) THEN
