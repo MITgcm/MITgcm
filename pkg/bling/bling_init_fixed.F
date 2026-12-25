@@ -95,7 +95,7 @@ C coefficients for determining saturation O2
      &  myThid)
 # endif
        CALL EXF_GETFFIELD_START( bling_useYearlyFields,
-     I                         'bling', 'InputFe', bling_ironPeriod,
+     I                         'bling', 'inputFe', bling_ironPeriod,
      I                         bling_ironStartDate1,
      I                         bling_ironStartDate2,
      U                         bling_ironStartTime, errCount,

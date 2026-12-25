@@ -199,6 +199,36 @@ C--   bling atmospheric pressure
 # endif
         ENDIF
 
+C--  bling sea ice forcing
+        IF ( bling_iceFile .NE. ' ' ) THEN
+          CALL EXF_FLD_SUMMARY( 'sea ice fraction',
+     I             bling_iceFile, bling_iceRepCycle,
+     I             bling_icePeriod, bling_iceStartTime,
+     I             bling_useYearlyFields, addBlkLn, myThid )
+# ifdef USE_EXF_INTERPOLATION
+          CALL EXF_PRINT_INTERP( 'blingIce',
+     I             bling_ice_lon0, bling_ice_lon_inc,
+     I             bling_ice_lat0, bling_ice_lat_inc,
+     I             bling_ice_nlon, bling_ice_nlat,
+     I             bling_ice_interpMethod, myThid )
+# endif
+        ENDIF
+
+C--   bling iron forcing
+        IF ( bling_ironFile .NE. ' ' ) THEN
+          CALL EXF_FLD_SUMMARY( 'aeolian iron flux',
+     I             bling_ironFile, bling_ironRepCycle,
+     I             bling_ironPeriod, bling_ironStartTime,
+     I             bling_useYearlyFields, addBlkLn, myThid )
+# ifdef USE_EXF_INTERPOLATION
+          CALL EXF_PRINT_INTERP( 'inputFe',
+     I             bling_iron_lon0, bling_iron_lon_inc,
+     I             bling_iron_lat0, bling_iron_lat_inc,
+     I             bling_iron_nlon, bling_iron_nlat,
+     I             bling_iron_interpMethod, myThid )
+# endif
+      ENDIF
+
 C--   bling surface silica
         IF ( bling_silicaFile .NE. ' ' ) THEN
           CALL EXF_FLD_SUMMARY( 'surface silica',
@@ -214,21 +244,6 @@ C--   bling surface silica
 # endif
         ENDIF
 
-C--   bling iron forcing
-        IF ( bling_ironFile .NE. ' ' ) THEN
-          CALL EXF_FLD_SUMMARY( 'aeolian iron flux',
-     I             bling_ironFile, bling_ironRepCycle,
-     I             bling_ironPeriod, bling_ironStartTime,
-     I             bling_useYearlyFields, addBlkLn, myThid )
-# ifdef USE_EXF_INTERPOLATION
-          CALL EXF_PRINT_INTERP( 'InputFe',
-     I             bling_iron_lon0, bling_iron_lon_inc,
-     I             bling_iron_lat0, bling_iron_lat_inc,
-     I             bling_iron_nlon, bling_iron_nlat,
-     I             bling_iron_interpMethod, myThid )
-# endif
-      ENDIF
-
 C--   bling atmospheric CO2 forcing
         IF ( bling_apco2File .NE. ' ' ) THEN
           CALL EXF_FLD_SUMMARY( 'atmospheric CO2',
@@ -241,21 +256,6 @@ C--   bling atmospheric CO2 forcing
      I             bling_apco2_lat0, bling_apco2_lat_inc,
      I             bling_apco2_nlon, bling_apco2_nlat,
      I             bling_apco2_interpMethod, myThid )
-# endif
-        ENDIF
-
-C--  bling sea ice forcing
-        IF ( bling_iceFile .NE. ' ' ) THEN
-          CALL EXF_FLD_SUMMARY( 'sea ice fraction',
-     I             bling_iceFile, bling_iceRepCycle,
-     I             bling_icePeriod, bling_iceStartTime,
-     I             bling_useYearlyFields, addBlkLn, myThid )
-# ifdef USE_EXF_INTERPOLATION
-          CALL EXF_PRINT_INTERP( 'blingIce',
-     I             bling_ice_lon0, bling_ice_lon_inc,
-     I             bling_ice_lat0, bling_ice_lat_inc,
-     I             bling_ice_nlon, bling_ice_nlat,
-     I             bling_ice_interpMethod, myThid )
 # endif
         ENDIF
 

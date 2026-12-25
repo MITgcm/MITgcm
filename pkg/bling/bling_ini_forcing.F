@@ -47,18 +47,18 @@ C-    Initialise BLING_LOAD.h arrays:
         bling_ldRec(bi,bj) = 0
         DO j=1-OLy,sNy+OLy
          DO i=1-OLx,sNx+OLx
-          dicwind0(i,j,bi,bj) = 0. _d 0
-          dicwind1(i,j,bi,bj) = 0. _d 0
-          apress0 (i,j,bi,bj) = 0. _d 0
-          apress1 (i,j,bi,bj) = 0. _d 0
-          silica0 (i,j,bi,bj) = 0. _d 0
-          silica1 (i,j,bi,bj) = 0. _d 0
-          InputFe0(i,j,bi,bj) = 0. _d 0
-          InputFe1(i,j,bi,bj) = 0. _d 0
+          bling_wind0(i,j,bi,bj)  = 0. _d 0
+          bling_wind1(i,j,bi,bj)  = 0. _d 0
+          apress0(i,j,bi,bj)      = 0. _d 0
+          apress1(i,j,bi,bj)      = 0. _d 0
+          ice0(i,j,bi,bj)         = 0. _d 0
+          ice1(i,j,bi,bj)         = 0. _d 0
+          inputFe0(i,j,bi,bj)     = 0. _d 0
+          inputFe1(i,j,bi,bj)     = 0. _d 0
+          silica0(i,j,bi,bj)      = 0. _d 0
+          silica1(i,j,bi,bj)      = 0. _d 0
           bling_apco20(i,j,bi,bj) = 0. _d 0
           bling_apco21(i,j,bi,bj) = 0. _d 0
-          ice0    (i,j,bi,bj) = 0. _d 0
-          ice1    (i,j,bi,bj) = 0. _d 0
          ENDDO
         ENDDO
        ENDDO
@@ -96,13 +96,13 @@ c set reasonable values to those that need at least something
           wind(i,j,bi,bj)    = bling_windConst*maskC(i,j,1,bi,bj)
           AtmosP(i,j,bi,bj)  = bling_apressConst
      &                                  *maskC(i,j,1,bi,bj)
+          fIce(i,j,bi,bj)    = bling_iceConst
+     &                                  *maskC(i,j,1,bi,bj)
+          inputFe(i,j,bi,bj) = bling_ironConst
+     &                                  *maskC(i,j,1,bi,bj)
           silica(i,j,bi,bj)  = bling_silicaConst
      &                                  *maskC(i,j,1,bi,bj)
-          InputFe(i,j,bi,bj) = bling_ironConst
-     &                                  *maskC(i,j,1,bi,bj)
           apco2(i,j,bi,bj)   = bling_apco2Const
-     &                                  *maskC(i,j,1,bi,bj)
-          fIce(i,j,bi,bj)    = bling_iceConst
      &                                  *maskC(i,j,1,bi,bj)
          ENDDO
         ENDDO
@@ -110,7 +110,7 @@ c set reasonable values to those that need at least something
       ENDDO
 
       IF ( .NOT. bling_useEXF ) THEN
-c     IF ( bling_forcingCycle .LE. zeroRL ) THEN
+c     IF ( bling_forcingCycle .LE. zeroRL .AND. .NOT. bling_useEXF ) THEN
        IF ( bling_windFile .NE. ' '  ) THEN
          CALL READ_REC_XY_RL( bling_windFile, wind,
      &                        1, nIter0, myThid )
@@ -121,28 +121,29 @@ c     IF ( bling_forcingCycle .LE. zeroRL ) THEN
      &                        1, nIter0, myThid )
          _EXCH_XY_RL( AtmosP, myThid )
        ENDIF
-       IF ( bling_silicaFile .NE. ' '  ) THEN
-         CALL READ_REC_XY_RL( bling_silicaFile, silica,
-     &                        1, nIter0, myThid )
-         _EXCH_XY_RL( silica, myThid )
-       ENDIF
        IF ( bling_iceFile .NE. ' '  ) THEN
          CALL READ_REC_XY_RL( bling_iceFile, fIce,
      &                        1, nIter0, myThid )
          _EXCH_XY_RL( fIce, myThid )
        ENDIF
        IF ( bling_ironFile .NE. ' '  ) THEN
-         CALL READ_REC_XY_RL( bling_ironFile, InputFe,
+         CALL READ_REC_XY_RL( bling_ironFile, inputFe,
      &                        1, nIter0, myThid )
-         _EXCH_XY_RL( InputFe, myThid )
+         _EXCH_XY_RL( inputFe, myThid )
+       ENDIF
+       IF ( bling_silicaFile .NE. ' '  ) THEN
+         CALL READ_REC_XY_RL( bling_silicaFile, silica,
+     &                        1, nIter0, myThid )
+         _EXCH_XY_RL( silica, myThid )
        ENDIF
        IF ( bling_apco2File .NE. ' '  ) THEN
          CALL READ_REC_XY_RL( bling_apco2File, apco2,
      &                        1, nIter0, myThid )
          _EXCH_XY_RL( apco2, myThid )
        ENDIF
-c     ENDIF
-      IF ( bling_forcingCycle .GT. zeroRL ) THEN
+      ENDIF
+
+      IF ( bling_forcingCycle.GT.zeroRL .AND. .NOT.bling_useEXF ) THEN
 C--   Load some initial forcing from file
 
 C-    Read in surface silica field (used to compute initial surf. pH)
@@ -181,24 +182,65 @@ C-    If file provided for surface silicate, read it in
        ENDIF
        _EXCH_XY_RL( silica, myThid )
 
-C end if bling_forcingCycle > 0
-      ENDIF
-C     if not bling_useEXF
+C end if bling_forcingCycle > 0 and not bling_useEXF
       ENDIF
 
 #ifdef ALLOW_EXF
       IF ( bling_useEXF ) THEN
-       IF ( bling_apco2File .NE. ' ' ) THEN
-      CALL EXF_INIT_FLD(
-     I     'apco2', bling_apco2File, bling_apco2Mask,
-     I     bling_apco2Period, bling_inscal_apco2,
-     I     bling_apco2Const,
-     O     apco2, bling_apco20, bling_apco21,
+C      wind
+       IF ( bling_windFile .NE. ' ' ) THEN
+        CALL EXF_INIT_FLD(
+     I     'wind', bling_windFile, bling_windMask,
+     I     bling_windPeriod, bling_inscal_wind, bling_windConst,
+     O     wind, bling_wind0, bling_wind1,
 # ifdef USE_EXF_INTERPOLATION
-     I     bling_apco2_lon0, bling_apco2_lon_inc,
-     I     bling_apco2_lat0, bling_apco2_lat_inc,
-     I     bling_apco2_nlon, bling_apco2_nlat, xC, yC,
-     I     bling_apco2_interpMethod,
+     I     bling_wind_lon0, bling_wind_lon_inc,
+     I     bling_wind_lat0, bling_wind_lat_inc,
+     I     bling_wind_nlon, bling_wind_nlat, xC, yC,
+     I     bling_wind_interpMethod,
+# endif
+     I     myThid )
+       ENDIF
+C      Atmospheric pressure (AtmosP is in atm, bling_apressConst in Pa)
+       IF ( bling_apressFile .NE. ' ' ) THEN
+        CALL EXF_INIT_FLD(
+     I     'AtmosP', bling_apressFile, bling_apressMask,
+     I     bling_apressPeriod, bling_inscal_apress,
+     I     bling_apressConst,
+     O     AtmosP, apress0, apress1,
+# ifdef USE_EXF_INTERPOLATION
+     I     bling_apress_lon0, bling_apress_lon_inc,
+     I     bling_apress_lat0, bling_apress_lat_inc,
+     I     bling_apress_nlon, bling_apress_nlat, xC, yC,
+     I     bling_apress_interpMethod,
+# endif
+     I     myThid )
+       ENDIF
+C      Sea ice
+       IF ( bling_iceFile .NE. ' ' ) THEN
+        CALL EXF_INIT_FLD(
+     I     'fIce', bling_iceFile, bling_iceMask,
+     I     bling_icePeriod, bling_inscal_ice, bling_iceConst,
+     O     fIce, ice0, ice1,
+# ifdef USE_EXF_INTERPOLATION
+     I     bling_ice_lon0, bling_ice_lon_inc,
+     I     bling_ice_lat0, bling_ice_lat_inc,
+     I     bling_ice_nlon, bling_ice_nlat, xC, yC,
+     I     bling_ice_interpMethod,
+# endif
+     I     myThid )
+       ENDIF
+C      Surface iron flux
+       IF ( bling_ironFile .NE. ' ' ) THEN
+        CALL EXF_INIT_FLD(
+     I     'inputFe', bling_ironFile, bling_ironMask,
+     I     bling_ironPeriod, bling_inscal_iron, bling_ironConst,
+     O     inputFe, inputFe0, inputFe1,
+# ifdef USE_EXF_INTERPOLATION
+     I     bling_iron_lon0, bling_iron_lon_inc,
+     I     bling_iron_lat0, bling_iron_lat_inc,
+     I     bling_iron_nlon, bling_iron_nlat, xC, yC,
+     I     bling_iron_interpMethod,
 # endif
      I     myThid )
        ENDIF
@@ -209,7 +251,7 @@ C     needs to have the correct value with respect to the current timestep
 C     (nIter0), which is startTime.
 C     Therefore, we do not call exf_init_fld but exf_set_fld instead.
        IF ( bling_silicaFile .NE. ' ' ) THEN
-      CALL EXF_SET_FLD(
+        CALL EXF_SET_FLD(
      I     'silica', bling_silicaFile, bling_silicaMask,
      I     bling_silicaStartTime, bling_silicaPeriod,
      I     bling_silicaRepCycle,
@@ -223,60 +265,17 @@ C     Therefore, we do not call exf_init_fld but exf_set_fld instead.
 # endif
      I     startTime, nIter0, myThid )
        ENDIF
-C      Surface iron flux
-       IF ( bling_ironFile .NE. ' ' ) THEN
-      CALL EXF_INIT_FLD(
-     I     'InputFe', bling_ironFile, bling_ironMask,
-     I     bling_ironPeriod, bling_inscal_iron, bling_ironConst,
-     O     InputFe, InputFe0, InputFe1,
+       IF ( bling_apco2File .NE. ' ' ) THEN
+        CALL EXF_INIT_FLD(
+     I     'apco2', bling_apco2File, bling_apco2Mask,
+     I     bling_apco2Period, bling_inscal_apco2,
+     I     bling_apco2Const,
+     O     apco2, bling_apco20, bling_apco21,
 # ifdef USE_EXF_INTERPOLATION
-     I     bling_iron_lon0, bling_iron_lon_inc,
-     I     bling_iron_lat0, bling_iron_lat_inc,
-     I     bling_iron_nlon, bling_iron_nlat, xC, yC,
-     I     bling_iron_interpMethod,
-# endif
-     I     myThid )
-       ENDIF
-C      wind
-       IF ( bling_windFile .NE. ' ' ) THEN
-      CALL EXF_INIT_FLD(
-     I     'wind', bling_windFile, bling_windMask,
-     I     bling_windPeriod, bling_inscal_wind, bling_windConst,
-     O     wind, dicwind0, dicwind1,
-# ifdef USE_EXF_INTERPOLATION
-     I     bling_wind_lon0, bling_wind_lon_inc,
-     I     bling_wind_lat0, bling_wind_lat_inc,
-     I     bling_wind_nlon, bling_wind_nlat, xC, yC,
-     I     bling_wind_interpMethod,
-# endif
-     I     myThid )
-       ENDIF
-C      Sea ice
-       IF ( bling_iceFile .NE. ' ' ) THEN
-      CALL EXF_INIT_FLD(
-     I     'fIce', bling_iceFile, bling_iceMask,
-     I     bling_icePeriod, bling_inscal_ice, bling_iceConst,
-     O     fIce, ice0, ice1,
-# ifdef USE_EXF_INTERPOLATION
-     I     bling_ice_lon0, bling_ice_lon_inc,
-     I     bling_ice_lat0, bling_ice_lat_inc,
-     I     bling_ice_nlon, bling_ice_nlat, xC, yC,
-     I     bling_ice_interpMethod,
-# endif
-     I     myThid )
-       ENDIF
-C      Atmospheric pressure (AtmosP is in atm, bling_apressConst in Pa)
-       IF ( bling_apressFile .NE. ' ' ) THEN
-      CALL EXF_INIT_FLD(
-     I     'AtmosP', bling_apressFile, bling_apressMask,
-     I     bling_apressPeriod, bling_inscal_apress,
-     I     bling_apressConst,
-     O     AtmosP, apress0, apress1,
-# ifdef USE_EXF_INTERPOLATION
-     I     bling_apress_lon0, bling_apress_lon_inc,
-     I     bling_apress_lat0, bling_apress_lat_inc,
-     I     bling_apress_nlon, bling_apress_nlat, xC, yC,
-     I     bling_apress_interpMethod,
+     I     bling_apco2_lon0, bling_apco2_lon_inc,
+     I     bling_apco2_lat0, bling_apco2_lat_inc,
+     I     bling_apco2_nlon, bling_apco2_nlat, xC, yC,
+     I     bling_apco2_interpMethod,
 # endif
      I     myThid )
        ENDIF

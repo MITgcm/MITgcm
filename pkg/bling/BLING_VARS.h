@@ -1,14 +1,14 @@
        COMMON /CARBON_NEEDS/
-     &                      apco2, AtmosP, pH, pCO2, FluxCO2,
-     &                      wind, fIce, Silica
-      _RL  apco2(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
+     &                      wind, AtmosP, fIce, Silica, apco2,
+     &                      pH, pCO2, FluxCO2
+      _RL  wind(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
       _RL  AtmosP(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
+      _RL  fIce(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
+      _RL  Silica(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
+      _RL  apco2(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
       _RL  pH(1-OLx:sNx+OLx,1-OLy:sNy+OLy,Nr,nSx,nSy)
       _RL  pCO2(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
       _RL  FluxCO2(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
-      _RL  wind(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
-      _RL  fIce(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
-      _RL  Silica(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
 
        COMMON /CARBON_CHEM/
      &                     ak0,ak1,ak2,akw,akb,aks,akf,
@@ -139,27 +139,27 @@ C      bling_apressFile    :: file name of atmospheric pressure
 C      bling_iceFile       :: file name of sea ice fraction
 C      bling_ironFile      :: file name of aeolian iron flux
 C      bling_silicaFile    :: file name of surface silica
+C      bling_apco2File     :: file name of Atmospheric pCO2
 C      bling_psmFile       :: file name of init small phyto biomass
 C      bling_plgFile       :: file name of init lg phyto biomass
 C      bling_pdiazFile     :: file name of init diaz biomass
-C      bling_apco2File     :: Atmospheric pCO2 to be read in with exf pkg
        COMMON /BLING_INPUT_C/
      &        bling_windFile, bling_apressFile, bling_iceFile,
-     &        bling_ironFile, bling_silicaFile,
+     &        bling_ironFile, bling_silicaFile, bling_apco2File,
      &        bling_psmFile, bling_plgFile, bling_pdiazFile,
      &        bling_Pc_2dFile, bling_Pc_2d_diazFile,
      &        bling_k0_2dFile,
      &        bling_alpha_photo2dFile,bling_phi_DOM2dFile,
      &        bling_k_Fe2dFile, bling_k_Fe_diaz2dFile,
      &        bling_gamma_POM2dFile, bling_wsink0_2dFile,
-     &        bling_phi_lg2dFile, bling_phi_sm2dFile,
-     &        bling_apco2File
+     &        bling_phi_lg2dFile, bling_phi_sm2dFile
 
       CHARACTER*(MAX_LEN_FNAM) bling_windFile
       CHARACTER*(MAX_LEN_FNAM) bling_apressFile
       CHARACTER*(MAX_LEN_FNAM) bling_iceFile
       CHARACTER*(MAX_LEN_FNAM) bling_ironFile
       CHARACTER*(MAX_LEN_FNAM) bling_silicaFile
+      CHARACTER*(MAX_LEN_FNAM) bling_apco2File
       CHARACTER*(MAX_LEN_FNAM) bling_psmFile
       CHARACTER*(MAX_LEN_FNAM) bling_plgFile
       CHARACTER*(MAX_LEN_FNAM) bling_pdiazFile
@@ -174,7 +174,6 @@ C      bling_apco2File     :: Atmospheric pCO2 to be read in with exf pkg
       CHARACTER*(MAX_LEN_FNAM) bling_phi_DOM2dFile
       CHARACTER*(MAX_LEN_FNAM) bling_phi_lg2dFile
       CHARACTER*(MAX_LEN_FNAM) bling_phi_sm2dFile
-      CHARACTER*(MAX_LEN_FNAM) bling_apco2File
 
 C      bling_forcingPeriod :: period of forcing for biogeochemistry (seconds)
 C      bling_forcingCycle  :: periodic forcing parameter for biogeochemistry
@@ -182,19 +181,19 @@ C      river_conc_trac     :: River concentration, bgc tracers
        COMMON /BLING_INPUT_R/
      &        bling_forcingPeriod, bling_forcingCycle,
      &        river_conc_po4, river_dom_to_nut,
-     &     bling_silicaConst, bling_ironConst, bling_windConst,
-     &     bling_apco2Const, bling_apressConst, bling_iceConst
+     &        bling_windConst, bling_apressConst, bling_iceConst,
+     &        bling_silicaConst, bling_ironConst, bling_apco2Const
 
       _RL     bling_forcingPeriod
       _RL     bling_forcingCycle
       _RL     river_conc_po4
       _RL     river_dom_to_nut
-      _RL bling_windConst
-      _RL bling_apressConst
-      _RL bling_iceConst
-      _RL bling_ironConst
-      _RL bling_silicaConst
-      _RL bling_apco2Const
+      _RL     bling_windConst
+      _RL     bling_apressConst
+      _RL     bling_iceConst
+      _RL     bling_ironConst
+      _RL     bling_silicaConst
+      _RL     bling_apco2Const
 
 C ==========================================================
 C   Ecosystem variables and parameters
@@ -206,7 +205,7 @@ C   chlsat_locTimWindow(1:2) :: local-time window (in h) for
 C          satellite-equivalent chlorophyll diagnostic (and cost)
 
       COMMON /BIOTIC_NEEDS/
-     &                     InputFe,
+     &                     inputFe,
      &                     omegaC,
      &                     omegaAr,
      &                     irr_mem,
@@ -315,7 +314,7 @@ C          satellite-equivalent chlorophyll diagnostic (and cost)
      &                     MLmix_max,
      &                     chlsat_locTimWindow
 
-      _RL InputFe(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
+      _RL inputFe(1-OLx:sNx+OLx,1-OLy:sNy+OLy,nSx,nSy)
       _RL omegaC(1-OLx:sNx+OLx,1-OLy:sNy+OLy,Nr,nSx,nSy)
       _RL omegaAr(1-OLx:sNx+OLx,1-OLy:sNy+OLy,Nr,nSx,nSy)
       _RL irr_mem(1-OLx:sNx+OLx,1-OLy:sNy+OLy,Nr,nSx,nSy)

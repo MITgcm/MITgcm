@@ -21,7 +21,7 @@ CBOP
      U           PTR_PO4, PTR_DOP, PTR_FE,
 #endif
      I           bi, bj, imin, imax, jmin, jmax,
-     I           myTime, myIter, myThid)
+     I           myTime, myIter, myThid )
 
 C     ==================================================================
 C     | subroutine bling_main
@@ -137,9 +137,9 @@ c  Initialize local variables
         runoff_PO4(i,j)      = 0. _d 0
        ENDDO
       ENDDO
-      DO j=jmin,jmax
-       DO i=imin,imax
-        DO k=1,Nr
+      DO k=1,Nr
+       DO j=jmin,jmax
+        DO i=imin,imax
          G_DIC(i,j,k)        = 0. _d 0
          G_ALK(i,j,k)        = 0. _d 0
          G_O2(i,j,k)         = 0. _d 0
@@ -247,7 +247,7 @@ C   adding aeolian iron source
                G_ALK(i,j,1) = G_ALK(i,j,1)
      &                    - runoff_PO4(i,j)*NtoP
                G_O2(i,j,1)  = G_O2(i,j,1) + surf_O2(i,j)
-               surf_Fe(i,j) = alpfe*InputFe(i,j,bi,bj)
+               surf_Fe(i,j) = alpfe*inputFe(i,j,bi,bj)
                G_FE(i,j,1)  = G_FE(i,j,1) + surf_Fe(i,j)
      &                    * recip_drF(1) * recip_hFacC(i,j,1,bi,bj)
                G_PO4(i,j,1) = G_PO4(i,j,1) + runoff_PO4(i,j)
