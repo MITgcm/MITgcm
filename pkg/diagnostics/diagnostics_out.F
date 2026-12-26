@@ -46,7 +46,6 @@ C     lm    :: loop index (averageCycle)
 C     md    :: field number in the list "listId".
 C     ndId  :: diagnostics  Id number (in available diagnostics list)
 C     ip    :: diagnostics  pointer to storage array
-C     ip1   :: diagnostics  pointer to storage array (1st fld in listId)
 C     im    :: counter-mate pointer to storage array
 C     mate  :: counter mate Id number (in available diagnostics list)
 C     mDbl  :: processing mate Id number (in case processing requires 2 diags)
@@ -65,7 +64,7 @@ c     COMMON /LOCAL_DIAGNOSTICS_OUT/ qtmp1
 
       INTEGER i, j, k, lm
       INTEGER bi, bj
-      INTEGER md, ndId, nn, ip, im, ip1
+      INTEGER md, ndId, nn, ip, im
       INTEGER mate, mDbl, mVec
       INTEGER ppFld, isComputed
       CHARACTER*10 gcode
@@ -127,16 +126,15 @@ C-    end of time-averaging interval:
 C-    begining of time-averaging interval:
 #ifdef ALLOW_CAL
         IF (useCAL.AND.calendarDumps) THEN
-C         Derive it from the actual fill count (ndiag).
-C         Caveat: using ndiag for time assumes it increments once per
-C         model time-step. This still works for multi-fill diagnostics
-C         like TOTTTEND because only one call per step increments
-C         ndiag (bibjFlg=-1 skips it), but breaks if filled less often
-C         (pkg/longstep) or inside sub-stepping loops (pkg/cheapaml)
-C         where ndiag is needed for the average and no longer tracks
-C         time.
-          ip1 = ABS(idiag(1,listId))
-          timeRec(1) = timeRec(2) - deltaTClock*DFLOAT( ndiag(ip1,1,1) )
+C     Derive it from the actual fill count (ndiag).
+C     Caveat:
+C       using ndiag for time assumes it increments once per model time-step.
+C       This still works for multi-fill diagnostics like TOTTTEND because only
+C       one call per step increments ndiag (bibjFlg=-1 skips it), but breaks if
+C       filled less often (pkg/longstep) or inside sub-stepping loops (cheapaml)
+C       where ndiag is needed for the average and no longer tracks time.
+          ip = ABS(idiag(1,listId))
+          timeRec(1) = timeRec(2) - deltaTClock*DFLOAT( ndiag(ip,1,1) )
         ELSE
 #endif
 c         timeRec(1) = myTime - freq(listId)
