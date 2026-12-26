@@ -401,8 +401,8 @@ C This is something worth improving in the future.
            DO i =  1,sNx
             tmprecip_area = 1. _d 0/SQRT(area(i,j,bi,bj)*area(i,j,bi,bj)
      &       + area_reg_sq)
-            tmphsnowact = hsnow(I,J,bi,bj) * tmprecip_area
-            tmpheffact  = heff(I,J,bi,bj) * tmprecip_area
+            tmphsnowact = hsnow(i,j,bi,bj) * tmprecip_area
+            tmpheffact  = heff(i,j,bi,bj) * tmprecip_area
 C gencost_storefld here is the sea-ice freeboard (e.g., for radar
 C altimetry such as CryoSat-2), which excludes snow thickness above the
 C water line while retaining snow load in the thickness below the water
@@ -410,7 +410,7 @@ C line (cf. m_freeboard above).
             gencost_storefld(i,j,bi,bj,kgen) =
      &       ( tmpheffact -
      &         ( tmphsnowact * SEAICE_rhoSnow +
-     &           tmpheffact * SEAICE_rhoIce ) * recip_rhoConst 
+     &           tmpheffact * SEAICE_rhoIce ) * recip_rhoConst
      &       ) * maskC(i,j,1,bi,bj)
            ENDDO
           ENDDO
