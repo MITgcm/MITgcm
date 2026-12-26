@@ -370,20 +370,45 @@ cts ---
      &       + area_reg_sq)
             tmphsnowact = hsnow(i,j,bi,bj) * tmprecip_area
             tmpheffact  = heff(i,j,bi,bj) * tmprecip_area
-C gencost_storefld is the total freeboard, which is the sum of snow
-C thickness and sea-ice freeboard. Based on Archimedes principle,
+C gencost_storefld is the total freeboard (e.g., for lidar altimetry
+C such as ICESat-2), which is the sum of snow thickness and sea-ice
+C freeboard (cf. m_icefreeboard below). Based on Archimedes' principle,
 C the total freeboard is equal to the sum of snow thickness and
 C sea-ice thickness minus the sea-ice thickness below the water line
 C (see, e.g., Kwok & Markus, 2018, Advances in Space Research,
 C https://doi.org/10.1016/j.asr.2017.09.007; their equation for lidar).
 C Note that snow thickness and sea-ice thickness are the actual,
-C not effective, thickness.
+C not effective, thicknesses.
 C Note that recip_rhoConst (the reciprocal of the constant reference
 C density) is used here instead of the more accurate reciprocal of
 C the in-situ seawater density rhoInSitu(:,:,1).
 C This is something worth improving in the future.
             gencost_storefld(i,j,bi,bj,kgen) =
      &       ( ( tmphsnowact + tmpheffact ) -
+     &         ( tmphsnowact * SEAICE_rhoSnow +
+     &           tmpheffact * SEAICE_rhoIce ) * recip_rhoConst
+     &       ) * maskC(i,j,1,bi,bj)
+           ENDDO
+          ENDDO
+         ENDDO
+        ENDDO
+       ENDIF
+
+       IF (gencost_barfile(kgen)(1:14).EQ.'m_icefreeboard') THEN
+        DO bj=myByLo(myThid),myByHi(myThid)
+         DO bi=myBxLo(myThid),myBxHi(myThid)
+          DO j = 1,sNy
+           DO i =  1,sNx
+            tmprecip_area = 1. _d 0/SQRT(area(i,j,bi,bj)*area(i,j,bi,bj)
+     &       + area_reg_sq)
+            tmphsnowact = hsnow(i,j,bi,bj) * tmprecip_area
+            tmpheffact  = heff(i,j,bi,bj) * tmprecip_area
+C gencost_storefld here is the sea-ice freeboard (e.g., for radar
+C altimetry such as CryoSat-2), which excludes snow thickness above the
+C water line while retaining snow load in the thickness below the water
+C line (cf. m_freeboard above).
+            gencost_storefld(i,j,bi,bj,kgen) =
+     &       ( tmpheffact -
      &         ( tmphsnowact * SEAICE_rhoSnow +
      &           tmpheffact * SEAICE_rhoIce ) * recip_rhoConst
      &       ) * maskC(i,j,1,bi,bj)
