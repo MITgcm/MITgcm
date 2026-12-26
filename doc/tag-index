@@ -1,6 +1,8 @@
     Notes on tags used in MITgcmUV
     ==============================
 
+o pkg/ecco:
+  - add option for ice free-board cost contribution.
 o pkg/streamice:
   - remove 2 unused S/R: streamice_driving_stress_*.F and related params ;
   - fix potential bug in streamice_get_*err*.F (max of 2 comp. vector error) ;
