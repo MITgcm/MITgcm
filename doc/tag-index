@@ -1,6 +1,9 @@
     Notes on tags used in MITgcmUV
     ==============================
 
+o pkg/diagnostics:
+  - for calendarDumps=T, set timeInterval (in output meta file) from "ndiag";
+    switch on calendarDumps in global_oce_latlon/input/data.cal (for testing).
 o pkg/ecco:
   - add option for ice free-board cost contribution.
 o pkg/streamice:
