@@ -390,10 +390,10 @@ c       STREAMICE_hybrid_stress= .FALSE.
       STREAMICE_do_verification_cost = .false.
       STREAMICE_do_vaf_cost = .false.
 #ifdef ALLOW_STREAMICE_TC_COST
-      do iarr = 1, streamiceMaxCostLevel
+      DO iarr = 1, streamiceMaxCostLevel
        streamice_vel_cost_timesteps(iarr) = -1
        streamice_surf_cost_timesteps(iarr) = -1
-      enddo
+      ENDDO
 #endif
 
       min_x_noflow_NORTH = 0.
@@ -455,7 +455,7 @@ C     Read parameters from open data file
       CALL PRINT_MESSAGE( msgBuf, standardMessageUnit,
      &    SQUEEZE_RIGHT , 1)
 
-      IF (TRIM(STREAMICEthickInit) .eq. "PARAM") THEN
+      IF (TRIM(STREAMICEthickInit) .EQ. "PARAM") THEN
        READ(UNIT=iUnit,NML=STREAMICE_PARM02)
         WRITE(msgBuf,'(A)')
      &    'STREAMICE_READPARMS: read second param block'
@@ -487,7 +487,7 @@ C     Read parameters from open data file
      &    SQUEEZE_RIGHT , 1)
 #endif
 
-#if (defined (ALLOW_COST_STREAMICE))
+#ifdef ALLOW_COST_STREAMICE
 
       READ(UNIT=iUnit,NML=STREAMICE_COST)
       WRITE(msgBuf,'(A)')
@@ -542,16 +542,16 @@ C-    Set Output type flags :
 #endif
 
 #ifdef ALLOW_PETSC
-      IF (streamice_maxnliter_petsc.eq.-1) then
+      IF (streamice_maxnliter_petsc.EQ.-1) THEN
        streamice_maxnliter_petsc = streamice_max_nl_iter
       ENDIF
 #ifndef ALLOW_STREAMICE_PETSC_MUMPS
-      IF (streamice_use_petsc) then
-       IF (PETSC_PRECOND_TYPE.eq.'MUMPS'
+      IF (streamice_use_petsc) THEN
+       IF (PETSC_PRECOND_TYPE.EQ.'MUMPS'
 #ifdef ALLOW_STREAMICE_FP_ADJ
-     &     .or. PETSC_PRECOND_OAD.eq.'MUMPS'
+     &     .OR. PETSC_PRECOND_OAD.EQ.'MUMPS'
 #endif
-     &    ) then
+     &    ) THEN
         WRITE(msgBuf,'(3A)') 'S/R STREAMICE_READPARMS: ',
      &       'MUMPS solver not allowed without defining ',
      &       'ALLOW_STREAMICE_PETSC_MUMPS in STREAMICE_OPTIONS.h'
@@ -559,8 +559,8 @@ C-    Set Output type flags :
         STOP 'ABNORMAL END: S/R STREAMICE_READPARMS'
        ENDIF
       ENDIF
-#endif      
-#endif
+#endif /* ndef ALLOW_STREAMICE_PETSC_MUMPS */
+#endif /* ALLOW_PETSC */
 
       _END_MASTER(myThid)
 

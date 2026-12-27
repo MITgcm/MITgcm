@@ -346,11 +346,11 @@ c     &              A_vv(i,j,bi,bj,colx,coly),INSERT_VALUES,ierr)
 #endif
 
       IF (PETSC_PRECOND_TYPE.eq.'MUMPS') then
-#ifdef ALLOW_STREAMICE_PETSC_MUMPS               
+#ifdef ALLOW_STREAMICE_PETSC_MUMPS
        call KSPSetType(ksp,KSPPREONLY,ierr)
-! DNG: NO CODE HERE TO CATCH ERROR AS IT SHOULD
-!      BE CAUGHT IN PARAMETER PROCESSING
-#endif       
+C DNG: NO CODE HERE TO CATCH ERROR AS IT SHOULD
+C      BE CAUGHT IN PARAMETER PROCESSING
+#endif
       ELSE
        SELECT CASE (PETSC_SOLVER_TYPE)
        CASE ('CG')
@@ -408,7 +408,7 @@ C       call PCGAMGSetThreshold(pc, .001,ierr)
 C       call PCGAMGSetReuseProl(pc,PETSC_FALSE,ierr)
        call kspsetup (ksp, ierr)
 
-#ifdef ALLOW_STREAMICE_PETSC_MUMPS               
+#ifdef ALLOW_STREAMICE_PETSC_MUMPS
        CASE ('MUMPS')
        PRINT *, "PETSC PRECOND: SELECTED MUMPS"
        call PCSetType(pc,PCCHOLESKY,ierr)
@@ -417,8 +417,8 @@ C       call PCGAMGSetReuseProl(pc,PETSC_FALSE,ierr)
        call PCFactorGetMatrix(pc,mumpsFac,ierr)
        call MatMumpsSetIcntl(mumpsfac,24,1,ierr)
        call kspsetup (ksp, ierr)
-! DNG: NO CODE HERE TO CATCH ERROR AS IT SHOULD
-!      BE CAUGHT IN PARAMETER PROCESSING
+C DNG: NO CODE HERE TO CATCH ERROR AS IT SHOULD
+C      BE CAUGHT IN PARAMETER PROCESSING
 #endif
 
        CASE DEFAULT

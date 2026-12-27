@@ -100,11 +100,10 @@ C!!!!!!!!!!! conv check
 
           ENDIF
 
-          ! NEED TO PREVENT LOOP FROM NONTERMINATION
+C         NEED TO PREVENT LOOP FROM NONTERMINATION
           IF (NL_ITER.gt.MAXNLITER.and..not.CONVERGED) THEN
             CONVERGED = .TRUE.
           ENDIF
-
 
           DO bj = myByLo(myThid), myByHi(myThid)
            DO bi = myBxLo(myThid), myBxHi(myThid)
