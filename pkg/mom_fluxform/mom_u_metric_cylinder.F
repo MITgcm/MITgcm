@@ -13,7 +13,7 @@ C !INTERFACE: ==========================================================
 C !DESCRIPTION:
 C Calculates the zonal metric term due to cylinder curvature:
 C \begin{equation}
-C +\frac{u v}{r}
+C -\frac{u v}{r}
 C \end{equation}
 
 C !USES: ===============================================================
@@ -51,7 +51,7 @@ C-   to get the same results as before:
 c         radius = yC(i,j,bi,bj)
           IF ( radius.GT.0. ) THEN
              uMetricTerms(i,j) =
-     &            uFld(i,j)
+     &           -uFld(i,j)
      &            *0.25*(vFld(i,j) + vFld(i-1,j) +
      &                   vFld(i,j+1)+vFld(i-1,j+1))/radius
           ELSE

@@ -13,7 +13,7 @@ C !INTERFACE: ==========================================================
 C !DESCRIPTION:
 C Calculates the meridional metric term due to cylinder curvature:
 C \begin{equation}
-C -\frac{u^2}{r}
+C +\frac{u^2}{r}
 C \end{equation}
 
 C !USES: ===============================================================
@@ -51,7 +51,7 @@ C-   to get the same results as before:
 c         radius = yC(i,j,bi,bj)
           IF ( radius.GT.0. ) THEN
              vMetricTerms(i,j) =
-     &           -0.25*(uFld(i,j) + uFld(i+1,j) +
+     &            0.25*(uFld(i,j) + uFld(i+1,j) +
      &                  uFld(i,j-1)+uFld(i+1,j-1))
      &           *0.25*(uFld(i,j) + uFld(i+1,j) +
      &                  uFld(i,j-1)+uFld(i+1,j-1))/radius
