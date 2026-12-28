@@ -84,6 +84,7 @@ c mapping to gencost
       _RL offset
       _RL offset_sum
       _RL slaoffset
+      _RL slaobsoffset
       _RL slaoffset_sum
       _RL slaoffset_weight
 
@@ -1185,6 +1186,7 @@ c PART 4.11: separate time variable offset
 c ----------------------------------------
 
       slaoffset     = 0. _d 0
+      slaobsoffset  = 0. _d 0
       slaoffset_sum = 0. _d 0
       slaoffset_weight = 0. _d 0
 
@@ -1198,6 +1200,8 @@ c ----------------------------------------
      &            ) then
                   slaoffset=slaoffset+RA(i,j,bi,bj)*
      &                      anom_psMslaobs(i,j,bi,bj)
+                  slaobsoffset=slaobsoffset+RA(i,j,bi,bj)*
+     &                      anom_slaobs(i,j,bi,bj)
                   slaoffset_sum=slaoffset_sum+RA(i,j,bi,bj)
 C Of interest is the total weight for an average of N
 C indep sample (not the area weighted average of weight)
@@ -1212,6 +1216,7 @@ C total weight is only approx the simple weight sum:
         enddo
 
       _GLOBAL_SUM_RL( slaoffset     , myThid )
+      _GLOBAL_SUM_RL( slaobsoffset  , myThid )
       _GLOBAL_SUM_RL( slaoffset_weight , myThid )
       _GLOBAL_SUM_RL( slaoffset_sum , myThid )
 
@@ -1228,8 +1233,9 @@ c        stop   '  ... stopped in cost_ssh.'
         else
          if (gencost_outputlevel(igen_gmsl).GT.0) then
          _BEGIN_MASTER( myThid )
-         write(msgbuf,'(a,3d22.15)') ' sshv4:slaoffset,sum,weight=',
-     &          slaoffset,slaoffset_sum,slaoffset_weight
+         write(msgbuf,'(a,4d22.15)')
+     &          'sshv4:slaoffset,slaobsoffset,sum,weight=',
+     &          slaoffset,slaobsoffset,slaoffset_sum,slaoffset_weight
          call print_message( msgbuf, standardmessageunit,
      &                           SQUEEZE_RIGHT , myThid)
          _END_MASTER( myThid )
@@ -1238,14 +1244,16 @@ c        stop   '  ... stopped in cost_ssh.'
 c      endif igen_gmsl .gt. 0
        endif
 
-c--   Compute (average) slaoffset
+c--   Compute (average) slaoffset and slaobsoffset
        if (slaoffset_sum.NE.0. _d 0) then
-        slaoffset = slaoffset / slaoffset_sum
+        slaoffset    = slaoffset / slaoffset_sum
+        slaobsoffset = slaobsoffset / slaoffset_sum
        else
-        slaoffset = 0. _d 0
+        slaoffset    = 0. _d 0
+        slaobsoffset = 0. _d 0
        endif
 
-c--   Subtract slaoffset from anom_psMslaobs
+c--   Subtract slaoffset from anom_psMslaobs and slaobsoffset from anom_slaobs
         do bj = jtlo,jthi
           do bi = itlo,ithi
             do j = jmin,jmax
@@ -1256,7 +1264,7 @@ c--   Subtract slaoffset from anom_psMslaobs
                   anom_psMslaobs(i,j,bi,bj) =
      &                 anom_psMslaobs(i,j,bi,bj) - slaoffset
                   anom_slaobs(i,j,bi,bj) =
-     &                 anom_slaobs(i,j,bi,bj) - slaoffset
+     &                 anom_slaobs(i,j,bi,bj) - slaobsoffset
                else
                   anom_psMslaobs(i,j,bi,bj) = 0. _d 0
                   anom_slaobs(i,j,bi,bj) = 0. _d 0
@@ -1427,7 +1435,7 @@ c time associated with this ndaysrec mean
      &       etagcm(i,j,bi,bj) - tpob(i,j,bi,bj)
      &       - mean_psMslaobs(i,j,bi,bj) - slaoffset
      &       - anom_psMslaobs(i,j,bi,bj)
-         anom_tpobs(i,j,bi,bj)=tpob(i,j,bi,bj) - slaoffset
+         anom_tpobs(i,j,bi,bj)=tpob(i,j,bi,bj) - slaobsoffset
      &       - anom_slaobs(i,j,bi,bj)
       endif
       if ( ersma(i,j,bi,bj)*mean_psMslaobs_MSK(i,j,bi,bj).NE.0. )
@@ -1436,7 +1444,7 @@ c time associated with this ndaysrec mean
      &       etagcm(i,j,bi,bj) - ersob(i,j,bi,bj)
      &       - mean_psMslaobs(i,j,bi,bj) - slaoffset
      &       - anom_psMslaobs(i,j,bi,bj)
-         anom_ersobs(i,j,bi,bj)=ersob(i,j,bi,bj) - slaoffset
+         anom_ersobs(i,j,bi,bj)=ersob(i,j,bi,bj) - slaobsoffset
      &       - anom_slaobs(i,j,bi,bj)
       endif
       if ( gfoma(i,j,bi,bj)*mean_psMslaobs_MSK(i,j,bi,bj).NE.0. )
@@ -1445,7 +1453,7 @@ c time associated with this ndaysrec mean
      &       etagcm(i,j,bi,bj) - gfoob(i,j,bi,bj)
      &       - mean_psMslaobs(i,j,bi,bj) - slaoffset
      &       - anom_psMslaobs(i,j,bi,bj)
-         anom_gfoobs(i,j,bi,bj)=gfoob(i,j,bi,bj) - slaoffset
+         anom_gfoobs(i,j,bi,bj)=gfoob(i,j,bi,bj) - slaobsoffset
      &       - anom_slaobs(i,j,bi,bj)
       endif
           enddo
