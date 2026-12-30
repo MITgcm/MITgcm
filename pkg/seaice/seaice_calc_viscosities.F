@@ -75,6 +75,7 @@ C     em            - e11-e22 (abbreviation)
       _RL shearDefSq, shearDef
 #ifdef SEAICE_ALLOW_TEARDROP
       _RL k,ksq,x,a,ap1,etamax_TD,zetamax_TD,cyc,xma, etapr
+      _RL xPlusCyc
 #endif /* SEAICE_ALLOW_TEARDROP */
 #if (defined SEAICE_ALLOW_MCE || defined SEAICE_ALLOW_TEM)
       _RL etaMaxFac
@@ -185,6 +186,9 @@ C     handle floating point errors when k is negative and very large
            ELSE
             x = TWO * ksq + TWO *k*SQRT(ksq + 3. _d 0 * ap1 )
            ENDIF
+C     Since a+cyc = 6*ap1/9, form x+cyc before subtracting
+C     6*ap1 to avoid cancellation near k=0. Keep the cap on x.
+           xPlusCyc = MIN( x*oneNinth, a+cyc )
            x = (x - (6. _d 0 * ap1) ) * oneNinth + a
 C     original formulation of Zhang 2005:
 C          x = ( TWO * ksq + TWO *k*sqrt(ksq + 3. _d 0 * ap1 )
@@ -198,10 +202,10 @@ C     possible alternative: log(exp(rho*x)+exp(rho*a))/rho, with rho=O(100)
 C          x = MAX( x,-1 _d 0 ) ! to be sure
 
 #ifdef SEAICE_DELTA_SMOOTHREG
-           zeta(i,j,bi,bj) = (x + cyc) * press0(i,j,bi,bj)
+           zeta(i,j,bi,bj) = xPlusCyc * press0(i,j,bi,bj)
      &          / SIGN( SQRT(ep*ep+smallNbrSq), ep)
 #else
-           zeta(i,j,bi,bj) = (x + cyc) * press0(i,j,bi,bj)
+           zeta(i,j,bi,bj) = xPlusCyc * press0(i,j,bi,bj)
      &          / SIGN( MAX( ABS(ep),smallNbr ), ep)
 #endif /* SEAICE_DELTA_SMOOTHREG */
 C      original formulation of Zhang 2005
@@ -229,7 +233,7 @@ C      compute the replacement pressure
            press(i,j,bi,bj) = TWO * cyc * (
      &          press0(i,j,bi,bj)*( ONE - SEAICEpressReplFac )
      &         + SEAICEpressReplFac * ep * zeta(i,j,bi,bj)
-     &         / SIGN(MAX(ABS(x+cyc), smallNbr), x+cyc) )
+     &         / SIGN(MAX(ABS(xPlusCyc), smallNbr), xPlusCyc) )
 
 C      reduce eta according to replacement pressure
            etapr = -(x-a) * SQRT(ONE + x) * press(i,j,bi,bj)/(ONE-a)
