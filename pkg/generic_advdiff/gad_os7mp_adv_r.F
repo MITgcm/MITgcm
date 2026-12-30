@@ -148,22 +148,22 @@ C        4th order correction [i+1 i i-1 i-2]
          Del3P = Del2P - Del2
          Phi = Phi + Fac * Del3p
 C        5th order correction [i+1 i i-1 i-2 i-3]
-         Fac = Fac * ( cfl - 3. _d 0 )/5. _d 0
+         Fac = -Fac * ( cfl + 2. _d 0 )/5. _d 0
          DelMM = (Qim-Qimm)*MskImm
          Del2M = DelM - DelMM
          Del3M = Del2 - Del2M
          Del4 = Del3P - Del3M
          Phi = Phi + Fac * Del4
 C        6th order correction [i+2 i+1 i i-1 i-2 i-3]
-         Fac = Fac * ( cfl + 2. _d 0 )/6. _d 0
+         Fac = Fac * ( 3. _d 0 - cfl )/6. _d 0
          DelPPP = (Qippp-Qipp)*MskIpp
-         Del2PP = DelPP - DelP
+         Del2PP = DelPPP - DelPP
          Del3PP = Del2PP - Del2P
          Del4P = Del3PP - Del3P
          Del5P = Del4P - Del4
          Phi = Phi + Fac * Del5P
 C        7th order correction [i+2 i+1 i i-1 i-2 i-3 i-4]
-         Fac = Fac * ( cfl + 2. _d 0 )/7. _d 0
+         Fac = Fac * ( cfl + 3. _d 0 )/7. _d 0
          DelMMM = (Qimm-Qimmm)*MskImmm
          Del2MM = DelMM - DelMMM
          Del3MM = Del2M - Del2MM
