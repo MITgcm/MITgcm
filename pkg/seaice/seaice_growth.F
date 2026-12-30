@@ -1240,7 +1240,15 @@ C         accumulate change over ITD categories
 #else /* ndef SEAICE_ITD */
      &     MAX(MIN(r_FWbySublim(i,j),HSNOW(i,j,bi,bj)*SNOW2ICE),ZERO)
           d_HSNWbySublim(i,j) = - tmpscal2 * ICE2SNOW
-          HSNOW(i,j,bi,bj)    = HSNOW(i,j,bi,bj)  - tmpscal2*ICE2SNOW
+C     When all snow is removed, compute what remains in ice units.
+C     Retain the MIN derivative also when demand equals supply.
+          IF ( tmpscal2.GT.ZERO .AND.
+     &         r_FWbySublim(i,j).GE.HSNOW(i,j,bi,bj)*SNOW2ICE ) THEN
+           d_HSNWbySublim(i,j) =
+     &          (HSNOW(i,j,bi,bj)*SNOW2ICE-tmpscal2)*ICE2SNOW
+     &          - HSNOW(i,j,bi,bj)
+          ENDIF
+          HSNOW(i,j,bi,bj)    = HSNOW(i,j,bi,bj)  + d_HSNWbySublim(i,j)
           r_FWbySublim(i,j)   = r_FWbySublim(i,j) - tmpscal2
 #endif /* SEAICE_ITD */
          ENDDO
@@ -1382,7 +1390,14 @@ Cgf no additional dependency through snow
           IF ( SEAICEadjMODE.GE.2 ) tmpscal2 = 0. _d 0
 #endif
           d_HSNWbyATMonSNW(i,j)= tmpscal2*ICE2SNOW
-          HSNOW(i,j,bi,bj) = HSNOW(i,j,bi,bj) + tmpscal2*ICE2SNOW
+C     The same rule applies to melting with a negative increment.
+          IF ( tmpscal2.LT.ZERO .AND.
+     &         r_QbyATM_cover(i,j).LE.-HSNOW(i,j,bi,bj)*SNOW2ICE ) THEN
+           d_HSNWbyATMonSNW(i,j) =
+     &          (HSNOW(i,j,bi,bj)*SNOW2ICE+tmpscal2)*ICE2SNOW
+     &          - HSNOW(i,j,bi,bj)
+          ENDIF
+          HSNOW(i,j,bi,bj) = HSNOW(i,j,bi,bj) + d_HSNWbyATMonSNW(i,j)
           r_QbyATM_cover(i,j)=r_QbyATM_cover(i,j) - tmpscal2
          ENDDO
         ENDDO
