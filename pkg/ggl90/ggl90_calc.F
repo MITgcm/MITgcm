@@ -839,15 +839,27 @@ C     coefficients.
      I       uFld, vFld, kappaRX, KE,
      O       cDragV,
      I       myIter, myThid )
-C-     compute explicit stress
+C-     compute explicit stress, in same units as surfaceForcingU,V
         DO j=1-OLy,sNy+OLy
          DO i=1-OLx,sNx+OLx
-          stressU(i,j) = stressU(i,j) - cDragU(i,j)*uFld(i,j)*rUnit2mass
-          stressV(i,j) = stressV(i,j) - cDragV(i,j)*vFld(i,j)*rUnit2mass
+          stressU(i,j) = stressU(i,j) - cDragU(i,j)*uFld(i,j)
+          stressV(i,j) = stressV(i,j) - cDragV(i,j)*vFld(i,j)
          ENDDO
         ENDDO
        ENDDO
 C
+#ifdef ALLOW_DIAGNOSTICS
+C     The calls above also add to shelficeDragU/V, which are filled again
+C     (for diagnostics SHI_TauX/Y) when momentum is stepped forward: reset.
+       IF ( useDiagnostics ) THEN
+        DO j=1-OLy,sNy+OLy
+         DO i=1-OLx,sNx+OLx
+          shelficeDragU(i,j,bi,bj) = 0.
+          shelficeDragV(i,j,bi,bj) = 0.
+         ENDDO
+        ENDDO
+       ENDIF
+#endif
        DO j=jMin,jMax
         DO i=iMin,iMax
          IF ( kTopC(i,j,bi,bj) .GT. 0 ) THEN
